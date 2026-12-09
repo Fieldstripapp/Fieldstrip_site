@@ -13,6 +13,11 @@
 // Tidy-up of 2026-11-24, the lines that begin "tidy-up.": the privacy page carries the trademark line too, so all five
 // pages do. The check removes its own scratch Chrome folder when it finishes, pass or fail.
 // Release day, 2026-11-26, the line that begins "release-day.": the terms page reads Version 2 with that date, not Version 1.
+// Site rework, 2026-12-08 (Darren's order, ORDER.md in Fieldstrip-Reports/site-rework-2026-12-08), the lines that begin
+// "rework.": the home page's title and link-preview title are "Fieldstrip: Gun Cleaning and Field Strip Guides for 1,300+
+// Guns" (/get keeps its own); the top row of buttons sits directly under the headline with the covered box under it; the
+// same pair repeats after every section, 8 pairs in all, every one Apple's first and spelled exactly; the Free and Pro
+// lead carries the ordered price sentence, and the home page carries no other price (every other page carries none).
 // Nothing goes to either store: inside the check every request to a host other than the site itself and the two font
 // hosts is refused before it leaves the PC, and the check only reads the address that was asked for.
 // When it serves the folder itself, /get is answered from get.html, the way the live host does.
@@ -29,12 +34,16 @@ const APP_ID = '6823353340';
 const STORE_HOSTS = ['apps.apple.com', 'play.google.com'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const PAGES = ['/', '/get', '/privacy.html', '/support.html', '/terms.html'];
-const HOME_TITLE = 'Fieldstrip — A record of your safe that never leaves your safe';
+const HOME_TITLE = 'Fieldstrip: Gun Cleaning and Field Strip Guides for 1,300+ Guns';
+const HEADLINE = 'Step-by-step cleaning guides for 1,300+ guns and growing.';
+const PRICE = 'Pro is a one-time purchase: $9.99 through New Year’s Day, then $14.99. No subscription. Pay once.';
+const PAIRS = 8;
 const DESC = 'Fieldstrip is a firearm maintenance and record-keeping app with no cloud and no accounts: step-by-step guides, ammunition tracking, and a complete logbook for every firearm you own. Lake Havasu City, Arizona.';
-const CARD_TITLE = 'Fieldstrip: firearm maintenance guides';
+const CARD_TITLE = 'Fieldstrip: firearm maintenance guides';   // /get's link-preview title, as it was
+const HOME_CARD_TITLE = HOME_TITLE;
 const CARD_PICTURE = 'https://fieldstripapp.com/assets/fieldstrip-home-poster.jpg';
-const LEAD_BOLD = 'Your records never leave your phone. No subscription.';
-const LEAD = LEAD_BOLD + ' The guides and the core logbook are free, with no account and no trial clock. Pro is for the growing collection and the deeper work: more firearms, the detail-level clean, and the records a serious owner keeps. Pro is a one-time purchase. Everything you log stays on your device whether you upgrade or not.';
+const LEAD_BOLD = PRICE;
+const LEAD = LEAD_BOLD + ' The guides and the core logbook are free, with no account and no trial clock.';
 const COMPANY = 'Fieldstrip is available for iPhone and iPad on the App Store and for Android on Google Play. For product questions, partnership inquiries, or press, reach us any time at contact@fieldstripllc.com.';
 const TRADEMARKS = 'iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Android and Google Play are trademarks of Google LLC.';
 // Add-on of 2026-11-24 (terms and support): the two sentences, before and after.
@@ -140,18 +149,21 @@ for (const path of PAGES) {
   const wrong = found.filter(u => u !== APPLE && u !== GOOGLE);
   if (found.length || path === '/' || path === '/get') ok(!wrong.length && (found.length > 0 || path.endsWith('.html')), `${path}: every store address is one of the two, spelled exactly`, wrong.length ? 'wrong: ' + wrong.join(' , ') : `${found.length} written`);
   ok(!/market:\/\/|intent:\/\//i.test(src[path]), `${path}: no market:// or intent:// address`);
-  ok(!/\$\s?\d|coming soon/i.test(words(src[path])), `${path}: no price and no "coming soon"`);
+  if (path === '/') {
+    const w = words(src[path]).replace(/&rsquo;/g, '’'), prices = w.match(/\$\s?\d+(?:[.,]\d+)*/g) || [];
+    ok(w.split(PRICE).length === 2 && prices.join(' ') === '$9.99 $14.99' && !/coming soon/i.test(w), 'rework. /: the one price is the ordered sentence, once, and no "coming soon"', prices.join(' ') || 'no price');
+  } else ok(!/\$\s?\d|coming soon/i.test(words(src[path])), `${path}: no price and no "coming soon"`);
 }
 
 // The link preview tags, on the home page and on /get. The home page keeps its own title and description.
-for (const [path, html, url] of [['/', home, 'https://fieldstripapp.com/'], ['/get', get, 'https://fieldstripapp.com/get']]) {
+for (const [path, html, url, title] of [['/', home, 'https://fieldstripapp.com/', HOME_CARD_TITLE], ['/get', get, 'https://fieldstripapp.com/get', CARD_TITLE]]) {
   const m = metas(html);
-  ok(m['og:title'] === CARD_TITLE && m['twitter:title'] === CARD_TITLE, `${path}: link preview title is "${CARD_TITLE}"`, String(m['og:title']));
+  ok(m['og:title'] === title && m['twitter:title'] === title, `${path}: link preview title is "${title}"`, String(m['og:title']));
   ok(m['og:description'] === DESC && m['twitter:description'] === DESC && m.description === DESC, `${path}: link preview line is the home page's description, word for word`);
   ok(m['og:image'] === CARD_PICTURE && m['twitter:image'] === CARD_PICTURE && m['twitter:card'] === 'summary_large_image', `${path}: link preview picture is the closed safe door`, String(m['og:image']));
   ok(m['og:url'] === url, `${path}: og:url is ${url}`, String(m['og:url']));
 }
-ok((home.match(/<title>([^<]*)<\/title>/) || [])[1] === HOME_TITLE, 'home page title is unchanged');
+ok((home.match(/<title>([^<]*)<\/title>/) || [])[1] === HOME_TITLE, `rework. home page title is "${HOME_TITLE}"`, (home.match(/<title>([^<]*)<\/title>/) || [])[1]);
 ok(/(^|,)\s*noindex\s*(,|$)/.test(metas(get).robots || ''), '/get asks search engines not to list it', `robots: ${metas(get).robots}`);
 {
   const r = await fetch(`${base}/assets/fieldstrip-home-poster.jpg`).catch(e => ({ status: String(e) }));
@@ -214,22 +226,15 @@ async function lookAtPage() {
 // Runs in the home page: where the row sits, that the video box does not move for it, the strip tag and the two sentences.
 function lookAtHome() {
   const box = el => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height, b: r.bottom }; };
-  const row = document.querySelector('.stores'), reel = document.querySelector('.reel'), video = document.querySelector('.reel video'), h1 = document.querySelector('.hero h1');
-  const out = { row: !!(row && reel && video && h1) };
+  const row = document.querySelector('main .stores'), h1 = document.querySelector('.hero h1'), covered = document.getElementById('covered');
+  const out = { row: !!(row && h1 && covered) };
   if (out.row) {
-    out.afterVideo = row.previousElementSibling === reel;
-    out.beforeHeadline = row.nextElementSibling === h1.closest('.hero') && /^A record of your safe/i.test(h1.textContent);
-    out.gap = box(row).t - box(reel).b;
-    const cs = getComputedStyle(row);
-    out.room = box(row).h + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
-    const v1 = box(video), y1 = box(h1).t;
-    row.style.display = 'none';
-    const v0 = box(video), y0 = box(h1).t;
-    row.style.display = '';
-    out.video = [v1.l, v1.t, v1.w, v1.h].map(n => Math.round(n * 10) / 10).join(' ');
-    out.videoWithoutRow = [v0.l, v0.t, v0.w, v0.h].map(n => Math.round(n * 10) / 10).join(' ');
-    out.shift = y1 - y0;
+    out.headline = [...h1.childNodes].map(n => n.nodeName === 'BR' ? ' ' : n.textContent).join('').replace(/\s+/g, ' ').trim();   // the words as written (the page draws them in capitals)
+    out.underHeadline = row.previousElementSibling === h1.closest('.hero') && box(h1).b <= box(row).t;
+    out.coveredNext = row.nextElementSibling === covered;
+    out.gap = box(row).t - box(h1.closest('.hero')).b;
   }
+  out.pairs = [...document.querySelectorAll('main .stores')].map(r => [...r.querySelectorAll('a')].map(a => a.getAttribute('href')));
   out.strip = [...document.head.querySelectorAll('meta[name="apple-itunes-app"]')].map(m => m.getAttribute('content'));
   const lead = document.querySelector('#pricing .tierlead'), bold = lead && lead.querySelector('strong');
   out.lead = lead ? lead.textContent : null;
@@ -356,9 +361,11 @@ if (!CHROME) {
     const reqs = await visit(`${base}/?check=${Date.now()}`, { size });
     const p = await evaluate(`(async () => ({ page: await (${lookAtPage})(), home: (${lookAtHome})() }))()`);
     if (!p) { ok(false, `a. ${name}: the home page could be read`); continue; }
-    const b = p.page.buttons, h = p.home, vh = SIZES[size][1];
+    const all = p.page.buttons, b = all.slice(0, 2), h = p.home, vh = SIZES[size][1];
     looks[size] = b.map(x => x.look).join(' ## ');
-    ok(exact(b), `a. ${name}: exactly one link to the Apple address and one to the Google address, spelled exactly, Apple's first`, b.map(x => x.href).join(' , ') || 'no store link');
+    ok(exact(b), `a. ${name}: the top row is one link to the Apple address and one to the Google address, spelled exactly, Apple's first`, b.map(x => x.href).join(' , ') || 'no store link');
+    ok(h.pairs && h.pairs.length === PAIRS && h.pairs.every(x => x.length === 2 && x[0] === APPLE && x[1] === GOOGLE) && all.length === PAIRS * 2,
+      `rework. ${name}: ${PAIRS} rows of the same two buttons (top, beside the covered box's matches, after each of the six sections), every one Apple's first, spelled exactly`, `${h.pairs ? h.pairs.length : 0} rows, ${all.length} store links`);
     if (b.length !== 2) continue;
     const side = Math.abs(b[0].box.t - b[1].box.t) < 1 && b[0].box.r <= b[1].box.l, stacked = b[0].box.b <= b[1].box.t && Math.abs(b[0].box.l - b[1].box.l) < 1;
     ok(b.every(x => x.shown && x.onScreen), `a. ${name}: both buttons are fully on the first screen`, `buttons end at ${Math.round(Math.max(b[0].box.b, b[1].box.b))}px of ${vh}px, ${side ? 'side by side' : stacked ? 'stacked' : 'NOT in a row'}`);
@@ -368,12 +375,11 @@ if (!CHROME) {
     ok(p.page.sideways <= 0, `a. ${name}: nothing scrolls sideways`);
     ok(drawn(b[0], 0) && drawn(b[1], 1), `a. ${name}: the names are drawn "App Store" and "Google Play", not in capitals`, b.map(x => x.name ? `"${x.name.drawn}"` : 'no name').join(' and '));
     ok(b[0].label === 'Fieldstrip on the App Store' && b[1].label === 'Fieldstrip on Google Play' && b.every(x => x.target === null), `a. ${name}: each link has its spoken name and opens in the same tab`);
-    ok(h.row && h.afterVideo && h.beforeHeadline && h.gap >= 0 && h.gap <= 40, `a. ${name}: the row sits directly under the video and above the headline`, `${Math.round(h.gap)}px under the video`);
-    ok(h.row && h.video === h.videoWithoutRow && Math.abs(h.shift - h.room) < 0.5, `a. ${name}: the video box keeps its place and size; the headline moves down only by the row's own room`, `video box ${h.video}; headline down ${Math.round(h.shift)}px`);
+    ok(h.row && h.headline === HEADLINE && h.underHeadline && h.coveredNext && h.gap >= 0 && h.gap <= 40, `rework. ${name}: the row sits directly under the headline ("${HEADLINE}") and its line, with the covered box directly under the row`, h.row ? `"${h.headline}", ${Math.round(h.gap)}px under the headline and its line` : 'row, headline or covered box missing');
     ok(reqs.every(r => r.host === baseHost || FONT_HOSTS.includes(r.host)), `a. ${name}: the home page asks neither store for anything`, [...new Set(reqs.map(r => r.host))].join(', '));
     if (size === 'computer') {
       ok(h.strip.length === 1 && h.strip[0] === `app-id=${APP_ID}`, 'b. the strip tag is in the head as the browser reads it', h.strip.join(' , '));
-      ok(h.lead === LEAD && h.leadBold === LEAD_BOLD, 'c. Free & Pro: the bold opening reads "Your records never leave your phone. No subscription." and the rest of the paragraph is as it was');
+      ok(h.lead === LEAD && h.leadBold === LEAD_BOLD, `rework. Free and Pro: the bold opening reads "${PRICE}" and the rest of the lead is the guides-free sentence`, h.lead);
       ok(h.company[1] === COMPANY, 'c. The company: "Fieldstrip is available for iPhone and iPad on the App Store and for Android on Google Play." and the rest of the paragraph is as it was');
       ok(p.page.footer.tm === TRADEMARKS && p.page.footer.below && p.page.footer.quiet && /©/.test(p.page.footer.row || ''), 'home page footer: the trademark line, small and quiet, under the row with the copyright line');
     }
@@ -382,9 +388,9 @@ if (!CHROME) {
   for (const [name, size] of [['phone sideways 844x390', 'sideways'], ['narrower phone 360x740', [360, 740, true]], ['narrowest phone 320x568', [320, 568, true]]]) {
     await visit(`${base}/?check=${Date.now()}`, { size });
     const p = await evaluate(`(async () => ({ page: await (${lookAtPage})(), home: (${lookAtHome})() }))()`);
-    const b = p ? p.page.buttons : [], h = p ? p.home : {};
-    ok(exact(b) && h.afterVideo && h.beforeHeadline && h.gap >= 0 && h.gap <= 40 && b.every(x => x.box.h >= 44 && !x.crossing.length && x.whole && x.name && x.name.whole && x.sub && x.sub.whole) && p.page.sideways <= 0 && drawn(b[0], 0) && drawn(b[1], 1),
-      `a. ${name}: the buttons sit directly under the video, 44 px or taller, nothing overlapping, cut off or scrolling sideways`, b.length === 2 ? `${b.map(x => `${Math.round(x.box.w)}x${Math.round(x.box.h)}`).join(' and ')}, ${Math.abs(b[0].box.t - b[1].box.t) < 1 ? 'side by side' : 'stacked'}` : 'buttons missing');
+    const b = p ? p.page.buttons.slice(0, 2) : [], h = p ? p.home : {};
+    ok(exact(b) && h.underHeadline && h.coveredNext && b.every(x => x.box.h >= 44 && !x.crossing.length && x.whole && x.name && x.name.whole && x.sub && x.sub.whole) && p.page.sideways <= 0 && drawn(b[0], 0) && drawn(b[1], 1),
+      `a. ${name}: the top buttons sit directly under the headline, 44 px or taller, nothing overlapping, cut off or scrolling sideways`, b.length === 2 ? `${b.map(x => `${Math.round(x.box.w)}x${Math.round(x.box.h)}`).join(' and ')}, ${Math.abs(b[0].box.t - b[1].box.t) < 1 ? 'side by side' : 'stacked'}` : 'buttons missing');
   }
 
   // d. fieldstripapp.com/get: where each kind of browser is sent. First, what the page shows when it stays.
