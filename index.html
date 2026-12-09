@@ -84,6 +84,16 @@ nav a:hover{color:var(--amber);text-decoration:none}
 .clip{margin:34px auto 0;max-width:320px}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:540 / 1168;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .clip figcaption{margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--muted);text-align:center}
+/* proof (site rework 2026-12-08, item 6): the App Store rating and the one review, word for word, as the public listing shows them */
+.proof{display:grid;grid-template-columns:auto 1fr;gap:16px 30px;align-items:start;margin:34px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:20px 22px}
+.proofk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
+.proofv{font-size:15px;color:var(--muted);margin-top:2px}
+.proofv b{font-family:var(--disp);font-weight:700;font-size:34px;color:var(--bone);letter-spacing:.02em;margin-right:4px}
+.review{margin:0;max-width:620px}
+.review .rt{font-weight:600;color:var(--bone)}
+.review p{font-size:15px;color:var(--bone);margin:0}
+.review .who{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+@media(max-width:600px){.proof{grid-template-columns:1fr}}
 .walklink{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
 /* store buttons: one row under the video, above the headline (Darren 2026-11-24). The site's own amber button, drawn as text: no store badge art. The names stay "App Store" and "Google Play", never capitals. */
 .stores{display:flex;gap:12px;margin:18px 0 0}
@@ -266,6 +276,15 @@ footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 40px}
     <video controls muted playsinline preload="none" width="540" height="1168" poster="assets/fieldstrip-guide-glock19-poster.jpg" src="assets/fieldstrip-guide-glock19.mp4" aria-label="One guide followed start to finish: the Glock 19, from the safety check to reassembly"></video>
     <figcaption>One guide, start to finish: the Glock 19, from the safety check to reassembly. 28 seconds, no sound.</figcaption>
   </figure>
+
+  <div class="proof">
+    <div><p class="proofk">App Store rating</p><p class="proofv"><b>5.0</b>, 2 ratings</p></div>
+    <blockquote class="review">
+      <p class="rt">App is really good</p>
+      <p>&ldquo;Wasn&rsquo;t sure I needed this but it came highly recommended and now I don&rsquo;t know how I lived without it. No subscription required.&rdquo;</p>
+      <p class="who">Half flip95, App Store, Nov 27</p>
+    </blockquote>
+  </div>
 
   <section id="product">
     <span class="secno">1.0</span>
