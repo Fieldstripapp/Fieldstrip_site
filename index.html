@@ -78,9 +78,13 @@ nav a:hover{color:var(--amber);text-decoration:none}
 .fig3 img{display:block;width:100%;height:auto;border-radius:4px}
 .fig3 .cap{max-width:700px;margin:12px 0 0;font-size:14px;color:var(--muted)}
 
-/* home reel: the three-minute widescreen cut at the top of the page (Darren 2026-11-21). The 16:9 box is reserved before the file loads so nothing below it jumps. */
-.reel{margin:28px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:4px;overflow:hidden}
-.reel video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;background:var(--panel)}
+/* the short clip (site rework 2026-12-08, item 9): one guide, the Glock 19, followed start to finish on the app's own page.
+   Muted (no sound track), tap to play, poster first; the portrait box is reserved before the file loads.
+   The three-minute cut (Darren 2026-11-21) is now a plain link lower down, not an embed. */
+.clip{margin:34px auto 0;max-width:320px}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:540 / 1168;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.clip figcaption{margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--muted);text-align:center}
+.walklink{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
 /* store buttons: one row under the video, above the headline (Darren 2026-11-24). The site's own amber button, drawn as text: no store badge art. The names stay "App Store" and "Google Play", never capitals. */
 .stores{display:flex;gap:12px;margin:18px 0 0}
 .storebtn{flex:0 1 236px;min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 12px;font-family:var(--mono);text-align:center;text-transform:none;color:var(--ink);background:var(--amber);border:1px solid var(--amber);border-radius:3px}
@@ -258,9 +262,10 @@ footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 40px}
     <li><figure><img src="assets/shots/ammo-locker.webp" width="480" height="1039" loading="lazy" decoding="async" alt="The Fieldstrip ammo locker: rounds on hand by caliber and load, with a low-stock line for each caliber"><figcaption>The ammo locker, counted down when you log a range session.</figcaption></figure></li>
   </ul>
 
-  <div class="reel">
-    <video autoplay muted playsinline controls preload="metadata" poster="assets/fieldstrip-home-poster.jpg" src="assets/fieldstrip-home-3min.mp4"></video>
-  </div>
+  <figure class="clip">
+    <video controls muted playsinline preload="none" width="540" height="1168" poster="assets/fieldstrip-guide-glock19-poster.jpg" src="assets/fieldstrip-guide-glock19.mp4" aria-label="One guide followed start to finish: the Glock 19, from the safety check to reassembly"></video>
+    <figcaption>One guide, start to finish: the Glock 19, from the safety check to reassembly. 28 seconds, no sound.</figcaption>
+  </figure>
 
   <section id="product">
     <span class="secno">1.0</span>
@@ -280,6 +285,7 @@ footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 40px}
       <p class="benchhead"><span class="k">AT THE BENCH</span>Built for the cleaning session</p>
       <p>The serious hobbyist doesn't strip a firearm on a phone screen. Fieldstrip runs full-screen on a tablet propped at the bench — large type, step-by-step pacing you set by hand, and records that update as you work. Everything runs on the device, phone and tablet alike &mdash; your records never leave your phone &mdash; so the cleaning mat is the only thing on the bench that needs your attention.</p>
     </div>
+    <p class="walklink"><a href="https://youtu.be/HC2XqY0Y1TY">Watch the full walkthrough</a></p>
   </section>
 
   <section id="capability">
