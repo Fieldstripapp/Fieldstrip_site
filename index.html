@@ -81,12 +81,6 @@ nav a:hover{color:var(--amber);text-decoration:none}
 /* home reel: the three-minute widescreen promo (Darren 2026-11-21), back on the page 2026-12-10 directly under the headline's store buttons, above the screenshots. Same file and poster as before the rework; it plays only when tapped (no autoplay), sound off until the visitor turns it on. The 16:9 box is reserved before the file loads so nothing below it jumps. */
 .reel{margin:28px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:4px;overflow:hidden}
 .reel video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;background:var(--panel)}
-/* the short clip (site rework 2026-12-08, item 9): one guide, the Glock 19, followed start to finish on the app's own page.
-   Muted (no sound track), tap to play, poster first; the portrait box is reserved before the file loads.
-   The three-minute cut (Darren 2026-11-21) is now a plain link lower down, not an embed. */
-.clip{margin:34px auto 0;max-width:320px}
-.clip video{display:block;width:100%;height:auto;aspect-ratio:540 / 1168;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.clip figcaption{margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--muted);text-align:center}
 /* proof (site rework 2026-12-08, item 6): the App Store rating and the one review, word for word, as the public listing shows them */
 .proof{display:grid;grid-template-columns:auto 1fr;gap:16px 30px;align-items:start;margin:34px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:20px 22px}
 .proofk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
@@ -97,7 +91,6 @@ nav a:hover{color:var(--amber);text-decoration:none}
 .review p{font-size:15px;color:var(--bone);margin:0}
 .review .who{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
 @media(max-width:600px){.proof{grid-template-columns:1fr}}
-.walklink{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
 /* store buttons: one row under the video, above the headline (Darren 2026-11-24). The site's own amber button, drawn as text: no store badge art. The names stay "App Store" and "Google Play", never capitals. */
 .stores{display:flex;gap:12px;margin:18px 0 0}
 .storebtn{flex:0 1 236px;min-width:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 12px;font-family:var(--mono);text-align:center;text-transform:none;color:var(--ink);background:var(--amber);border:1px solid var(--amber);border-radius:3px}
@@ -244,11 +237,6 @@ footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 40px}
     <li><figure><img src="assets/shots/ammo-locker.webp" width="480" height="1039" loading="lazy" decoding="async" alt="The Fieldstrip ammo locker: rounds on hand by caliber and load, with a low-stock line for each caliber"><figcaption>The ammo locker, counted down when you log a range session.</figcaption></figure></li>
   </ul>
 
-  <figure class="clip">
-    <video controls muted playsinline preload="none" width="540" height="1168" poster="assets/fieldstrip-guide-glock19-poster.jpg" src="assets/fieldstrip-guide-glock19.mp4" aria-label="One guide followed start to finish: the Glock 19, from the safety check to reassembly"></video>
-    <figcaption>One guide, start to finish: the Glock 19, from the safety check to reassembly. 28 seconds, no sound.</figcaption>
-  </figure>
-
   <div class="proof">
     <div><p class="proofk">App Store rating</p><p class="proofv"><b>5.0</b>, 2 ratings</p></div>
     <blockquote class="review">
@@ -275,7 +263,6 @@ footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 40px}
       <p class="benchhead"><span class="k">AT THE BENCH</span>Built for the cleaning session</p>
       <p>It runs full-screen on a tablet propped by the mat, with large type and a pace you set by hand.</p>
     </div>
-    <p class="walklink"><a href="https://youtu.be/HC2XqY0Y1TY">Watch the full walkthrough</a></p>
   </section>
   <div class="stores storesafter">
     <a class="storebtn" href="https://apps.apple.com/app/id6823353340" aria-label="Fieldstrip on the App Store"><span class="storename">App Store</span><span class="storefor">iPhone and iPad</span></a>
