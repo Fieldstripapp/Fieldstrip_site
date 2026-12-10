@@ -18,6 +18,8 @@
 // Guns" (/get keeps its own); the top row of buttons sits directly under the headline with the covered box under it; the
 // same pair repeats after every section, 8 pairs in all, every one Apple's first and spelled exactly; the Free and Pro
 // lead carries the ordered price sentence, and the home page carries no other price (every other page carries none).
+// Video back, 2026-12-10 (Darren's word 04:18/04:19, ORDER.md in Fieldstrip-Reports/site-video-back-2026-12-10): the covered
+// box and the pair beside its matches are gone, so 7 pairs in all, and the promo video sits directly under the top row.
 // Nothing goes to either store: inside the check every request to a host other than the site itself and the two font
 // hosts is refused before it leaves the PC, and the check only reads the address that was asked for.
 // When it serves the folder itself, /get is answered from get.html, the way the live host does.
@@ -37,7 +39,7 @@ const PAGES = ['/', '/get', '/privacy.html', '/support.html', '/terms.html'];
 const HOME_TITLE = 'Fieldstrip: Gun Cleaning and Field Strip Guides for 1,300+ Guns';
 const HEADLINE = 'Step-by-step cleaning guides for 1,300+ guns and growing.';
 const PRICE = 'Pro is a one-time purchase: $9.99 through New Year’s Day, then $14.99. No subscription. Pay once.';
-const PAIRS = 8;
+const PAIRS = 7;
 const DESC = 'Fieldstrip is a firearm maintenance and record-keeping app with no cloud and no accounts: step-by-step guides, ammunition tracking, and a complete logbook for every firearm you own. Lake Havasu City, Arizona.';
 const CARD_TITLE = 'Fieldstrip: firearm maintenance guides';   // /get's link-preview title, as it was
 const HOME_CARD_TITLE = HOME_TITLE;
@@ -226,12 +228,12 @@ async function lookAtPage() {
 // Runs in the home page: where the row sits, that the video box does not move for it, the strip tag and the two sentences.
 function lookAtHome() {
   const box = el => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height, b: r.bottom }; };
-  const row = document.querySelector('main .stores'), h1 = document.querySelector('.hero h1'), covered = document.getElementById('covered');
-  const out = { row: !!(row && h1 && covered) };
+  const row = document.querySelector('main .stores'), h1 = document.querySelector('.hero h1'), reel = document.querySelector('main .reel');
+  const out = { row: !!(row && h1 && reel) };
   if (out.row) {
     out.headline = [...h1.childNodes].map(n => n.nodeName === 'BR' ? ' ' : n.textContent).join('').replace(/\s+/g, ' ').trim();   // the words as written (the page draws them in capitals)
     out.underHeadline = row.previousElementSibling === h1.closest('.hero') && box(h1).b <= box(row).t;
-    out.coveredNext = row.nextElementSibling === covered;
+    out.reelNext = row.nextElementSibling === reel;
     out.gap = box(row).t - box(h1.closest('.hero')).b;
   }
   out.pairs = [...document.querySelectorAll('main .stores')].map(r => [...r.querySelectorAll('a')].map(a => a.getAttribute('href')));
@@ -365,7 +367,7 @@ if (!CHROME) {
     looks[size] = b.map(x => x.look).join(' ## ');
     ok(exact(b), `a. ${name}: the top row is one link to the Apple address and one to the Google address, spelled exactly, Apple's first`, b.map(x => x.href).join(' , ') || 'no store link');
     ok(h.pairs && h.pairs.length === PAIRS && h.pairs.every(x => x.length === 2 && x[0] === APPLE && x[1] === GOOGLE) && all.length === PAIRS * 2,
-      `rework. ${name}: ${PAIRS} rows of the same two buttons (top, beside the covered box's matches, after each of the six sections), every one Apple's first, spelled exactly`, `${h.pairs ? h.pairs.length : 0} rows, ${all.length} store links`);
+      `rework. ${name}: ${PAIRS} rows of the same two buttons (top, and after each of the six sections), every one Apple's first, spelled exactly`, `${h.pairs ? h.pairs.length : 0} rows, ${all.length} store links`);
     if (b.length !== 2) continue;
     const side = Math.abs(b[0].box.t - b[1].box.t) < 1 && b[0].box.r <= b[1].box.l, stacked = b[0].box.b <= b[1].box.t && Math.abs(b[0].box.l - b[1].box.l) < 1;
     ok(b.every(x => x.shown && x.onScreen), `a. ${name}: both buttons are fully on the first screen`, `buttons end at ${Math.round(Math.max(b[0].box.b, b[1].box.b))}px of ${vh}px, ${side ? 'side by side' : stacked ? 'stacked' : 'NOT in a row'}`);
@@ -375,7 +377,7 @@ if (!CHROME) {
     ok(p.page.sideways <= 0, `a. ${name}: nothing scrolls sideways`);
     ok(drawn(b[0], 0) && drawn(b[1], 1), `a. ${name}: the names are drawn "App Store" and "Google Play", not in capitals`, b.map(x => x.name ? `"${x.name.drawn}"` : 'no name').join(' and '));
     ok(b[0].label === 'Fieldstrip on the App Store' && b[1].label === 'Fieldstrip on Google Play' && b.every(x => x.target === null), `a. ${name}: each link has its spoken name and opens in the same tab`);
-    ok(h.row && h.headline === HEADLINE && h.underHeadline && h.coveredNext && h.gap >= 0 && h.gap <= 40, `rework. ${name}: the row sits directly under the headline ("${HEADLINE}") and its line, with the covered box directly under the row`, h.row ? `"${h.headline}", ${Math.round(h.gap)}px under the headline and its line` : 'row, headline or covered box missing');
+    ok(h.row && h.headline === HEADLINE && h.underHeadline && h.reelNext && h.gap >= 0 && h.gap <= 40, `rework. ${name}: the row sits directly under the headline ("${HEADLINE}") and its line, with the promo video directly under the row`, h.row ? `"${h.headline}", ${Math.round(h.gap)}px under the headline and its line` : 'row, headline or promo video missing');
     ok(reqs.every(r => r.host === baseHost || FONT_HOSTS.includes(r.host)), `a. ${name}: the home page asks neither store for anything`, [...new Set(reqs.map(r => r.host))].join(', '));
     if (size === 'computer') {
       ok(h.strip.length === 1 && h.strip[0] === `app-id=${APP_ID}`, 'b. the strip tag is in the head as the browser reads it', h.strip.join(' , '));
@@ -389,7 +391,7 @@ if (!CHROME) {
     await visit(`${base}/?check=${Date.now()}`, { size });
     const p = await evaluate(`(async () => ({ page: await (${lookAtPage})(), home: (${lookAtHome})() }))()`);
     const b = p ? p.page.buttons.slice(0, 2) : [], h = p ? p.home : {};
-    ok(exact(b) && h.underHeadline && h.coveredNext && b.every(x => x.box.h >= 44 && !x.crossing.length && x.whole && x.name && x.name.whole && x.sub && x.sub.whole) && p.page.sideways <= 0 && drawn(b[0], 0) && drawn(b[1], 1),
+    ok(exact(b) && h.underHeadline && h.reelNext && b.every(x => x.box.h >= 44 && !x.crossing.length && x.whole && x.name && x.name.whole && x.sub && x.sub.whole) && p.page.sideways <= 0 && drawn(b[0], 0) && drawn(b[1], 1),
       `a. ${name}: the top buttons sit directly under the headline, 44 px or taller, nothing overlapping, cut off or scrolling sideways`, b.length === 2 ? `${b.map(x => `${Math.round(x.box.w)}x${Math.round(x.box.h)}`).join(' and ')}, ${Math.abs(b[0].box.t - b[1].box.t) < 1 ? 'side by side' : 'stacked'}` : 'buttons missing');
   }
 
