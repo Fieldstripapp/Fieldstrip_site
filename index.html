@@ -78,6 +78,9 @@ nav a:hover{color:var(--amber);text-decoration:none}
 .fig3 img{display:block;width:100%;height:auto;border-radius:4px}
 .fig3 .cap{max-width:700px;margin:12px 0 0;font-size:14px;color:var(--muted)}
 
+/* home reel: the three-minute widescreen promo (Darren 2026-11-21), back on the page 2026-12-10 directly under the headline's store buttons, above the screenshots. Same file and poster as before the rework; it plays only when tapped (no autoplay), sound off until the visitor turns it on. The 16:9 box is reserved before the file loads so nothing below it jumps. */
+.reel{margin:28px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:4px;overflow:hidden}
+.reel video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;background:var(--panel)}
 /* the short clip (site rework 2026-12-08, item 9): one guide, the Glock 19, followed start to finish on the app's own page.
    Muted (no sound track), tap to play, poster first; the portrait box is reserved before the file loads.
    The three-minute cut (Darren 2026-11-21) is now a plain link lower down, not an embed. */
@@ -228,6 +231,10 @@ footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 40px}
   <div class="stores">
     <a class="storebtn" href="https://apps.apple.com/app/id6823353340" aria-label="Fieldstrip on the App Store"><span class="storename">App Store</span><span class="storefor">iPhone and iPad</span></a>
     <a class="storebtn" href="https://play.google.com/store/apps/details?id=com.fieldstripllc.fieldstrip" aria-label="Fieldstrip on Google Play"><span class="storename">Google Play</span><span class="storefor">Android</span></a>
+  </div>
+
+  <div class="reel">
+    <video muted playsinline controls preload="metadata" poster="assets/fieldstrip-home-poster.jpg" src="assets/fieldstrip-home-3min.mp4"></video>
   </div>
 
   <ul class="shots" aria-label="Screens from the app">
