@@ -1,0 +1,105 @@
+# Fieldstrip
+
+> Step-by-step cleaning guides for 1,300+ guns and growing.
+> The full guide is free in the Fieldstrip app. It works offline, with no account.
+
+## Pistols
+
+- [How to field strip and clean the Beretta 92FS](https://fieldstripapp.com/guides/beretta-92fs/)
+- [How to field strip and clean the Glock 17](https://fieldstripapp.com/guides/glock-17/)
+- [How to field strip and clean the Glock 19 (Gen 3-6)](https://fieldstripapp.com/guides/glock-19/)
+- [How to field strip and clean the Glock 26](https://fieldstripapp.com/guides/glock-26/)
+- [How to field strip and clean the Glock 43](https://fieldstripapp.com/guides/glock-43/)
+- [How to field strip and clean the Glock 43X](https://fieldstripapp.com/guides/glock-43x/)
+- [How to field strip and clean the Glock 43X MOS](https://fieldstripapp.com/guides/glock-43x-mos/)
+- [How to field strip and clean the Glock 48](https://fieldstripapp.com/guides/glock-48/)
+- [How to field strip and clean the Ruger LCP](https://fieldstripapp.com/guides/ruger-lcp/)
+- [How to field strip and clean the Ruger LCP II](https://fieldstripapp.com/guides/ruger-lcp-ii/)
+- [How to field strip and clean the Ruger LCP MAX](https://fieldstripapp.com/guides/ruger-lcp-max/)
+- [How to field strip and clean the Ruger Mark IV](https://fieldstripapp.com/guides/ruger-mark-iv/)
+- [How to field strip and clean the SIG Sauer P320 Compact](https://fieldstripapp.com/guides/sig-sauer-p320-compact/)
+- [How to field strip and clean the SIG Sauer P365](https://fieldstripapp.com/guides/sig-sauer-p365/)
+- [How to field strip and clean the SIG Sauer P365 XL](https://fieldstripapp.com/guides/sig-sauer-p365-xl/)
+- [How to field strip and clean the Smith & Wesson M&P Shield Plus](https://fieldstripapp.com/guides/smith-wesson-mp-shield-plus/)
+- [How to field strip and clean the Smith & Wesson M&P9 M2.0 Compact](https://fieldstripapp.com/guides/smith-wesson-mp9-m2-0-compact/)
+- [How to field strip and clean the Smith & Wesson M&P9 Shield](https://fieldstripapp.com/guides/smith-wesson-mp9-shield/)
+- [How to field strip and clean the Springfield Armory Hellcat](https://fieldstripapp.com/guides/springfield-armory-hellcat/)
+- [How to field strip and clean the Taurus G2C](https://fieldstripapp.com/guides/taurus-g2c/)
+- [How to field strip and clean the Taurus G3C](https://fieldstripapp.com/guides/taurus-g3c/)
+- [How to field strip and clean the Taurus TX22](https://fieldstripapp.com/guides/taurus-tx22/)
+- [How to field strip and clean the Auto-Ordnance 1911A1](https://fieldstripapp.com/guides/auto-ordnance-1911a1/)
+
+## Rifles
+
+- [How to field strip and clean the Henry Classic Lever H001](https://fieldstripapp.com/guides/henry-classic-lever-h001/)
+- [How to field strip and clean the Marlin 336](https://fieldstripapp.com/guides/marlin-336/)
+- [How to field strip and clean the Marlin Model 60](https://fieldstripapp.com/guides/marlin-model-60/)
+- [How to field strip and clean the Palmetto State Armory PA-15](https://fieldstripapp.com/guides/palmetto-state-armory-pa-15/)
+- [How to field strip and clean the Remington 700 (ADL/BDL/SPS)](https://fieldstripapp.com/guides/remington-700/)
+- [How to field strip and clean the Ruger 10/22 Carbine](https://fieldstripapp.com/guides/ruger-10-22-carbine/)
+- [How to field strip and clean the Ruger American](https://fieldstripapp.com/guides/ruger-american/)
+- [How to field strip and clean the Ruger AR-556](https://fieldstripapp.com/guides/ruger-ar-556/)
+- [How to field strip and clean the Savage Axis II](https://fieldstripapp.com/guides/savage-axis-ii/)
+- [How to field strip and clean the Smith & Wesson M&P15 Sport II](https://fieldstripapp.com/guides/smith-wesson-mp15-sport-ii/)
+
+## Shotguns
+
+- [How to field strip and clean the Mossberg 500](https://fieldstripapp.com/guides/mossberg-500/)
+- [How to field strip and clean the Mossberg Maverick 88](https://fieldstripapp.com/guides/mossberg-maverick-88/)
+- [How to field strip and clean the Remington 870 Express](https://fieldstripapp.com/guides/remington-870-express/)
+
+## Revolvers
+
+- [How to field strip and clean the Heritage Rough Rider](https://fieldstripapp.com/guides/heritage-rough-rider/)
+- [How to field strip and clean the Ruger LCR .38](https://fieldstripapp.com/guides/ruger-lcr-38/)
+- [How to field strip and clean the Ruger Wrangler](https://fieldstripapp.com/guides/ruger-wrangler/)
+- [How to field strip and clean the Smith & Wesson 442](https://fieldstripapp.com/guides/smith-wesson-442/)
+- [How to field strip and clean the Smith & Wesson 642](https://fieldstripapp.com/guides/smith-wesson-642/)
+- [How to field strip and clean the Smith & Wesson 686](https://fieldstripapp.com/guides/smith-wesson-686/)
+- [How to field strip and clean the Taurus 856](https://fieldstripapp.com/guides/taurus-856/)
+- [How to field strip and clean the Taurus Judge](https://fieldstripapp.com/guides/taurus-judge/)
+
+## Suppressors
+
+- [How to field strip and clean the Banish (Silencer Central) Banish 30](https://fieldstripapp.com/guides/banish-banish-30/)
+- [How to field strip and clean the Dead Air Sandman-S](https://fieldstripapp.com/guides/dead-air-sandman-s/)
+- [How to field strip and clean the SilencerCo Omega 300](https://fieldstripapp.com/guides/silencerco-omega-300/)
+- [How to field strip and clean the SilencerCo Sparrow 22](https://fieldstripapp.com/guides/silencerco-sparrow-22/)
+
+## By family
+
+- [How to field strip and clean an AR-15](https://fieldstripapp.com/guides/ar-15/)
+- [How to field strip and clean a Glock](https://fieldstripapp.com/guides/glock/)
+- [How to field strip and clean a 1911](https://fieldstripapp.com/guides/1911/)
+- [How to field strip and clean a pump shotgun](https://fieldstripapp.com/guides/pump-shotgun/)
+- [How to field strip and clean a revolver](https://fieldstripapp.com/guides/revolver/)
+- [How to field strip and clean a suppressor](https://fieldstripapp.com/guides/suppressor/)
+
+## By issued name
+
+- [How to field strip and clean the M4](https://fieldstripapp.com/guides/m4/)
+- [How to field strip and clean the M4A1](https://fieldstripapp.com/guides/m4a1/)
+- [How to field strip and clean the M4 Carbine](https://fieldstripapp.com/guides/m4-carbine/)
+- [How to field strip and clean the M16](https://fieldstripapp.com/guides/m16/)
+- [How to field strip and clean the M16A2](https://fieldstripapp.com/guides/m16a2/)
+- [How to field strip and clean the M16A4](https://fieldstripapp.com/guides/m16a4/)
+- [How to field strip and clean the M7](https://fieldstripapp.com/guides/m7/)
+- [How to field strip and clean the XM7](https://fieldstripapp.com/guides/xm7/)
+- [How to field strip and clean the M9](https://fieldstripapp.com/guides/m9/)
+- [How to field strip and clean the M1014](https://fieldstripapp.com/guides/m1014/)
+- [How to field strip and clean the M110](https://fieldstripapp.com/guides/m110/)
+- [How to field strip and clean the Mk 16](https://fieldstripapp.com/guides/mk-16/)
+- [How to field strip and clean the Mk 17](https://fieldstripapp.com/guides/mk-17/)
+- [How to field strip and clean the M17](https://fieldstripapp.com/guides/m17/)
+- [How to field strip and clean the M18](https://fieldstripapp.com/guides/m18/)
+- [How to field strip and clean the M14](https://fieldstripapp.com/guides/m14/)
+- [How to field strip and clean the M590A1](https://fieldstripapp.com/guides/m590a1/)
+- [How to field strip and clean the M27](https://fieldstripapp.com/guides/m27/)
+- [How to field strip and clean the M27 IAR](https://fieldstripapp.com/guides/m27-iar/)
+- [How to field strip and clean the M24](https://fieldstripapp.com/guides/m24/)
+- [How to field strip and clean the M40](https://fieldstripapp.com/guides/m40/)
+- [How to field strip and clean the Mk 25](https://fieldstripapp.com/guides/mk-25/)
+
+## Index
+
+- [Guides](https://fieldstripapp.com/guides/)
