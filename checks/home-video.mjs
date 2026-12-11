@@ -81,8 +81,13 @@ ok(!/\sloop[\s>]/.test(tag), 'video does not loop');
 ok(!/<script[^>]*>[^<]*\.play\(/.test(html), 'no script on the page starts the video (the attribute alone does)');
 // Nothing else on the page changes: normalise line endings, take the one added word out, and PREV's page must remain.
 const lf = s => s.replace(/\r\n/g, '\n');
-const minusAuto = lf(html).split('<video autoplay muted').join('<video muted');
-ok(lf(html) !== lf(prevHtml) && minusAuto === lf(prevHtml), `nothing else on the page changed: byte for byte ${PREV}'s page with only autoplay added`, minusAuto === lf(prevHtml) ? (lf(html) === lf(prevHtml) ? `identical to ${PREV}: autoplay was not added` : '') : 'the page differs from ' + PREV + ' beyond autoplay');
+// Brought in line 2026-12-10 (guide-pages-2026-12-10, Darren's order section 4): the footer carries one more link, "Guides" to
+// /guides/, written once in the footer row; that one line is taken out too before PREV's page must remain.
+const GUIDES_LINK = '    <a href="guides/">GUIDES</a>\n';
+const footRow = (lf(html).match(/<div class="plate footrow">[\s\S]*?<\/div>/) || [''])[0];
+ok(lf(html).split(GUIDES_LINK).length === 2 && footRow.includes(GUIDES_LINK), 'the footer row carries the one "Guides" link to /guides/, once', footRow.includes(GUIDES_LINK) ? '' : 'not in the footer row');
+const minusAuto = lf(html).split('<video autoplay muted').join('<video muted').split(GUIDES_LINK).join('');
+ok(lf(html) !== lf(prevHtml) && minusAuto === lf(prevHtml), `nothing else on the page changed: byte for byte ${PREV}'s page with only autoplay and the footer's Guides link added`, minusAuto === lf(prevHtml) ? (lf(html) === lf(prevHtml) ? `identical to ${PREV}: autoplay was not added` : '') : 'the page differs from ' + PREV + ' beyond autoplay');
 const poster = (tag.match(/poster="([^"]+)"/) || [])[1];
 const src = (tag.match(/src="([^"]+)"/) || [])[1];
 for (const [what, path, want] of [['the poster', poster, POSTER], ['the video file', src, VIDEO]]) {
@@ -180,7 +185,10 @@ if (!CHROME) {
     await sleep(3000);
   };
   // every element's place on the page, in document order: tag, class and its box (rounded to the pixel)
-  const LAYOUT = `(async () => { await document.fonts.ready; return [...document.body.querySelectorAll('*')].map(e => { const r = e.getBoundingClientRect(); return e.tagName + '.' + (e.getAttribute('class') || '') + ' ' + [r.x, r.y + scrollY, r.width, r.height].map(Math.round).join(','); }); })()`;
+  // (brought in line 2026-12-10: the footer's Guides link is left out, and the footer's own elements are listed without their
+  // boxes, since the one added link reflows the footer row; everything above the footer is still held to the pixel, and the
+  // footer's lines are held apart and under one another by store-links.mjs)
+  const LAYOUT = `(async () => { await document.fonts.ready; return [...document.body.querySelectorAll('*')].filter(e => !e.matches('footer a[href="guides/"]')).map(e => { const r = e.getBoundingClientRect(); return e.tagName + '.' + (e.getAttribute('class') || '') + (e.closest('footer') ? '' : ' ' + [r.x, r.y + scrollY, r.width, r.height].map(Math.round).join(',')); }); })()`;
   await send('Page.enable');
   await send('Network.setCacheDisabled', { cacheDisabled: true });
   for (const [name, w, h] of [['phone 390x844', 390, 844], ['desktop 1440x900', 1440, 900]]) {

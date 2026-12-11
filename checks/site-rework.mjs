@@ -113,7 +113,9 @@ ok(reqScript(beforeHtml) && reqScript(beforeHtml) === reqScript(nowLF) && reqScr
     ['    <p class="walklink">', '  </section>'], ['<script src="assets/covered-list.js"></script>', '</body>']]) was = was && cut(was, a, b);
   // the video's box alone, exactly: anything slipped in beside it stays in the comparison
   const reelBox = (nowLF.match(/ {2}<div class="reel">\n {4}<video [^>\n]*><\/video>\n {2}<\/div>\n\n/g) || []);
-  const now = reelBox.length === 1 ? nowLF.replace(reelBox[0], () => '') : null;
+  // brought in line 2026-12-10 (guide-pages-2026-12-10, section 4): the footer's one Guides link, exactly, comes out as well
+  const GUIDES_LINK = '    <a href="guides/">GUIDES</a>\n';
+  const now = reelBox.length === 1 && nowLF.split(GUIDES_LINK).length === 2 ? nowLF.replace(reelBox[0], () => '').replace(GUIDES_LINK, () => '') : null;
   const A = noStyle(was), B = noStyle(now);
   let d = -1; if (A && B && A !== B) { d = 0; while (A[d] === B[d]) d++; }
   ok(!!A && !!B && A === B, `unchanged. outside the styles, the page is ${REWORK}'s byte for byte, less the checker, the clip and the walkthrough link, plus the video's box`,
