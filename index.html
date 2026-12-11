@@ -138,6 +138,10 @@ h2{font-family:var(--disp);font-weight:600;font-size:31px;letter-spacing:.05em;t
 .rule{height:1px;background:var(--line);margin:14px 0 30px}
 section p{max-width:700px;color:var(--muted);margin-bottom:16px}
 section p strong{color:var(--bone);font-weight:600}
+/* popular guides (2026-12-11): links to twelve guide pages, written by guidegen/guide-pages.mjs */
+.poplist{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 30px;max-width:900px}
+.poplist a{font-family:var(--mono);font-size:14px;letter-spacing:.03em}
+.popall{margin-top:24px;font-family:var(--mono);font-size:14px}
 
 .specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:8px 0 20px}
 .spec{background:var(--panel);padding:22px 20px 24px}
@@ -243,6 +247,26 @@ footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 40px}
       <p class="who">Half flip95, App Store, Nov 27</p>
     </blockquote>
   </div>
+
+  <section id="popular">
+    <h2>Popular guides</h2>
+    <div class="rule"></div>
+    <ul class="poplist">
+      <li><a href="guides/banish-banish-30/">Banish (Silencer Central) Banish 30</a></li>
+      <li><a href="guides/beretta-92fs/">Beretta 92FS</a></li>
+      <li><a href="guides/dead-air-sandman-s/">Dead Air Sandman-S</a></li>
+      <li><a href="guides/glock-17/">Glock 17</a></li>
+      <li><a href="guides/glock-19/">Glock 19 (Gen 3-6)</a></li>
+      <li><a href="guides/glock-26/">Glock 26</a></li>
+      <li><a href="guides/glock-43/">Glock 43</a></li>
+      <li><a href="guides/glock-43x/">Glock 43X</a></li>
+      <li><a href="guides/glock-43x-mos/">Glock 43X MOS</a></li>
+      <li><a href="guides/glock-48/">Glock 48</a></li>
+      <li><a href="guides/henry-classic-lever-h001/">Henry Classic Lever H001</a></li>
+      <li><a href="guides/heritage-rough-rider/">Heritage Rough Rider</a></li>
+    </ul>
+    <p class="popall"><a href="guides/">All guides</a></p>
+  </section>
 
   <section id="product">
     <h2>What it does</h2>

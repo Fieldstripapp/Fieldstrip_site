@@ -5,7 +5,8 @@
 // Reads, read only and through `git show` at named commits: the app's committed catalog and page (www/index.html), and the
 // library's committed shelf (index.json, guides/<id>.json). Reads guidegen/guide-capture.json (what the built app page showed
 // for each row's gate, from guidegen/guide-shots.mjs) and the pictures it made (assets/guides/<row>.webp). Writes guides/**,
-// sitemap.xml, robots.txt and llms.txt in this site folder, and nothing anywhere else.
+// sitemap.xml, robots.txt and llms.txt in this site folder, and the one "Popular guides" section of index.html (2026-12-11),
+// and nothing anywhere else.
 //
 // ⛔ Words. A page carries the guide's own text (copied from the shelf JSON field by field, never retyped), the gate as the
 // app showed it, catalog names, and the fixed lines of the order (FIXED below). Nothing else is a sentence. A citation is
@@ -415,7 +416,42 @@ ${tail}`;
   // the pictures no page uses any more are not served
   const used = new Set(S.pages.map(p => cap.rows[p.show.i].picture));
   for (const f of readdirSync(join(SITE, 'assets', 'guides'))) if (!used.has('assets/guides/' + f)) rmSync(join(SITE, 'assets', 'guides', f));
+  writePopular(S, out);
   return { src, S, written, H };
+}
+
+// ---- the home page's "Popular guides" (Darren's order site-links-fonts-2026-12-11, item 2) ----
+// The 12 highest-ranked gun pages by the same house ranking that chose the pages (buildSet keeps the gun pages in that
+// order), each link's text the page's gun name and nothing else, then one link "All guides". The block is written into
+// index.html in place of the one already there, or, the first time, directly before the "What it does" section.
+export const POPULAR_N = 12;
+export function popularBlock(S) {
+  const top = S.pages.filter(p => p.kind === 'gun').slice(0, POPULAR_N);
+  if (top.length !== POPULAR_N) throw new Error(`only ${top.length} gun pages for the home page's ${POPULAR_N} popular guides`);
+  return `  <section id="popular">
+    <h2>Popular guides</h2>
+    <div class="rule"></div>
+    <ul class="poplist">
+${top.map(p => `      <li><a href="guides/${p.slug}/">${esc(p.label)}</a></li>`).join('\n')}
+    </ul>
+    <p class="popall"><a href="guides/">All guides</a></p>
+  </section>
+
+`;
+}
+function writePopular(S, out) {
+  const file = join(out, 'index.html');
+  const raw = readFileSync(file, 'utf8'), eol = raw.includes('\r\n') ? '\r\n' : '\n';
+  let home = raw.replace(/\r\n/g, '\n');
+  const block = popularBlock(S), was = home.match(/ {2}<section id="popular">\n[\s\S]*?\n {2}<\/section>\n\n/g) || [];
+  if (was.length > 1) throw new Error('index.html holds the Popular guides section more than once');
+  if (was.length) home = home.replace(was[0], () => block);
+  else {
+    const at = '  <section id="product">\n';
+    if (home.split(at).length !== 2) throw new Error('index.html: the "What it does" section was not found exactly once');
+    home = home.replace(at, () => block + at);
+  }
+  writeFileSync(file, home.replace(/\n/g, eol));
 }
 
 function execGitShow(dir, commit, path) {
