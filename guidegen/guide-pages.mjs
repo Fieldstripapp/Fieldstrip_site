@@ -14,7 +14,9 @@
 // run as is (APP_FNS), and proved against a control before any page is written.
 // ⛔ Stale pages. Every page carries, out of sight, the shelf version, the guide id and the commits it was built from
 // (<meta name="fieldstrip-source">), so a later run can tell what moved. Re-run after guides change: see guidegen/README.md.
-import { readSources, buildSet, FAMILIES, byRank } from './guide-set.mjs';
+import { readSources, buildSet, FAMILIES, byRank, KINDS, refusedRows } from './guide-set.mjs';
+import { appHelpers, stepParts, partHtml, partText, fsStepsOf, undrawable, restLists } from './lib/body.mjs';
+export { appHelpers };
 import { writeFileSync, readFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,63 +55,7 @@ export const FIXED = {
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nameOf = c => c.mk + ' ' + c.md;
 
-// ---- the app's own citation and prohibition helpers, out of the committed page ----
-// a one-line `const` runs to its line's end; a function to its matching brace (the five helpers hold no brace in a string;
-// the control below is what proves the cut is whole)
-function cut(page, start, isFunction) {
-  const at = page.indexOf(start); if (at < 0) throw new Error('app helper not found: ' + start);
-  if (page.indexOf(start, at + 1) >= 0) throw new Error('app helper found twice: ' + start);
-  if (!isFunction) return page.slice(at, page.indexOf('\n', at)).replace(/\r$/, '');
-  let i = page.indexOf('{', at), d = 0;
-  for (; i < page.length; i++) { if (page[i] === '{') d++; else if (page[i] === '}') { d--; if (d === 0) break; } }
-  return page.slice(at, i + 1);
-}
-export function appHelpers(page) {
-  const code = [cut(page, 'const FS_CITE_NOTE='), cut(page, 'function citeShow(cite)', true), cut(page, 'function fsCiteNb(t)', true),
-    cut(page, 'const fsWhoShow='), cut(page, 'function fsProhibits(t)', true)].join('\n');
-  const fns = new Function(code + '\nreturn {citeShow, fsWhoShow, fsProhibits};')();
-  // control: known answers the app gives (a note in brackets dropped, a page number held to its number, a maker's
-  // "(…)" name shown short, an order read as a prohibition and a scope line not)
-  const c1 = fns.citeShow('Beretta 90 Series Operators Manual — UD6A0537 REV 0002 (form code printed on the page; the book prints no year) — DISASSEMBLY — FIELD STRIPPING, printed p.26-27');
-  const ok = c1 === 'Beretta 90 Series Operators Manual — UD6A0537 REV 0002 — DISASSEMBLY — FIELD STRIPPING, printed p.26-27'
-    && fns.fsWhoShow('Banish (Silencer Central)') === 'Silencer Central' && fns.fsProhibits('Do not use a patch.') && !fns.fsProhibits('These steps do not apply to the 9mm Carbine.');
-  if (!ok) throw new Error('the app helpers taken from the page failed their control: ' + JSON.stringify(c1));
-  return fns;
-}
-
-// ---- one step, drawn from its fields the way the app's libStepFrom + renderStep compose it ----
-function stepParts(g, st, H) {
-  const out = [];   // [class, text] in the order the app draws them; every text is a guide field or the app's own display of one
-  const fields = [st.action, st.prose, st.caution, st.aside, st.quote].filter(Boolean).join(' ');
-  const boxedNo = st.box === 'limit' && H.fsProhibits(st.quote) && st.no && st.no.q && fields.includes(st.no.q);
-  if (st.no && st.no.q && !boxedNo) out.push(['no', st.no.q, H.fsWhoShow(st.no.who || '') + (st.no.src ? ' \u00b7 ' + H.citeShow(st.no.src) : '')]);
-  if (st.box === 'passage') { out.push(['quote', st.quote, H.citeShow(st.cite)]); if (st.gloss) out.push(['p', st.gloss]); }
-  else {
-    if (st.action) out.push(['act', st.action]);
-    if (st.prose) out.push(['p', st.prose]);
-    if (st.caution) out.push(['caution', st.caution]);
-    if (st.aside) out.push(['aside', st.aside]);
-    if (st.box === 'quote') out.push(['quote', st.quote, H.citeShow(st.cite)]);
-    // stLimit: the maker's name, the quote and the citation; a quote that is an order is drawn as the red "Do not" box
-    else if (st.box === 'limit') out.push([H.fsProhibits(st.quote) ? 'no' : 'quote', st.quote, H.fsWhoShow(g.make) + ' \u00b7 ' + H.citeShow(st.cite)]);
-    else if (st.box === 'bilingual') out.push(['quote', st.quote, H.citeShow(st.cite) + ' \u00b7 ' + st.quoteLang], ['trans', st.quoteEnglish]);
-    else if (st.box !== 'none') throw new Error(`guide ${g.row}: step box "${st.box}" is not one this generator draws`);
-  }
-  if (st.warn) out.push(['warn', st.warnSrc === 'maker' ? '\u201c' + st.warn + '\u201d' : st.warn]);
-  return out;
-}
-const partHtml = ([k, t, c]) => {
-  if (k === 'act') return `<p class="act">${esc(t)}</p>`;
-  if (k === 'p') return `<p>${esc(t)}</p>`;
-  if (k === 'caution') return `<p class="caution">${esc(t)}</p>`;
-  if (k === 'aside') return `<p class="aside">${esc(t)}</p>`;
-  if (k === 'warn') return `<p class="warn">${esc(t)}</p>`;
-  if (k === 'trans') return `<p class="trans"><b>Our translation:</b> ${esc(t)}</p>`;
-  if (k === 'quote') return `<blockquote class="src"><p>\u201c${esc(t)}\u201d</p><cite>${esc(c)}</cite></blockquote>`;
-  if (k === 'no') return `<blockquote class="src no"><span class="noh">Do not</span><p>\u201c${esc(t)}\u201d</p><cite>${esc(c)}</cite></blockquote>`;
-  throw new Error('part ' + k);
-};
-const partText = ([k, t, c]) => k === 'quote' ? '\u201c' + t + '\u201d ' + c : k === 'no' ? 'Do not \u201c' + t + '\u201d ' + c : k === 'trans' ? 'Our translation: ' + t : t;
+// the app's own citation helpers and the step drawing live in lib/body.mjs (shared with the look-alike rule in guide-set.mjs)
 
 // ---- the page ----
 const CSS = `:root{--ink:#101317;--panel:#191E23;--line:#2A3138;--amber:#F59E0B;--bone:#E8E6E1;--muted:#8B949C;--red:#E5675C;
@@ -179,6 +125,13 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 36px}
 .footrow a{color:var(--muted)}.footrow a:hover{color:var(--amber)}
 .tmline{max-width:700px;margin-top:14px;font-size:11.5px;line-height:1.6;color:var(--muted)}`;
 
+// the index only (2026-12-11): kinds grouped by maker, in two columns where there is room; the maker's name in the same mono
+// label style the pages already use (.k)
+const IDX_CSS = `
+.idx .mks{columns:2 300px;column-gap:30px;max-width:900px}.idx .mk{break-inside:avoid;margin:0 0 14px}
+.idx .mk h3{font-family:var(--mono);font-size:11.5px;font-weight:400;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 2px}
+.idx .mk ul{columns:auto;max-width:none}`;
+
 const MARK = '<svg class="mark" viewBox="0 0 184 122" aria-hidden="true" focusable="false"><rect x="52" y="0" width="132" height="30" rx="9" fill="#3E4652"/><rect x="62" y="8" width="5" height="14" rx="2" fill="#14161A"/><rect x="73" y="8" width="5" height="14" rx="2" fill="#14161A"/><rect x="84" y="8" width="5" height="14" rx="2" fill="#14161A"/><rect x="26" y="46" width="132" height="30" rx="9" fill="#E8A33D"/><path d="M40.220 53.110H55.980C60.249 53.110 63.710 56.571 63.710 60.840C63.710 65.109 60.249 68.570 55.980 68.570H40.220C35.951 68.570 32.490 65.109 32.490 60.840C32.490 56.571 35.951 53.110 40.220 53.110Z" fill="#121418"/><rect x="0" y="92" width="132" height="30" rx="9" fill="#3E4652"/><polygon points="93.36,99.35 97.69,99.35 93.98,114.35 89.65,114.35" fill="#121418"/><polygon points="102.63,99.35 106.96,99.35 103.25,114.35 98.92,114.35" fill="#121418"/><polygon points="111.91,99.35 116.24,99.35 112.53,114.35 108.20,114.35" fill="#121418"/></svg>';
 // the home page's own header, nav and footer, with its in-page anchors pointed at the home page
 const HEADER = `<header>
@@ -211,7 +164,7 @@ const STORES = (cls = '') => `<div class="stores${cls}">
     <a class="storebtn" href="${APPLE}" aria-label="Fieldstrip on the App Store"><span class="storename">App Store</span><span class="storefor">iPhone and iPad</span></a>
     <a class="storebtn" href="${GOOGLE}" aria-label="Fieldstrip on Google Play"><span class="storename">Google Play</span><span class="storefor">Android</span></a>
   </div>`;
-const head = ({ title, desc, url, source, ld }) => `<!DOCTYPE html>
+const head = ({ title, desc, url, source, ld, css = '' }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -225,7 +178,7 @@ const head = ({ title, desc, url, source, ld }) => `<!DOCTYPE html>
 <meta name="apple-itunes-app" content="app-id=6823353340">
 <meta name="fieldstrip-source" content="${esc(JSON.stringify(source))}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-<style>${CSS}</style>
+<style>${CSS}${css}</style>
 </head>
 <body>
 ${HEADER}
@@ -248,10 +201,10 @@ function webpSize(file) {
 
 export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE }) {
   const src = readSources({ app, appRef, lib, libRef });
-  const S = buildSet(src);
+  const cap = JSON.parse(readFileSync(join(SITE, 'guidegen', 'guide-capture.json'), 'utf8'));
+  const S = buildSet(src, { site: SITE, refused: refusedRows(cap) });
   const page = execGitShow(app, src.appCommit, 'www/index.html');
   const H = appHelpers(page);
-  const cap = JSON.parse(readFileSync(join(SITE, 'guidegen', 'guide-capture.json'), 'utf8'));
   const url = slug => `${ORIGIN}/guides/${slug}/`;
   const bySlug = new Map(S.pages.map(p => [p.slug, p]));
   const gunPageOf = new Map(S.pages.filter(p => p.kind === 'gun').map(p => [p.row.i, p]));
@@ -316,11 +269,13 @@ export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE
     // them first, then the cleaning screens: measured on all 61 shown rows, the app's "STEP 1 / N" is this count plus the
     // guide's cleaning screens); Clean-phase steps are cleaning. The page shows the first three field-strip steps, numbers
     // the rest of the field strip on from 4 so the list ends at the answer's count, and lists the cleaning unnumbered.
-    const fsSteps = g.steps.filter(s => s.phase !== 'Clean'), cleanSteps = g.steps.filter(s => s.phase === 'Clean');
-    if (g.steps.slice(0, 3).some(s => s.phase === 'Clean')) throw new Error(`guide ${p.guideId}: a Clean-phase step is among its first three`);
+    // (2026-12-11) the guide's Inspect and Reassemble steps, which no page met before, are listed the same way, under their
+    // own phase names (lib/body.mjs restLists)
+    const fsSteps = fsStepsOf(g);
+    const cannot = undrawable(g, H); if (cannot) throw new Error(`guide ${p.guideId}: ${cannot}`);
     const shown = fsSteps.slice(0, 3), rest = fsSteps.slice(3);
     if (shown.length + rest.length !== strip) throw new Error('field strip count does not add up for ' + p.guideId);
-    const cleanTitles = [...cleanSteps.map(x => x.title), ...(g.cleaning || []).map(x => x.name)];
+    const after = restLists(g);
     const fam = p.familySlug && p.kind !== 'family' ? famPage(p.familySlug) : null;
     const alt = `The ${nm} guide open in the Fieldstrip app, on its first step`;
     const crumbs = [['Fieldstrip', '/'], ['Guides', '/guides/'], ...(fam ? [[fam.label, `/guides/${fam.slug}/`]] : []), [label, null]];
@@ -359,7 +314,7 @@ ${shown.map((s, i) => `      <li data-step="${i}"><span class="k">Step ${i + 1} 
 
   <section>
     <h2>${esc(FIXED.rest)}</h2>
-${rest.length ? `    <ol class="rest" start="4">\n${rest.map(s => `      <li>${esc(s.title)}</li>`).join('\n')}\n    </ol>\n` : ''}${cleanTitles.length ? `    <p class="k restk">Cleaning</p>\n    <ul class="rest">\n${cleanTitles.map(x => `      <li>${esc(x)}</li>`).join('\n')}\n    </ul>\n` : ''}${(g.deepSteps || []).length ? `    <p class="k restk">Deep Clean</p>\n    <ul class="rest">\n${g.deepSteps.map(s => `      <li>${esc(s.title)}</li>`).join('\n')}\n    </ul>\n` : ''}  </section>
+${rest.length ? `    <ol class="rest" start="4">\n${rest.map(s => `      <li>${esc(s.title)}</li>`).join('\n')}\n    </ol>\n` : ''}${after.map(([lab, items]) => `    <p class="k restk">${esc(lab)}</p>\n    <ul class="rest">\n${items.map(x => `      <li>${esc(x)}</li>`).join('\n')}\n    </ul>\n`).join('')}${(g.deepSteps || []).length ? `    <p class="k restk">Deep Clean</p>\n    <ul class="rest">\n${g.deepSteps.map(s => `      <li>${esc(s.title)}</li>`).join('\n')}\n    </ul>\n` : ''}  </section>
 
   <section>
     ${STORES()}
@@ -406,24 +361,33 @@ ${tail}`;
   }
 
   // D. the index
-  const groups = ['Pistols', 'Rifles', 'Shotguns', 'Revolvers', 'Suppressors'];
+  const groups = KINDS;
   const li = q => `      <li><a href="/guides/${q.slug}/">${esc(q.label)}</a>${q.kind === 'soldier' ? ` <span class="sub">(${esc(q.twins.map(nameOf).join(', '))})</span>` : ''}</li>`;
   const idxTitle = 'Field strip and cleaning guides | Fieldstrip';
   const idxLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Fieldstrip', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Guides' }] }] };
-  let ih = head({ title: idxTitle, desc: FIXED.indexTop, url: ORIGIN + '/guides/', source: { shelf: src.shelf, app: src.appCommit, lib: src.libCommit, kind: 'index', built: '__BUILT__' }, ld: idxLd });
+  // (2026-12-11, at about 250 gun pages) each kind is grouped by maker: makers A to Z, each maker's guns A to Z, under the
+  // maker's catalog name; the style for that is the index's own (IDX_CSS), so no other page's bytes change
+  const az = (a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' });
+  let ih = head({ title: idxTitle, desc: FIXED.indexTop, url: ORIGIN + '/guides/', source: { shelf: src.shelf, app: src.appCommit, lib: src.libCommit, kind: 'index', built: '__BUILT__' }, ld: idxLd, css: IDX_CSS });
   ih += `
   <p class="crumbs"><a href="/">Fieldstrip</a> / <span aria-current="page">Guides</span></p>
   <h1 style="margin-top:14px">Guides</h1>
   <p class="lead">${esc(FIXED.indexTop)}</p>
   ${STORES()}
-${groups.map(gp => { const ps = S.pages.filter(p => p.kind === 'gun' && p.row.gp === gp); return ps.length ? `
+${groups.map(gp => { const ps = S.pages.filter(p => p.kind === 'gun' && p.row.gp === gp); if (!ps.length) return '';
+    const makers = [...new Set(ps.map(p => p.row.mk))].sort(az);
+    return `
   <section class="idx">
     <h2>${gp}</h2>
-    <ul>
-${ps.map(li).join('\n')}
-    </ul>
-  </section>` : ''; }).join('')}
+    <div class="mks">
+${makers.map(mk => `      <div class="mk"><h3>${esc(mk)}</h3>
+        <ul>
+${ps.filter(p => p.row.mk === mk).sort((a, b) => az(a.label, b.label)).map(q => '  ' + li(q)).join('\n')}
+        </ul>
+      </div>`).join('\n')}
+    </div>
+  </section>`; }).join('')}
   <section class="idx">
     <h2>By family</h2>
     <ul>
@@ -495,8 +459,42 @@ ${tail}`;
 // index.html in place of the one already there, or, the first time, directly before the "What it does" section.
 export const POPULAR_N = 12;
 export const RELATED_MIN = 4, RELATED_MAX = 8;
+// (2026-12-11, Darren's order guide-pages-250-2026-12-11 section 4) the list is no longer the top of the ranking: it is these
+// twelve, in this order. A named gun is the gun page whose maker is the catalog's maker and whose model (a bracket set aside)
+// is the name; where none is exactly that, the highest-ranked gun page whose model starts with the name and a space (the
+// catalog has no plain "P320", "10/22" or "870" row). A family pick is the highest-ranked gun page in that family. Where a
+// pick has no page, the next-ranked gun page of the same kind not already listed takes its place (popularPicks says which).
+export const POPULAR = [
+  { want: 'Glock 19', mk: 'Glock', md: '19', gp: 'Pistols' }, { want: 'Glock 17', mk: 'Glock', md: '17', gp: 'Pistols' },
+  { want: 'Glock 43X', mk: 'Glock', md: '43X', gp: 'Pistols' }, { want: 'SIG P320', mk: 'SIG Sauer', md: 'P320', gp: 'Pistols' },
+  { want: 'SIG P365', mk: 'SIG Sauer', md: 'P365', gp: 'Pistols' }, { want: 'Beretta 92FS', mk: 'Beretta', md: '92FS', gp: 'Pistols' },
+  { want: 'the highest-ranked 1911 with a page', family: '1911', gp: 'Pistols' },
+  { want: 'the highest-ranked AR-15 with a page', family: 'ar-15', gp: 'Rifles' },
+  { want: 'Ruger 10/22', mk: 'Ruger', md: '10/22', gp: 'Rifles' }, { want: 'Remington 870', mk: 'Remington', md: '870', gp: 'Shotguns' },
+  { want: 'Mossberg 500', mk: 'Mossberg', md: '500', gp: 'Shotguns' },
+  { want: 'the highest-ranked suppressor with a page', family: 'suppressor', gp: 'Suppressors' },
+];
+export function popularPicks(S) {
+  const guns = S.pages.filter(p => p.kind === 'gun');   // in the house ranking already
+  const bare = md => String(md).replace(/\s*\([^)]*\)/g, '').trim();
+  const out = [];
+  for (const w of POPULAR) {
+    let page = null, how = '';
+    if (w.family) { const f = S.families.find(x => x.slug === w.family); page = f && guns.find(p => f.test(p.row)); how = page ? 'the highest-ranked gun page in the family' : ''; }
+    else {
+      const mine = guns.filter(p => p.row.mk === w.mk);
+      page = mine.find(p => bare(p.row.md) === w.md); how = page ? 'exact' : '';
+      if (!page) { page = mine.find(p => bare(p.row.md).startsWith(w.md + ' ')); how = page ? 'the highest-ranked gun page whose model starts with "' + w.md + '"' : ''; }
+    }
+    if (page && out.some(o => o.page === page)) page = null;
+    if (!page) { page = guns.find(p => p.row.gp === w.gp && !out.some(o => o.page === p)); how = 'no page for it: the next-ranked ' + w.gp.toLowerCase().replace(/s$/, '') + ' page in its place'; }
+    if (!page) throw new Error('no gun page at all for the popular pick ' + w.want);
+    out.push({ want: w.want, page, how });
+  }
+  return out;
+}
 export function popularBlock(S) {
-  const top = S.pages.filter(p => p.kind === 'gun').slice(0, POPULAR_N);
+  const top = popularPicks(S).map(x => x.page);
   if (top.length !== POPULAR_N) throw new Error(`only ${top.length} gun pages for the home page's ${POPULAR_N} popular guides`);
   return `  <section id="popular">
     <h2>Popular guides</h2>
@@ -535,5 +533,22 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const k = {}; for (const p of r.S.pages) k[p.kind] = (k[p.kind] || 0) + 1;
     console.log(`built ${r.written.length} pages (${Object.entries(k).map(x => x.join(' ')).join(', ')}, index 1) from app ${r.src.appCommit.slice(0, 8)} and shelf v${r.src.shelf} (library ${r.src.libCommit.slice(0, 8)}); sitemap.xml, robots.txt, llms.txt`);
     console.log('no page: ' + r.S.noPage.map(n => n.name).join(', '));
+    // --report <file>: which rows were chosen and why, which were skipped and why, what is left for the next batch, the
+    // family pages added and not added, and how each Popular guide was resolved (for the order's report; not served)
+    const rep = arg('--report');
+    if (rep) {
+      const nm = c => c.mk + ' ' + c.md, sel = r.S.sel;
+      writeFileSync(rep, JSON.stringify({
+        app: r.src.appCommit, lib: r.src.libCommit, shelf: r.src.shelf,
+        chosen: sel.chosen.map(c => ({ row: c.i, name: nm(c), kind: c.gp, tier: c.tr, family: sel.famKey(c), why: sel.why.get(c.i) })),
+        short: sel.short, given: sel.given.map(c => c.i),
+        skipped: sel.skipped.map(x => ({ row: x.row.i, name: nm(x.row), kind: x.row.gp, tier: x.row.tr, skip: x.kind, why: x.why })),
+        left: sel.left.map(c => ({ row: c.i, name: nm(c), kind: c.gp, tier: c.tr })),
+        families: r.S.families.map(f => ({ slug: f.slug, name: f.name, added: !!f.added, key: f.key || null })),
+        noFamily: r.S.noFamily,
+        popular: popularPicks(r.S).map(x => ({ want: x.want, slug: x.page.slug, name: x.page.label, how: x.how })),
+      }, null, 1) + '\n');
+      console.log('selection report: ' + rep);
+    }
   } catch (e) { console.log('REFUSED: ' + e.message); process.exit(2); }
 }

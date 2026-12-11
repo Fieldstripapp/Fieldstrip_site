@@ -17,7 +17,7 @@
 // PLANT=wrongstep  starts the walk one step on, so the title check must refuse (shown in the order's report).
 import { launch } from './lib/cdp.mjs';
 import { serve, shim } from './lib/demo.mjs';
-import { readSources, buildSet } from './guide-set.mjs';
+import { readSources, buildSet, refusedRows } from './guide-set.mjs';
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -31,13 +31,24 @@ if (!TREE || !RAW || !existsSync(join(TREE || '', 'index.html'))) { console.log(
 let src;
 try { src = readSources({ app: arg('--app'), appRef: arg('--app-ref', 'master'), lib: arg('--lib'), libRef: arg('--lib-ref', 'main') }); }
 catch (e) { console.log('REFUSED: ' + e.message); process.exit(2); }
-const S = buildSet(src);
+const capFile = join(SITE, 'guidegen', 'guide-capture.json');
+const cap = existsSync(capFile) ? JSON.parse(readFileSync(capFile, 'utf8')) : { rows: {} };
+cap.refused = cap.refused || {};
+const S = buildSet(src, { site: SITE, refused: refusedRows(cap) });
+const ALL = process.argv.includes('--all');
 const only = (arg('--only', '') || '').split(',').filter(Boolean);
-const rows = S.shotRows.filter(c => !only.length || only.includes(c.i));
-if (!rows.length) { console.log('REFUSED: no rows to shoot'); process.exit(2); }
+// (2026-12-11) by default only the rows that have no current picture (none yet, or one taken of another guide) are shot; the
+// pictures already taken stay, which is only sound when this store tree is the one they were taken of (checked below)
+const current = c => { const r = cap.rows[c.i]; return !!(r && r.guideId === S.lrow.get(c.i).guideId && existsSync(join(SITE, r.picture))); };
+const rows = S.shotRows.filter(c => only.length ? only.includes(c.i) : (ALL || !current(c)));
+if (!rows.length) { console.log('NOTHING TO SHOOT: every page has a current picture'); process.exit(0); }
 
 const sha = b => createHash('sha256').update(b).digest('hex');
 const treeSha = sha(readFileSync(join(TREE, 'index.html')));
+if (!ALL && Object.keys(cap.rows).length && (cap.storeTreeIndexSha256 !== treeSha || cap.appCommit !== src.appCommit || cap.libCommit !== src.libCommit)) {
+  console.log('REFUSED: the pictures already taken are of store tree ' + String(cap.storeTreeIndexSha256).slice(0, 12) + ' (app ' + String(cap.appCommit).slice(0, 8) + ', library ' + String(cap.libCommit).slice(0, 8) + '); this run is of ' + treeSha.slice(0, 12) + ' (app ' + src.appCommit.slice(0, 8) + ', library ' + src.libCommit.slice(0, 8) + '). Shoot them all again with --all.');
+  process.exit(2);
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const appSrv = await serve(resolve(TREE));
 const APP = `http://127.0.0.1:${appSrv.address().port}/index.html`;
@@ -89,11 +100,10 @@ const STATE = `({errs:(window.__errs||[]).filter(e=>!/^alert/.test(e)).slice(-3)
 
 mkdirSync(RAW, { recursive: true });
 mkdirSync(join(SITE, 'assets', 'guides'), { recursive: true });
-const capFile = join(SITE, 'guidegen', 'guide-capture.json');
-const cap = existsSync(capFile) ? JSON.parse(readFileSync(capFile, 'utf8')) : { rows: {} };
 const chrome = await launch('C:/Program Files/Google/Chrome/Application/chrome.exe');
 console.log('chrome pid ' + chrome.proc.pid + ' · store tree index.html sha256 ' + treeSha.slice(0, 12) + ' · app ' + src.appCommit.slice(0, 8) + ' · shelf v' + src.shelf);
 let bad = 0;
+const refusedNow = [], passedOnSecond = [];
 try {
   const p = await chrome.page(); await p.ready;
   await p.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true,
@@ -104,21 +114,30 @@ try {
   await p.goto(APP); await sleep(1200);
   for (const c of rows) {
     const g = src.guide(S.lrow.get(c.i).guideId);
-    // first as the app ships (the guide built in); only when the gun page has no FIELD STRIP, or the guide reads "Nothing published", does the page get the shelf
-    // copy the way it holds a downloaded guide, and the shot records which of the two it was
-    let built = true, res;
-    for (const lib of [null, g]) {
-      await p.eval(seed(c, lib)); await sleep(3800);
-      await p.eval(SETTLE);
-      res = await run(ROUTE(g.steps[0].title)); await p.eval(SETTLE); await sleep(400);
-      if (!(res && /no FIELD STRIP|Nothing published/.test(res.why || ''))) break;
-      built = false;
+    // (2026-12-11) a refused shot is tried a second time, from a fresh seed; a row refused both times is recorded in the
+    // capture's "refused" and gets no page in this batch (Darren's order guide-pages-250-2026-12-11, section 5)
+    let built, res, ok = false, tries = 0, lastWhy = '';
+    while (!ok && tries < 2) {
+      tries++;
+      // first as the app ships (the guide built in); only when the gun page has no FIELD STRIP, or the guide reads "Nothing published", does the page get the shelf
+      // copy the way it holds a downloaded guide, and the shot records which of the two it was
+      built = true;
+      for (const lib of [null, g]) {
+        await p.eval(seed(c, lib)); await sleep(3800);
+        await p.eval(SETTLE);
+        res = await run(ROUTE(g.steps[0].title)); await p.eval(SETTLE); await sleep(400);
+        if (!(res && /no FIELD STRIP|Nothing published/.test(res.why || ''))) break;
+        built = false;
+      }
+      const st = await p.eval(STATE);
+      ok = !!(res && res.ok) && !st.errs.length && !st.net.length;
+      const line = { row: c.i, try: tries, ok, builtIn: built, why: res && res.why, gateLines: res && res.gate ? res.gate.length : 0, note: res && res.note, errs: st.errs, net: st.net };
+      console.log(JSON.stringify(line));
+      if (!ok) lastWhy = (res && res.why || 'no answer') + (st.errs.length ? ' | errors: ' + st.errs.join(' / ') : '') + (st.net.length ? ' | network: ' + st.net.join(' ') : '');
     }
-    const st = await p.eval(STATE);
-    const ok = !!(res && res.ok) && !st.errs.length && !st.net.length;
-    const line = { row: c.i, ok, builtIn: built, why: res && res.why, gateLines: res && res.gate ? res.gate.length : 0, note: res && res.note, errs: st.errs, net: st.net };
-    console.log(JSON.stringify(line));
-    if (!ok) { bad++; continue; }
+    if (!ok) { bad++; refusedNow.push(c.i); cap.refused[c.i] = { times: (cap.refused[c.i] ? cap.refused[c.i].times : 0) + 2, why: lastWhy, at: new Date().toISOString() }; continue; }
+    if (cap.refused[c.i]) delete cap.refused[c.i];
+    if (tries > 1) passedOnSecond.push(c.i);
     const png = await p.screenshot();
     const rawPng = join(RAW, c.i + '.png'); writeFileSync(rawPng, png);
     const webp = join(SITE, 'assets', 'guides', c.i + '.webp');
@@ -131,7 +150,9 @@ try {
 } finally { chrome.close(); appSrv.close(); }
 Object.assign(cap, { _doc: 'Written by guidegen/guide-shots.mjs: what the built app page showed for each guide page row (gate heading and lines, the first step on screen) and the picture taken of it. The pages copy the gate from here; checks/guide-pages.mjs holds them to it.',
   appCommit: src.appCommit, storeTreeIndexSha256: treeSha, libCommit: src.libCommit, shelf: src.shelf, at: new Date().toISOString() });
-// a run with any refused shot leaves the capture as it was (the passing shots' pictures stay; re-run the failed rows)
-if (!bad) writeFileSync(capFile, JSON.stringify(cap, null, 1) + '\n');
-console.log(bad ? `REFUSED: ${bad} shot(s) failed their screen check` : `ALL ${rows.length} SHOTS PASSED THEIR SCREEN CHECK`);
+// (2026-12-11) the capture now keeps the passing shots and records each row refused twice, so the set can leave it out and the
+// next run shoots the row that takes its place. A planted run (PLANT=...) writes nothing: its refusals are the plant's.
+if (!process.env.PLANT) writeFileSync(capFile, JSON.stringify(cap, null, 1) + '\n');
+if (passedOnSecond.length) console.log('passed on the second try: ' + passedOnSecond.join(', '));
+console.log(bad ? `REFUSED TWICE: ${bad} row(s) failed their screen check twice (${refusedNow.join(', ')}); recorded, no page for them this batch; ${rows.length - bad} shot(s) passed` : `ALL ${rows.length} SHOTS PASSED THEIR SCREEN CHECK`);
 process.exit(bad ? 1 : 0);

@@ -17,8 +17,9 @@
 //   fixed    privacy, terms, support and /get are their df9b7f7 bytes with only the font lines changed, and draw the same
 //            pixels as df9b7f7's with its fonts on the site, at both sizes; the home page's request form, its fallback,
 //            its fine line and its script are df9b7f7's byte for byte
-//   popular  the home page has one "Popular guides" section: twelve links to the twelve highest-ranked gun pages (the
-//            house ranking worked out here from the catalog and the shelf, not read from the generator), each reading the
+//   popular  the home page has one "Popular guides" section: twelve links, the twelve guns Darren's order guide-pages-250-
+//            2026-12-11 names, in its order (worked out here from the gun pages on disk and the catalog, not read from the
+//            generator: the gun's page, or the highest-ranked page in a named family, or the next-ranked of its kind), each reading the
 //            gun's name only, each a page that exists, then "All guides" to /guides/; after the video, the screenshots and
 //            the rating block, before "What it does", below the first screen at both sizes; not in the top menu, and the
 //            footer's Guides link still there
@@ -67,9 +68,10 @@ const PLANTS = {
   privacy: { red: ['fixed'], why: /privacy\.html/, go: () => { const t = read('privacy.html'); const m = t.match(/<p>[^<]{20,}/); edit('privacy.html', m[0], m[0].replace(/ (\w+) /, ' $1 $1 ')); } },
   support: { red: ['fixed'], why: /support\.html/, go: () => edit('support.html', '</style>', 'h1{letter-spacing:.06em}\n</style>') },
   request: { red: ['fixed'], why: /request form/, go: () => edit('index.html', 'placeholder="e.g. LCP MAX"', 'placeholder="e.g. LCP Max"') },
-  popmissing: { red: ['popular'], why: /glock-99/, go: () => { const s = popSection(); edit('index.html', s, s.replace('<a href="guides/glock-48/">Glock 48</a>', '<a href="guides/glock-99/">Glock 48</a>')); } },
-  poporder: { red: ['popular'], why: /highest-ranked/, go: () => { const s = popSection(); const a = '      <li><a href="guides/glock-17/">Glock 17</a></li>\n', b = '      <li><a href="guides/glock-19/">Glock 19 (Gen 3-6)</a></li>\n'; edit('index.html', s, s.replace(a + b, b + a)); } },
-  popswap: { red: ['popular'], why: /highest-ranked/, go: () => { const s = popSection(); edit('index.html', s, s.replace('<a href="guides/heritage-rough-rider/">Heritage Rough Rider</a>', '<a href="guides/ruger-lcp/">Ruger LCP</a>')); } },
+  popmissing: { red: ['popular'], why: /glock-99/, go: () => { const s = popSection(); edit('index.html', s, s.replace('<a href="guides/glock-43x/">Glock 43X</a>', '<a href="guides/glock-99/">Glock 43X</a>')); } },
+  // (2026-12-11) the Popular list out of the order's twelve: two of them swapped, and one of them replaced by a page not in the twelve
+  poporder: { red: ['popular'], why: /the order's twelve, in its order/, go: () => { const s = popSection(); const a = '      <li><a href="guides/glock-17/">Glock 17</a></li>\n', b = '      <li><a href="guides/glock-19/">Glock 19 (Gen 3-6)</a></li>\n'; edit('index.html', s, s.replace(b + a, a + b)); } },
+  popswap: { red: ['popular'], why: /the order's twelve, in its order/, go: () => { const s = popSection(); edit('index.html', s, s.replace('<a href="guides/mossberg-500/">Mossberg 500</a>', '<a href="guides/ruger-lcp/">Ruger LCP</a>')); } },
   ownergone: { red: ['owner'], why: /google1da922187100eb8e\.html is at the site root/, go: () => put(OWNER, null) },
   ownerchanged: { red: ['owner'], why: /the one line/, go: () => put(OWNER, 'google-site-verification: google1da922187100eb8e.html\n\n') },
   ownerblocked: { red: ['owner'], why: /robots\.txt/, go: () => edit('robots.txt', 'Allow: /\n', 'Allow: /\nDisallow: /google\n') },
@@ -197,12 +199,26 @@ let top12 = [];
   const pub = c => { const r = LROW.get(c.i); return !!(r && r.guide === true && r.guideId); };
   const tier = c => typeof c.tr === 'number' ? c.tr : 99;
   const rank = (a, b) => (tier(a) - tier(b)) || (a.mk + ' ' + a.md).localeCompare(b.mk + ' ' + b.md);
-  const FAM = [c => /(^|-)AR15$/.test(c.fm || ''), c => c.mk === 'Glock', c => /1911/.test(c.fm || ''), c => c.gp === 'Shotguns' && /^PUMP/.test(c.fm || ''), c => c.gp === 'Revolvers', c => c.gp === 'Suppressors'];
-  const guns = CAT.filter(c => tier(c) === 1 && pub(c));
-  for (const t of FAM) if (!guns.some(t)) { const top = CAT.filter(c => t(c) && pub(c)).sort(rank)[0]; if (top) guns.push(top); }
-  const slug = s => String(s).toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-  top12 = guns.sort(rank).slice(0, 12).map(c => ({ slug: slug(c.mk + ' ' + c.md), name: c.mk + ' ' + c.md }));
-  note(`ranking (app ${appSrc.app.slice(0, 8)}, library ${appSrc.lib.slice(0, 8)}): ${guns.length} gun pages; top 12: ${top12.map(x => x.name).join(' | ')}`);
+  // (2026-12-11, Darren's order guide-pages-250-2026-12-11 section 4) not the top of the ranking any more: these twelve, in this
+  // order, each the gun page on disk that is that gun (the catalog's maker, and its model with any bracket set aside; where no
+  // page is exactly that, the highest-ranked page whose model starts with the name and a space), or for a family pick the
+  // highest-ranked gun page in that family; where a pick has no page, the next-ranked gun page of the same kind not yet listed
+  const WANT = [['Glock', '19'], ['Glock', '17'], ['Glock', '43X'], ['SIG Sauer', 'P320'], ['SIG Sauer', 'P365'], ['Beretta', '92FS'],
+    [null, c => /1911/.test(c.fm || ''), 'Pistols'], [null, c => /(^|-)AR15$/.test(c.fm || ''), 'Rifles'], ['Ruger', '10/22'], ['Remington', '870'], ['Mossberg', '500'], [null, c => c.gp === 'Suppressors', 'Suppressors']];
+  const byId = new Map(CAT.map(c => [c.i, c]));
+  const guns = readdirSync(join(SITE, 'guides'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
+    .map(n => { const t = read(`guides/${n}/index.html`); const m = t && t.match(/<meta name="fieldstrip-source" content="([^"]*)">/); const s = m && JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); return s && s.kind === 'gun' && byId.get(s.row) ? { slug: n, c: byId.get(s.row) } : null; })
+    .filter(Boolean).filter(x => pub(x.c)).sort((a, b) => rank(a.c, b.c));
+  const bare = md => String(md).replace(/\s*\([^)]*\)/g, '').trim();
+  top12 = [];
+  for (const [mk, md, gp] of WANT) {
+    const free = guns.filter(x => !top12.some(y => y.slug === x.slug));
+    let x = mk ? (free.find(q => q.c.mk === mk && bare(q.c.md) === md) || free.find(q => q.c.mk === mk && bare(q.c.md).startsWith(md + ' '))) : free.find(q => md(q.c));
+    const kind = mk ? CAT.find(c => c.mk === mk && bare(c.md) === md || c.mk === mk && bare(c.md).startsWith(md + ' ')) : null;
+    if (!x) x = free.find(q => q.c.gp === (gp || (kind && kind.gp)));
+    if (x) top12.push({ slug: x.slug, name: x.c.mk + ' ' + x.c.md });
+  }
+  note(`Popular guides (app ${appSrc.app.slice(0, 8)}, library ${appSrc.lib.slice(0, 8)}, ${guns.length} gun pages): ${top12.map(x => x.name).join(' | ')}`);
   const h = read('index.html');
   const secs = h.match(/<section id="popular">/g) || [];
   if (ok('popular', secs.length === 1 && (h.match(/Popular guides/g) || []).length === 1, `the home page has one Popular guides section (${secs.length})`)) {
@@ -211,7 +227,7 @@ let top12 = [];
     const links = [...sec.matchAll(/<li><a href="([^"]*)">([^<]*)<\/a><\/li>/g)].map(m => ({ href: m[1], text: m[2].replace(/&amp;/g, '&') }));
     const all = [...sec.matchAll(/<a href="([^"]*)">([^<]*)<\/a>/g)].map(m => m[1] + '|' + m[2]);
     ok('popular', links.length === 12 && all.length === 13 && all[12] === 'guides/|All guides', `twelve guide links and then "All guides" to /guides/ (${links.length} + ${all.length - links.length})`);
-    ok('popular', links.map(l => l.href).join(' ') === top12.map(x => `guides/${x.slug}/`).join(' '), `the twelve are the twelve highest-ranked gun pages, in rank order (got ${links.map(l => l.href.replace(/^guides\/|\/$/g, '')).join(' ')})`);
+    ok('popular', links.map(l => l.href).join(' ') === top12.map(x => `guides/${x.slug}/`).join(' '), `the twelve are the order's twelve, in its order (got ${links.map(l => l.href.replace(/^guides\/|\/$/g, '')).join(' ')})`);
     for (const l of links) {
       const s = (l.href.match(/^guides\/([a-z0-9-]+)\/$/) || [])[1];
       ok('popular', s && read(`guides/${s}/index.html`) != null, `Popular guides link ${l.href} is a page that exists`);
