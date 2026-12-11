@@ -86,8 +86,18 @@ const lf = s => s.replace(/\r\n/g, '\n');
 const GUIDES_LINK = '    <a href="guides/">GUIDES</a>\n';
 const footRow = (lf(html).match(/<div class="plate footrow">[\s\S]*?<\/div>/) || [''])[0];
 ok(lf(html).split(GUIDES_LINK).length === 2 && footRow.includes(GUIDES_LINK), 'the footer row carries the one "Guides" link to /guides/, once', footRow.includes(GUIDES_LINK) ? '' : 'not in the footer row');
-const minusAuto = lf(html).split('<video autoplay muted').join('<video muted').split(GUIDES_LINK).join('');
-ok(lf(html) !== lf(prevHtml) && minusAuto === lf(prevHtml), `nothing else on the page changed: byte for byte ${PREV}'s page with only autoplay and the footer's Guides link added`, minusAuto === lf(prevHtml) ? (lf(html) === lf(prevHtml) ? `identical to ${PREV}: autoplay was not added` : '') : 'the page differs from ' + PREV + ' beyond autoplay');
+// Brought in line 2026-12-11 (site-links-fonts-2026-12-11): the fonts load from the site itself (the three Google lines in the
+// head are one local line, on both pages compared here) and the Popular guides section, exactly as the generator writes it,
+// comes out too.
+const FONT_OLD = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">\n';
+const FONT_NEW = '<link href="assets/fonts/fonts.css" rel="stylesheet">\n';
+const fontSwap = s => s.split(FONT_OLD).length === 2 ? s.replace(FONT_OLD, () => FONT_NEW) : '(the font lines are not there exactly once)';
+const POPULAR = / {2}<section id="popular">\n {4}<h2>Popular guides<\/h2>\n {4}<div class="rule"><\/div>\n {4}<ul class="poplist">\n(?: {6}<li><a href="guides\/[a-z0-9-]+\/">[^<\n]+<\/a><\/li>\n){12} {4}<\/ul>\n {4}<p class="popall"><a href="guides\/">All guides<\/a><\/p>\n {2}<\/section>\n\n/g;
+const POPULAR_CSS = '/* popular guides (2026-12-11): links to twelve guide pages, written by guidegen/guide-pages.mjs */\n.poplist{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 30px;max-width:900px}\n.poplist a{font-family:var(--mono);font-size:14px;letter-spacing:.03em}\n.popall{margin-top:24px;font-family:var(--mono);font-size:14px}\n';
+const prevLocal = fontSwap(lf(prevHtml));
+const popular = lf(html).match(POPULAR) || [];
+const minusAuto = popular.length === 1 && lf(html).split(POPULAR_CSS).length === 2 ? lf(html).replace(POPULAR_CSS, () => '').split('<video autoplay muted').join('<video muted').split(GUIDES_LINK).join('').replace(popular[0], () => '') : '(the Popular guides section or its three style rules are not there exactly once)';
+ok(lf(html) !== prevLocal && minusAuto === prevLocal, `nothing else on the page changed: byte for byte ${PREV}'s page (its fonts on the site) with only autoplay, the footer's Guides link and the Popular guides section and its style rules added`, minusAuto === prevLocal ? (lf(html) === prevLocal ? `identical to ${PREV}: autoplay was not added` : '') : 'the page differs from ' + PREV + ' beyond autoplay');
 const poster = (tag.match(/poster="([^"]+)"/) || [])[1];
 const src = (tag.match(/src="([^"]+)"/) || [])[1];
 for (const [what, path, want] of [['the poster', poster, POSTER], ['the video file', src, VIDEO]]) {
@@ -105,7 +115,7 @@ ok(CLIP_FILES.every(f => !existsSync(join(root, f))), "the clip's two files are 
 // The local server also answers /__prev.html with PREV's page, the reference for "nothing moved"; against an address that
 // reference page is served by a second local server whose other files come from the address itself.
 let base = process.argv[2];
-const types = { '.html': 'text/html', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp' };
+const types = { '.html': 'text/html', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const serve = (pageFor) => {
   const server = createServer((req, res) => {
     const path = decodeURIComponent(req.url.split('?')[0]);
@@ -127,14 +137,15 @@ const serve = (pageFor) => {
   }).listen(0, '127.0.0.1');
   return new Promise(r => server.once('listening', () => r(server)));
 };
-const server = await serve(path => path === '/' || path === '/index.html' ? html : path === '/__prev.html' ? prevHtml : null);
+// PREV's page is served with its fonts on the site (the same files, see above), so the reference asks no outside host either
+const server = await serve(path => path === '/' || path === '/index.html' ? html : path === '/__prev.html' ? prevLocal : null);
 const local = `http://127.0.0.1:${server.address().port}`;
 if (!base) base = local;
 base = base.replace(/\/$/, '');
 // against an address: the reference page loads the address's own files (a <base> tag), so both pages draw the same assets
 const prevUrl = `${local}/__prev.html`;
 if (base !== local) {
-  const prevPage = prevHtml.replace('<head>', `<head><base href="${base}/">`);
+  const prevPage = prevLocal.replace('<head>', `<head><base href="${base}/">`);
   server.removeAllListeners('request');
   server.on('request', (req, res) => { if (req.url.split('?')[0] === '/__prev.html') { res.writeHead(200, { 'Content-Type': 'text/html' }); return res.end(prevPage); } res.writeHead(404); res.end(); });
 }
@@ -188,7 +199,10 @@ if (!CHROME) {
   // (brought in line 2026-12-10: the footer's Guides link is left out, and the footer's own elements are listed without their
   // boxes, since the one added link reflows the footer row; everything above the footer is still held to the pixel, and the
   // footer's lines are held apart and under one another by store-links.mjs)
-  const LAYOUT = `(async () => { await document.fonts.ready; return [...document.body.querySelectorAll('*')].filter(e => !e.matches('footer a[href="guides/"]')).map(e => { const r = e.getBoundingClientRect(); return e.tagName + '.' + (e.getAttribute('class') || '') + (e.closest('footer') ? '' : ' ' + [r.x, r.y + scrollY, r.width, r.height].map(Math.round).join(',')); }); })()`;
+  // (brought in line 2026-12-11: the Popular guides section and everything in it are left out, and every element after it is
+  // measured as if the section were not there, by taking off the room it takes: the distance from its top to the next block's;
+  // the blocks that hold it are that much shorter, and an element with no box of its own, an option in a closed list, stays at 0)
+  const LAYOUT = `(async () => { await document.fonts.ready; const pop = document.getElementById('popular'); const room = pop && pop.nextElementSibling ? pop.nextElementSibling.getBoundingClientRect().top - pop.getBoundingClientRect().top : 0; return [...document.body.querySelectorAll('*')].filter(e => !e.matches('footer a[href="guides/"]') && !(pop && pop.contains(e))).map(e => { const r = e.getBoundingClientRect(); const drawn = r.width || r.height; const after = drawn && pop && (pop.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) ? room : 0; const holds = pop && e.contains(pop) ? room : 0; return e.tagName + '.' + (e.getAttribute('class') || '') + (e.closest('footer') ? '' : ' ' + [r.x, r.y + scrollY - after, r.width, r.height - holds].map(Math.round).join(',')); }); })()`;
   await send('Page.enable');
   await send('Network.setCacheDisabled', { cacheDisabled: true });
   for (const [name, w, h] of [['phone 390x844', 390, 844], ['desktop 1440x900', 1440, 900]]) {

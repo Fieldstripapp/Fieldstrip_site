@@ -29,6 +29,13 @@
 //   video     the promo: the same file and poster as the home page, controls, no autoplay, preload none; in Chrome nothing
 //             asks for the video before a tap, and a tap plays it
 //   noscript  with scripts off the heading, gate, three steps and quick answers are all on the page
+//   related   (2026-12-11, site-links-fonts) each page's "Related guides" list is exactly the order's rule worked out here
+//             again from the catalog: gun page = its family page, the same maker's gun pages, then the same family's or
+//             kind's, by rank, 4 to 8 (issued-name pages fill a gun page that has fewer than 4 gun pages to list); family
+//             page = the other family pages; issued-name page = the gun page of its row, its family page, the issued-name
+//             pages that share a row with it, then those in its family. Never itself, every link a page that exists, each
+//             link's text that page's name and nothing else. The sitemap dates every address, and a guide page's date is the
+//             "built" day in its hidden stamp (links leg)
 //   render    at 390x844 and 1440x900: no sideways scroll, the top blocks do not overlap, every picture loads; the heading
 //             and the picture start on the first screen and the first store buttons are reachable (top within 1.5 screens
 //             at the phone size, on the first screen at the desktop size); weight before a tap under 300 KB
@@ -108,7 +115,11 @@ const PLANTS = {
   cookie: { red: ['hosts'], go: () => edit('guides/glock-19/index.html', '</body>', '<script>document.cookie="fs=1; path=/";</script>\n</body>') },
   store: { red: ['stores'], go: () => edit('guides/glock-19/index.html', APPLE, 'https://apps.apple.com/app/id6823353341') },
   broken: { red: ['links'], go: () => edit('guides/glock-19/index.html', '<a href="/guides/glock/">', '<a href="/guides/glock-91/">') },
-  sitemap: { red: ['links'], go: () => edit('sitemap.xml', `  <url><loc>${ORIGIN}/guides/glock-19/</loc></url>\n`, '') },
+  sitemap: { red: ['links'], go: () => { const t = read('sitemap.xml'); const m = t.match(new RegExp(`  <url><loc>${ORIGIN}/guides/glock-19/</loc>.*</url>\n`)); edit('sitemap.xml', m[0], ''); } },
+  lastmod: { red: ['links'], go: () => { const t = read('sitemap.xml'); const m = t.match(new RegExp(`<loc>${ORIGIN}/guides/glock-19/</loc><lastmod>[0-9-]+</lastmod>`)); edit('sitemap.xml', m[0], m[0].replace(/<lastmod>[0-9-]+/, '<lastmod>2026-01-01')); } },
+  relfew: { red: ['related'], go: () => { const t = read('guides/banish-banish-30/index.html'); const m = t.match(/(<section class="more related">[\s\S]*?)\n {6}<li>[^\n]*<\/li>(\n {4}<\/ul>)/); edit('guides/banish-banish-30/index.html', m[0], m[1] + m[2]); } },
+  relself: { red: ['related'], go: () => { const t = read('guides/glock-19/index.html'); const m = t.match(/<section class="more related">[\s\S]*?<\/section>/)[0]; edit('guides/glock-19/index.html', m, m.replace('<a href="/guides/glock-48/">Glock 48</a>', '<a href="/guides/glock-19/">Glock 19 (Gen 3-6)</a>')); } },
+  relmissing: { red: ['related'], go: () => { const t = read('guides/glock-19/index.html'); const m = t.match(/<section class="more related">[\s\S]*?<\/section>/)[0]; edit('guides/glock-19/index.html', m, m.replace('<a href="/guides/glock-48/">Glock 48</a>', '<a href="/guides/glock-49/">Glock 49</a>')); } },
   title: { red: ['links'], go: () => { const t = read('guides/glock-17/index.html'); overlay.set('guides/glock-17/index.html', t.replace(/<title>[^<]*<\/title>/, '<title>Glock 19 (Gen 3-6) field strip and cleaning guide | Fieldstrip</title>')); } },
   count: { red: ['counts'], go: () => { const t = read('guides/ar-15/index.html'); overlay.set('guides/ar-15/index.html', t.replace(/Fieldstrip has (\d+) guides in this family/, (m, n) => `Fieldstrip has ${+n + 1} guides in this family`)); } },
   listnum: { red: ['counts'], go: () => { const t = read('guides/ar-15/index.html'); overlay.set('guides/ar-15/index.html', t.replace(/(<ol class="rest" start="4">[\s\S]*?)(\n    <\/ol>)/, (m, a, b) => a + '\n      <li>Chamber first, with a chamber brush — and leave it DRY</li>' + b)); } },
@@ -172,6 +183,56 @@ for (const nm of NAMES) { if (seenN.has(sq(nm))) continue; seenN.add(sq(nm)); co
 for (const s of expect.keys()) ok('set', slugs.includes(s), `/guides/${s}/ exists (${expect.get(s).kind} ${expect.get(s).label})`);
 for (const s of slugs) ok('set', expect.has(s), `/guides/${s}/ is a page the sources call for`);
 const kinds = {}; for (const e of expect.values()) kinds[e.kind] = (kinds[e.kind] || 0) + 1;
+
+// ---------------------------------------------------------------- related (site-links-fonts-2026-12-11, item 3)
+{
+  const E = [...expect.entries()].map(([s, e]) => ({ slug: s, ...e }));
+  const famEntry = e => { const f = Object.entries(FAM).find(([, [, , tst]]) => tst(e.show)); return f ? f : null; };
+  const famPageOf = e => { const f = famEntry(e); return f && expect.has(f[0]) && expect.get(f[0]).kind === 'family' ? E.find(x => x.slug === f[0]) : null; };
+  // the family pages in the order the guide index shows them (an object's keys would put "1911" first, being a number)
+  const famOrder = l => { const at = s => (index || '').indexOf(`href="/guides/${s}/"`); return l.slice().sort((x, y) => at(x.slug) - at(y.slug)); };
+  const guns = E.filter(e => e.kind === 'gun').sort((a, b) => rank(a.show, b.show)), fams = famOrder(E.filter(e => e.kind === 'family')), sold = E.filter(e => e.kind === 'soldier');
+  const near = (e, q) => { const f = famEntry(e); return (f && f[1][2](q.show)) || q.show.gp === e.show.gp; };
+  const want = e => {
+    let l;
+    if (e.kind === 'gun') {
+      const others = guns.filter(q => q !== e);
+      l = [...new Set([famPageOf(e), ...others.filter(q => q.show.mk === e.show.mk), ...others.filter(q => q.show.mk !== e.show.mk && near(e, q))].filter(Boolean))].slice(0, 8);
+      if (l.length < 4) {
+        const sp = sold.filter(q => !l.includes(q)).sort((a, b) => rank(a.show, b.show));
+        l = [...new Set([...l, ...sp.filter(q => q.show.mk === e.show.mk), ...sp.filter(q => q.show.mk !== e.show.mk && near(e, q))])].slice(0, 4);
+      }
+    } else if (e.kind === 'family') l = fams.filter(q => q !== e);
+    else {
+      const rows = new Set(e.twins.map(c => c.i)), fp = famPageOf(e);
+      l = [...new Set([guns.find(q => q.show.i === e.show.i), fp, ...sold.filter(q => q !== e && q.twins.some(c => rows.has(c.i))), ...sold.filter(q => q !== e && fp && famPageOf(q) === fp)].filter(Boolean))];
+    }
+    return l.filter(q => q !== e);
+  };
+  const unesc = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const on = new Set(slugs);
+  let gunCounts = [];
+  for (const p of pages) {
+    const e = expect.get(p.slug); if (!e) continue;
+    const secs = [...p.html.matchAll(/<section class="more related">\n {4}<p class="k" style="margin-bottom:8px">Related guides<\/p>\n {4}<ul>\n((?: {6}<li><a href="[^"]*">[^<]*<\/a><\/li>\n)*) {4}<\/ul>\n {2}<\/section>/g)];
+    const anyRel = (p.html.match(/Related guides/g) || []).length;
+    const w = want(E.find(x => x.slug === p.slug));
+    if (!w.length) { ok('related', !anyRel, `${p.path}: nothing to list, and no Related guides section`); continue; }
+    if (!ok('related', secs.length === 1 && anyRel === 1, `${p.path}: one Related guides list (${secs.length} found)`)) continue;
+    const got = [...secs[0][1].matchAll(/<li><a href="([^"]*)">([^<]*)<\/a><\/li>/g)].map(m => ({ href: m[1], text: unesc(m[2]) }));
+    if (e.kind === 'gun') { gunCounts.push(got.length); ok('related', got.length >= 4 && got.length <= 8, `${p.path}: a gun page lists 4 to 8 related guides (${got.length})`); }
+    for (const g of got) {
+      const s = (g.href.match(/^\/guides\/([a-z0-9-]+)\/$/) || [])[1];
+      ok('related', s !== p.slug, `${p.path}: no related link to itself (${g.href})`);
+      ok('related', s && on.has(s) && read(`guides/${s}/index.html`) != null, `${p.path}: related link ${g.href} is a page that exists`);
+      ok('related', s && expect.has(s) && g.text === expect.get(s).label, `${p.path}: related link ${g.href} reads that page's name only ("${g.text}")`);
+    }
+    const gs = got.map(g => (g.href.match(/^\/guides\/([a-z0-9-]+)\/$/) || [])[1]).join(' '), ws = w.map(q => q.slug).join(' ');
+    ok('related', gs === ws, `${p.path}: the related list is the order's rule worked out from the catalog (got ${gs}; want ${ws})`);
+  }
+  gunCounts.sort((a, b) => a - b);
+  note(`related: ${gunCounts.length} gun pages, ${gunCounts[0]}-${gunCounts[gunCounts.length - 1]} links each; issued-name pages with nothing to list: ${sold.filter(q => !want(q).length).map(q => q.slug).join(', ')}`);
+}
 note(`derived set: ${Object.entries(kinds).map(x => x.join(' ')).join(', ')}; on disk ${slugs.length}`);
 
 // ---------------------------------------------------------------- static legs, page by page (the DOM comes from Chrome below)
@@ -414,6 +475,15 @@ try {
   const locs = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
   for (const s of ['', ...slugs]) ok('links', locs.includes(`${ORIGIN}/guides/${s ? s + '/' : ''}`), `sitemap lists /guides/${s ? s + '/' : ''}`);
   for (const l of locs) ok('links', l.startsWith(ORIGIN + '/') && exists(l.slice(ORIGIN.length)), `sitemap ${l} is a page that exists`);
+  // dates (2026-12-11): every address carries a lastmod; a guide page's is the "built" day in its own hidden stamp
+  const urls = [...sm.matchAll(/<url><loc>([^<]*)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?<\/url>/g)];
+  const today = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date());
+  ok('links', urls.length === locs.length, `sitemap: every address is one <url> line (${urls.length} of ${locs.length})`);
+  for (const [, l, d] of urls) {
+    ok('links', /^\d{4}-\d{2}-\d{2}$/.test(d || '') && d <= today, `sitemap ${l} carries a date, not after today (${d})`);
+    const m = l.match(/\/guides\/(?:([a-z0-9-]+)\/)?$/);
+    if (m) { const s = srcOf(read(`guides/${m[1] ? m[1] + '/' : ''}index.html`) || ''); ok('links', s && s.built === d, `sitemap ${l}: its date is the page stamp's built day (${d} vs ${s && s.built})`); }
+  }
   const rb = read('robots.txt') || '';
   ok('links', /^User-agent: \*$/m.test(rb) && /^Allow: \/$/m.test(rb) && !/^Disallow:\s*\S/m.test(rb) && rb.includes(`Sitemap: ${ORIGIN}/sitemap.xml`), 'robots.txt allows everything and names the sitemap');
   const ll = read('llms.txt') || '';

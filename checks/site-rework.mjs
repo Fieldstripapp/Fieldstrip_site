@@ -35,7 +35,14 @@ const BEFORE = '76b8ee6';   // main as it stood when the 2026-12-08 rework began
 const REWORK = 'c1a521f';   // main after the rework, live 2026-12-09 10:33: the page this order changes
 const APPLE = 'https://apps.apple.com/app/id6823353340';
 const GOOGLE = 'https://play.google.com/store/apps/details?id=com.fieldstripllc.fieldstrip';
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+// brought in line 2026-12-11 (site-links-fonts-2026-12-11): the fonts are on the site itself, so no outside font host is
+// allowed, and the one change those pages may carry is the three Google lines in the head becoming the one local line
+const FONT_HOSTS = [];
+const FONT_OLD = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">\n';
+const FONT_NEW = '<link href="assets/fonts/fonts.css" rel="stylesheet">\n';
+const fontSwap = s => s.split(FONT_OLD).length === 2 ? s.replace(FONT_OLD, () => FONT_NEW) : null;   // exactly once, or nothing to compare
+// the home page's Popular guides section (2026-12-11), exactly as the generator writes it, comes out before comparing
+const POPULAR = / {2}<section id="popular">\n {4}<h2>Popular guides<\/h2>\n {4}<div class="rule"><\/div>\n {4}<ul class="poplist">\n(?: {6}<li><a href="guides\/[a-z0-9-]+\/">[^<\n]+<\/a><\/li>\n){12} {4}<\/ul>\n {4}<p class="popall"><a href="guides\/">All guides<\/a><\/p>\n {2}<\/section>\n\n/g;
 const SAME_FILES = ['privacy.html', 'terms.html', 'support.html', 'get.html'];
 const CHECKER_FILES = ['assets/covered-list.js', 'build/covered-list.mjs'];
 const TITLE = 'Fieldstrip: Gun Cleaning and Field Strip Guides for 1,300+ Guns', HEADLINE = 'Step-by-step cleaning guides for 1,300+ guns and growing.';
@@ -83,8 +90,9 @@ const nowLF = LF(html);
 // checkout, so both sides are compared with line endings as committed (LF) and the count of differing bytes is reported.
 const lf = b => Buffer.from(b.toString('latin1').replace(/\r\n/g, '\n'), 'latin1');
 for (const f of SAME_FILES) {
-  const was = at(BEFORE, f), then = at(REWORK, f), now = lf(files[f]);
-  ok(was.equals(now) && then.equals(now), `same. ${f} is byte for byte as at ${BEFORE} and ${REWORK}`, `${now.length} bytes${was.equals(now) && then.equals(now) ? '' : `, was ${was.length} / ${then.length}`}`);
+  const sw = b => Buffer.from(fontSwap(b.toString('latin1')) ?? '\u0000', 'latin1');
+  const was = sw(at(BEFORE, f)), then = sw(at(REWORK, f)), now = lf(files[f]);
+  ok(was.equals(now) && then.equals(now), `same. ${f} is byte for byte as at ${BEFORE} and ${REWORK}, but for the font lines now on the site`, `${now.length} bytes${was.equals(now) && then.equals(now) ? '' : `, was ${was.length} / ${then.length}`}`);
 }
 const reqBlock = h => { const a = h.indexOf('<form id="reqform"'), b = h.indexOf('</details>', a); const fine = (h.match(/<p class="fine">In the app, requests are free[\s\S]*?<\/p>/) || [''])[0]; return a < 0 || b < 0 ? null : h.slice(a, b + 10) + '\n' + fine; };
 const reqScript = h => { const a = h.indexOf('/* Request form'); return a < 0 ? null : h.slice(a, h.indexOf('</script>', a)); };
@@ -108,24 +116,25 @@ ok(reqScript(beforeHtml) && reqScript(beforeHtml) === reqScript(nowLF) && reqScr
 {
   const cut = (h, a, b) => { const i = h.indexOf(a), j = i < 0 ? -1 : h.indexOf(b, i); return i < 0 || j < 0 ? null : h.slice(0, i) + h.slice(j); };
   const noStyle = h => h && h.replace(/<style>[\s\S]*?<\/style>/, '<style></style>');
-  let was = reworkHtml;
+  let was = fontSwap(reworkHtml);
   for (const [a, b] of [['  <div class="covered" id="covered">', '  <ul class="shots"'], ['  <figure class="clip">', '  <div class="proof">'],
     ['    <p class="walklink">', '  </section>'], ['<script src="assets/covered-list.js"></script>', '</body>']]) was = was && cut(was, a, b);
   // the video's box alone, exactly: anything slipped in beside it stays in the comparison
   const reelBox = (nowLF.match(/ {2}<div class="reel">\n {4}<video [^>\n]*><\/video>\n {2}<\/div>\n\n/g) || []);
   // brought in line 2026-12-10 (guide-pages-2026-12-10, section 4): the footer's one Guides link, exactly, comes out as well
   const GUIDES_LINK = '    <a href="guides/">GUIDES</a>\n';
-  const now = reelBox.length === 1 && nowLF.split(GUIDES_LINK).length === 2 ? nowLF.replace(reelBox[0], () => '').replace(GUIDES_LINK, () => '') : null;
+  const pop = nowLF.match(POPULAR) || [];
+  const now = reelBox.length === 1 && nowLF.split(GUIDES_LINK).length === 2 && pop.length === 1 ? nowLF.replace(reelBox[0], () => '').replace(GUIDES_LINK, () => '').replace(pop[0], () => '') : null;
   const A = noStyle(was), B = noStyle(now);
   let d = -1; if (A && B && A !== B) { d = 0; while (A[d] === B[d]) d++; }
-  ok(!!A && !!B && A === B, `unchanged. outside the styles, the page is ${REWORK}'s byte for byte, less the checker, the clip and the walkthrough link, plus the video's box`,
+  ok(!!A && !!B && A === B, `unchanged. outside the styles, the page is ${REWORK}'s byte for byte, less the checker, the clip and the walkthrough link, plus the video's box, the Guides link, the font line and the Popular guides section`,
     !A || !B ? `a cut marker is missing (${!A ? REWORK : 'now'})` : d >= 0 ? `first difference at character ${d}: now "${B.slice(d, d + 60)}", was "${A.slice(d, d + 60)}"` : `${B.length} characters`);
   const rules = (h, drop) => ((h.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1]).replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map(s => s.trim()).filter(s => s && !drop.test(s));
   const r0 = rules(reworkHtml, /^(?:@media\(min-width:760px\)\{)?\.(?:covered|covh|covlab|covrow|covout|covhit|covlist|covmore|covnone|clip|walklink)\b/);
-  const r1 = rules(nowLF, /^\.reel\b/), added = rules(nowLF, /^(?!\.reel\b)/);
+  const r1 = rules(nowLF, /^\.(?:reel|poplist|popall)\b/), added = rules(nowLF, /^(?!\.reel\b)/), addedPop = rules(nowLF, /^(?!\.(?:poplist|popall)\b)/);
   const missing = r0.filter(x => !r1.includes(x)), extra = r1.filter(x => !r0.includes(x));
-  ok(!missing.length && !extra.length && r0.join('\n') === r1.join('\n') && added.length === 2, `unchanged. the styles are ${REWORK}'s, less the checker's, the clip's and the link's, plus the video box's two rules`,
-    missing.length || extra.length ? `missing: ${missing.slice(0, 2).join(' ; ')} | new: ${extra.slice(0, 2).join(' ; ')}` : `${r1.length} rules kept, ${added.length} added`);
+  ok(!missing.length && !extra.length && r0.join('\n') === r1.join('\n') && added.length === 2 && addedPop.length === 3, `unchanged. the styles are ${REWORK}'s, less the checker's, the clip's and the link's, plus the video box's two rules and the Popular guides' three`,
+    missing.length || extra.length ? `missing: ${missing.slice(0, 2).join(' ; ')} | new: ${extra.slice(0, 2).join(' ; ')}` : `${r1.length} rules kept, ${added.length} + ${addedPop.length} added`);
 }
 
 // hosts. What the page names as a resource (things the browser fetches by itself), before and now.
@@ -153,7 +162,7 @@ const linkHosts = h => [...new Set([...h.matchAll(/<a\b[^>]*\shref="(https?:\/\/
 let server;
 const asked = [];
 if (!base) {
-  const types = { '.html': 'text/html', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.webp': 'image/webp' };
+  const types = { '.html': 'text/html', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2' };
   server = createServer((req, res) => {
     const p = join(root, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
     const extra = served[p];
@@ -194,7 +203,7 @@ else {
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
     if (m.id) { const cb = pending.get(m.id); pending.delete(m.id); if (cb) cb(m); return; }
-    if (m.method === 'Fetch.requestPaused') {   // every request, from every frame: recorded, and only the site and the fonts may leave
+    if (m.method === 'Fetch.requestPaused') {   // every request, from every frame: recorded, and only the site may be asked (the fonts are on it since 2026-12-11)
       const { url, method } = m.params.request; let host = ''; try { host = new URL(url).hostname; } catch {}
       asked.push({ url, method, host });
       if (!/^https?:/.test(url) || host === baseHost || FONT_HOSTS.includes(host)) send('Fetch.continueRequest', { requestId: m.params.requestId });
@@ -246,7 +255,7 @@ else {
       await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
     }
     const atLoad = asked.slice();
-    ok(atLoad.every(q => q.host === baseHost || FONT_HOSTS.includes(q.host)), `hosts. ${name}: Chrome asked only the site and the two font hosts while loading and scrolling the page`,
+    ok(atLoad.every(q => q.host === baseHost || FONT_HOSTS.includes(q.host)), `hosts. ${name}: Chrome asked only the site while loading and scrolling the page`,
       [...new Set(atLoad.map(q => q.host))].join(', ') + `; ${atLoad.length} requests`);
     ok(!atLoad.some(q => /covered-list|glock19/.test(q.url)), `gone. ${name}: the page asks for neither the covered list nor the 28-second clip`, atLoad.filter(q => /covered-list|glock19/.test(q.url)).map(q => q.url).join(', '));
   }

@@ -34,7 +34,9 @@ const APPLE = 'https://apps.apple.com/app/id6823353340';
 const GOOGLE = 'https://play.google.com/store/apps/details?id=com.fieldstripllc.fieldstrip';
 const APP_ID = '6823353340';
 const STORE_HOSTS = ['apps.apple.com', 'play.google.com'];
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+// since 2026-12-11 the fonts are on the site itself (assets/fonts), so no outside font host is allowed anywhere
+const FONT_HOSTS = [];
+const OWNERSHIP_FILE = 'google1da922187100eb8e.html'; // Google's ownership file (2026-12-11), a file at the root, not a page
 const PAGES = ['/', '/get', '/privacy.html', '/support.html', '/terms.html'];
 const HOME_TITLE = 'Fieldstrip: Gun Cleaning and Field Strip Guides for 1,300+ Guns';
 const HEADLINE = 'Step-by-step cleaning guides for 1,300+ guns and growing.';
@@ -73,7 +75,7 @@ const hostOf = u => { try { return new URL(u).hostname; } catch { return ''; } }
 let base = process.argv[2];
 let server;
 if (!base) {
-  const types = { '.html': 'text/html', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css', '.js': 'text/javascript' };
+  const types = { '.html': 'text/html', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp' };
   const files = new Map();
   server = createServer((req, res) => {
     let p = join(root, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
@@ -94,7 +96,7 @@ if (!base) {
   }).listen(0, '127.0.0.1');
   await new Promise(r => server.once('listening', r));
   base = `http://127.0.0.1:${server.address().port}`;
-  const here = readdirSync(root).filter(f => f.endsWith('.html')).sort().join(', ');
+  const here = readdirSync(root).filter(f => f.endsWith('.html') && f !== OWNERSHIP_FILE).sort().join(', ');
   ok(here === 'get.html, index.html, privacy.html, support.html, terms.html', 'every page in the folder is on this check\'s list', here);
 }
 base = base.replace(/\/$/, '');
@@ -187,7 +189,7 @@ ok(/(^|,)\s*noindex\s*(,|$)/.test(metas(get).robots || ''), '/get asks search en
     'f. the hop is written as location.replace, and the page has no other way of leaving by itself');
   ok(!/document\.cookie|localStorage|sessionStorage|indexedDB|caches\.|serviceWorker|sendBeacon|fetch\(|XMLHttpRequest|new Image|WebSocket/.test(get), 'e. /get has no code that sets a cookie, writes to storage or sends anything');
   const named = [...new Set((get.match(/https?:\/\/[^/"'\s<)]+/g) || []).map(hostOf))];
-  ok(named.every(h => h === 'fieldstripapp.com' || FONT_HOSTS.includes(h) || STORE_HOSTS.includes(h)), 'e. /get names no host but the site itself, the font hosts and the two stores', named.join(', '));
+  ok(named.every(h => h === 'fieldstripapp.com' || FONT_HOSTS.includes(h) || STORE_HOSTS.includes(h)), 'e. /get names no host but the site itself and the two stores', named.join(', '));
 }
 
 // 3. Headless Chrome. Runs in the page: the store buttons, the footer, and whether anything scrolls sideways.
@@ -324,7 +326,7 @@ if (!CHROME) {
     waiters.add(w);
   });
 
-  // Every request is looked at before it leaves. The site itself and the two font hosts go through; everything else is refused here.
+  // Every request is looked at before it leaves. The site itself goes through (the fonts are on it since 2026-12-11); everything else is refused here.
   let asked = [];
   let refused = 0;
   waiters.add(m => {
@@ -523,7 +525,7 @@ if (!CHROME) {
   const hosts = [...new Set(getAsked.map(r => r.host))];
   const toStores = getAsked.filter(r => STORE_HOSTS.includes(r.host)).length;
   ok(hosts.every(h => h === baseHost || FONT_HOSTS.includes(h) || STORE_HOSTS.includes(h)) && toStores === hops + 1,
-    'e. /get asks for nothing from any host but the site itself, the font hosts and the one store hop', `${hosts.join(', ')}; ${toStores} requests to a store in all, from ${hops + 1} visits due to hop and ${stays} due to stay`);
+    'e. /get asks for nothing from any host but the site itself and the one store hop', `${hosts.join(', ')}; ${toStores} requests to a store in all, from ${hops + 1} visits due to hop and ${stays} due to stay`);
   await visit(`${base}/get?stay=1`);
   const kept = await evaluate(`(async () => ({ cookie: document.cookie, local: localStorage.length, session: sessionStorage.length,
     idb: self.indexedDB && indexedDB.databases ? (await indexedDB.databases()).length : 0, caches: self.caches ? (await caches.keys()).length : 0,
