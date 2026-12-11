@@ -84,7 +84,9 @@ const sq = s => String(s).toLowerCase().replace(/[\s-]+/g, '');
 
 // ---------------------------------------------------------------- a served copy, with the plants
 const overlay = new Map();   // path -> string|null (null = removed)
-const read = p => overlay.has(p) ? overlay.get(p) : (existsSync(join(SITE, p)) ? readFileSync(join(SITE, p), 'utf8') : null);
+// line endings as committed (LF): a checkout with core.autocrlf holds the text files as CRLF, and the generator writes LF
+// (2026-12-11: llms.txt read raw from a fresh checkout went red on "\n" though the committed and live file is right)
+const read = p => overlay.has(p) ? overlay.get(p) : (existsSync(join(SITE, p)) ? readFileSync(join(SITE, p), 'utf8').replace(/\r\n/g, '\n') : null);
 const listGuides = () => {
   const s = new Set(existsSync(join(SITE, 'guides')) ? readdirSync(join(SITE, 'guides'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name) : []);
   for (const [p, v] of overlay) { const m = p.match(/^guides\/([^/]+)\/index\.html$/); if (m) v === null ? s.delete(m[1]) : s.add(m[1]); }
