@@ -14,7 +14,7 @@
 // run as is (APP_FNS), and proved against a control before any page is written.
 // ⛔ Stale pages. Every page carries, out of sight, the shelf version, the guide id and the commits it was built from
 // (<meta name="fieldstrip-source">), so a later run can tell what moved. Re-run after guides change: see guidegen/README.md.
-import { readSources, buildSet, FAMILIES } from './guide-set.mjs';
+import { readSources, buildSet, FAMILIES, byRank } from './guide-set.mjs';
 import { writeFileSync, readFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -257,6 +257,41 @@ export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE
   const gunPageOf = new Map(S.pages.filter(p => p.kind === 'gun').map(p => [p.row.i, p]));
   const famPage = slug => S.pages.find(p => p.kind === 'family' && p.slug === slug);
   const written = [];
+  // ---- "Related guides" (Darren's order site-links-fonts-2026-12-11, item 3), derived from the catalog, never typed ----
+  // gun page: its family page, then the other gun pages by the same maker, then the other gun pages in the same family or
+  // of the same kind (the catalog's group), each part in the house ranking; at least RELATED_MIN, at most RELATED_MAX.
+  // family page: the other family pages (its own gun pages stay listed above it, as before).
+  // issued-name page: the gun page of the row it shows, its family page, then the other issued-name pages that share a row
+  // with it, then those in its family.
+  const gunPages = S.pages.filter(q => q.kind === 'gun'), famPages = S.pages.filter(q => q.kind === 'family'), soldierPages = S.pages.filter(q => q.kind === 'soldier');
+  const relatedOf = p => {
+    const fam = p.familySlug ? famPage(p.familySlug) : null;
+    let list;
+    if (p.kind === 'gun') {
+      const others = gunPages.filter(q => q !== p);
+      list = [fam, ...others.filter(q => q.row.mk === p.row.mk),
+        ...others.filter(q => q.row.mk !== p.row.mk && ((p.family && p.family.test(q.row)) || q.row.gp === p.row.gp))];
+    } else if (p.kind === 'family') list = famPages.filter(q => q !== p);
+    else {
+      const rows = new Set(p.twins.map(t => t.i));
+      list = [gunPageOf.get(p.show.i), fam, ...soldierPages.filter(q => q !== p && q.twins.some(t => rows.has(t.i))),
+        ...soldierPages.filter(q => q !== p && p.familySlug && q.familySlug === p.familySlug)];
+    }
+    list = [...new Set(list.filter(Boolean))].filter(q => q !== p);
+    if (p.kind === 'gun') {
+      list = list.slice(0, RELATED_MAX);
+      // where the gun pages run out before the minimum (the three shotgun pages: two other shotgun gun pages and the pump
+      // family page), the issued-name pages fill it, to the minimum and no further, in the same order: the same maker first,
+      // then the same family or kind, each by the house ranking of the row the page shows
+      if (list.length < RELATED_MIN) {
+        const sp = soldierPages.filter(q => !list.includes(q)).sort((a, b) => byRank(a.show, b.show));
+        const fill = [...sp.filter(q => q.show.mk === p.row.mk), ...sp.filter(q => q.show.mk !== p.row.mk && ((p.family && p.family.test(q.show)) || q.show.gp === p.row.gp))];
+        list = [...new Set([...list, ...fill])].slice(0, RELATED_MIN);
+      }
+      if (list.length < RELATED_MIN) throw new Error(`gun page ${p.slug}: only ${list.length} related pages`);
+    }
+    return list;
+  };
 
   for (const p of S.pages) {
     const c = p.show, g = src.guide(p.guideId), shot = cap.rows[c.i];
@@ -294,7 +329,7 @@ export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE
       { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, h], i) => ({ '@type': 'ListItem', position: i + 1, name: n, ...(h ? { item: ORIGIN + h } : {}) })) },
       { '@type': 'HowTo', name: h1, description: desc, image: ORIGIN + '/' + shot.picture, step: stepsLd },
       { '@type': 'FAQPage', mainEntity: FIXED.quick.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) } ] };
-    const source = { shelf: src.shelf, guide: p.guideId, row: c.i, app: src.appCommit, lib: src.libCommit, picture: shot.pictureSha256.slice(0, 16), kind: p.kind };
+    const source = { shelf: src.shelf, guide: p.guideId, row: c.i, app: src.appCommit, lib: src.libCommit, picture: shot.pictureSha256.slice(0, 16), kind: p.kind, built: '__BUILT__' };
     let h = head({ title, desc, url: url(p.slug), source, ld });
     h += `
   <p class="crumbs">${crumbs.map(([n, hr]) => hr ? `<a href="${hr}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`).join(' / ')}</p>
@@ -355,6 +390,15 @@ ${more.map(q => `      <li><a href="/guides/${q.slug}/">${esc(q.label)}</a></li>
     </ul>
   </section>
 `;
+    const related = relatedOf(p);
+    if (related.length) h += `
+  <section class="more related">
+    <p class="k" style="margin-bottom:8px">Related guides</p>
+    <ul>
+${related.map(q => `      <li><a href="/guides/${q.slug}/">${esc(q.label)}</a></li>`).join('\n')}
+    </ul>
+  </section>
+`;
     h += `
   <p class="links"><a href="/guides/">All guides</a>${fam ? ` <a href="/guides/${fam.slug}/">${esc(fam.label)}</a>` : ''} <a href="/">Fieldstrip home</a></p>
 ${tail}`;
@@ -367,7 +411,7 @@ ${tail}`;
   const idxTitle = 'Field strip and cleaning guides | Fieldstrip';
   const idxLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Fieldstrip', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Guides' }] }] };
-  let ih = head({ title: idxTitle, desc: FIXED.indexTop, url: ORIGIN + '/guides/', source: { shelf: src.shelf, app: src.appCommit, lib: src.libCommit, kind: 'index' }, ld: idxLd });
+  let ih = head({ title: idxTitle, desc: FIXED.indexTop, url: ORIGIN + '/guides/', source: { shelf: src.shelf, app: src.appCommit, lib: src.libCommit, kind: 'index', built: '__BUILT__' }, ld: idxLd });
   ih += `
   <p class="crumbs"><a href="/">Fieldstrip</a> / <span aria-current="page">Guides</span></p>
   <h1 style="margin-top:14px">Guides</h1>
@@ -396,8 +440,34 @@ ${tail}`;
   written.push({ path: 'guides/index.html', html: ih, page: null });
 
   // the machines' files
+  // dates (2026-12-11): a page's "built" (in its hidden stamp) and its sitemap lastmod are the day its visible page last
+  // changed: the day of this run when the page differs from the one committed at HEAD (the stamp set aside), else the date
+  // the committed page already carries (or, before stamps carried one, the date of the commit that last touched it). The
+  // home, support, privacy and terms pages, which this generator does not build (save the home page's Popular guides), take
+  // the day of this run when they differ from HEAD, else the date of the last commit that touched them.
+  const siteGit = a => { try { return execFileSync('git', ['-C', SITE, ...a], { maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch { return null; } };
+  const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const lf = s => s.replace(/\r\n/g, '\n');
+  const stampless = s => lf(s).replace(/<meta name="fieldstrip-source" content="[^"]*">/, '');
+  const lastCommitDay = path => (siteGit(['log', '-1', '--format=%cs', 'HEAD', '--', path]) || '').trim();
+  for (const w of written) {
+    if (w.html.split('__BUILT__').length !== 2) throw new Error(w.path + ': the stamp\'s date mark is not there exactly once');
+    const prev = siteGit(['show', 'HEAD:' + w.path]);
+    let built = today;
+    if (prev != null && stampless(prev) === stampless(w.html)) {
+      const m = prev.match(/<meta name="fieldstrip-source" content="([^"]*)">/);
+      const ps = m ? JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')) : {};
+      built = ps.built || lastCommitDay(w.path) || today;
+    }
+    w.built = built; w.html = w.html.replace('__BUILT__', () => built);
+  }
+  writePopular(S, out);
+  const fileDay = path => { const prev = siteGit(['show', 'HEAD:' + path]); return prev != null && lf(prev) === lf(readFileSync(join(out, path), 'utf8')) ? lastCommitDay(path) || today : today; };
+  const day = new Map(written.map(w => ['/' + w.path.replace(/index\.html$/, ''), w.built]));
+  for (const [u, path] of [['/', 'index.html'], ['/support.html', 'support.html'], ['/privacy.html', 'privacy.html'], ['/terms.html', 'terms.html']]) day.set(u, fileDay(path));
   const all = ['/', '/guides/', ...S.pages.map(p => `/guides/${p.slug}/`), '/support.html', '/privacy.html', '/terms.html'];
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(u => `  <url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`;
+  if (!all.every(u => /^\d{4}-\d{2}-\d{2}$/.test(day.get(u) || ''))) throw new Error('a sitemap address has no date: ' + all.filter(u => !day.get(u)).join(', '));
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(u => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${day.get(u)}</lastmod></url>`).join('\n')}\n</urlset>\n`;
   const robots = `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`;
   const homeHeadline = 'Step-by-step cleaning guides for 1,300+ guns and growing.';
   const llms = `# Fieldstrip\n\n> ${homeHeadline}\n> ${FIXED.free}\n\n` +
@@ -416,7 +486,6 @@ ${tail}`;
   // the pictures no page uses any more are not served
   const used = new Set(S.pages.map(p => cap.rows[p.show.i].picture));
   for (const f of readdirSync(join(SITE, 'assets', 'guides'))) if (!used.has('assets/guides/' + f)) rmSync(join(SITE, 'assets', 'guides', f));
-  writePopular(S, out);
   return { src, S, written, H };
 }
 
@@ -425,6 +494,7 @@ ${tail}`;
 // order), each link's text the page's gun name and nothing else, then one link "All guides". The block is written into
 // index.html in place of the one already there, or, the first time, directly before the "What it does" section.
 export const POPULAR_N = 12;
+export const RELATED_MIN = 4, RELATED_MAX = 8;
 export function popularBlock(S) {
   const top = S.pages.filter(p => p.kind === 'gun').slice(0, POPULAR_N);
   if (top.length !== POPULAR_N) throw new Error(`only ${top.length} gun pages for the home page's ${POPULAR_N} popular guides`);
