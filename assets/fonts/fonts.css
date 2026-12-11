@@ -1,6 +1,6 @@
 /* The site's own fonts (2026-12-11). Barlow Condensed 500/600/700, IBM Plex Mono 400/500 and Inter 400/500/600:
    the rules below are the Google Fonts stylesheet the pages loaded until this day, word for word, with only each url()
-   pointed at the file beside this sheet, so no page asks fonts.googleapis.com or fonts.gstatic.com for anything.
+   pointed at the file beside this sheet, so no page asks an outside font host for anything.
    Where the files came from: SOURCES.txt. Licences: OFL-BarlowCondensed.txt, OFL-IBMPlexMono.txt, OFL-Inter.txt in this
    folder (SIL Open Font License 1.1). */
 /* vietnamese */
