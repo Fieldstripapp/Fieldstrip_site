@@ -1,0 +1,32 @@
+Fetched 2026-12-11 from the Google Fonts stylesheet the site's pages loaded until that day
+https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap
+(asked as Chrome on Windows asks; the files below are every file that stylesheet named, byte for byte)
+file  bytes  sha256  source
+barlowcondensed-500-latin-ext.woff2  14180  a6ff9214bfa7832cb91d246454fd48b10ef921e8af052d479fdf1f0ecb903504  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4-Lwz3jWuZEC.woff2
+barlowcondensed-500-latin.woff2  21424  460f141ec8f6c9a1516bfd2bd9fe71656246d7a9d04a0955faf53158d8970c4c  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4-Lwz3bWuQ.woff2
+barlowcondensed-500-vietnamese.woff2  7524  892fed0cfb3e65a5064277ed3f79f7098915587515b6c1e866cf8e79857bd8eb  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4-Lwz3nWuZEC.woff2
+barlowcondensed-600-latin-ext.woff2  14516  aef7edf54f79a5329fbca9c065b56dcec3852c680d58cf89a9ef2db6940ca4b3  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3jWuZEC.woff2
+barlowcondensed-600-latin.woff2  22308  215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3bWuQ.woff2
+barlowcondensed-600-vietnamese.woff2  7696  5598861e729ef9e8e40996cc1a4dddafa72df5981205cc929b900524e8c58890  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873z3nWuZEC.woff2
+barlowcondensed-700-latin-ext.woff2  14640  9d351bd9222bfab90f943850f8039aa73cdb40e0a6cfe4127308a48bef59d5f5  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3jWuZEC.woff2
+barlowcondensed-700-latin.woff2  22444  3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3bWuQ.woff2
+barlowcondensed-700-vietnamese.woff2  7636  6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2  https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2z3nWuZEC.woff2
+ibmplexmono-400-cyrillic-ext.woff2  6912  f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe  https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iIq129k.woff2
+ibmplexmono-400-cyrillic.woff2  8324  1431edf60f08a3d3c88c83a2919cfce1b53149939375adb2ac4f587efeed80af  https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1isq129k.woff2
+ibmplexmono-400-latin-ext.woff2  13356  7ba7a2b0f611cda114878d9412ed356481ee5232c7b188ac2fad4d01dd6c4263  https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iEq129k.woff2
+ibmplexmono-400-latin.woff2  14648  7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f  https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2
+ibmplexmono-400-symbols2.woff2  5340  afe2b708d2857614368aaa41aff592e2eac2395ca40efc101381741f141bc5be  https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1pUL8lJdhg.woff2
+ibmplexmono-400-vietnamese.woff2  5852  aeaa5b49508dca08599d12f8782b5d24366418d8dfc57d391589458dbe8b0d77  https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iAq129k.woff2
+ibmplexmono-500-cyrillic-ext.woff2  6972  3febe5c7f22e4b07b4552738673c3dbe8bced2dc5f48b866edf7ccd9552d109a  https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl1FgtIU.woff2
+ibmplexmono-500-cyrillic.woff2  8456  ef2d8c602770429638da4674c489da3375542ec5c9b856d0623060025831b59c  https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlRFgtIU.woff2
+ibmplexmono-500-latin-ext.woff2  13400  18f641271b1393a07e1cc09e3528b1abcf4eb7294b454c8a3561d1455abb12c6  https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgtIU.woff2
+ibmplexmono-500-latin.woff2  14904  6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea  https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2
+ibmplexmono-500-symbols2.woff2  5348  a0e4fc6b0fbad87effb4dcf57955b5b5112ab7c7c07c3722d47cb50b4f8f32ef  https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwupkp-8tFQ.woff2
+ibmplexmono-500-vietnamese.woff2  6012  c634bd5a48b1b2891f1ceab494f4322229ca28a36ff2e49e75e88f0defb902be  https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl9FgtIU.woff2
+inter-cyrillic-ext.woff2  25988  3dbdfc81234bd786067d769931f1d0906c68d28680f642b5a3f2de7b46abb0fe  https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2
+inter-cyrillic.woff2  18780  1edcfd00add24ab7d3d5615c581ebcfcb05f18490679092d25ed39551dba086c  https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2
+inter-greek-ext.woff2  11332  9f4d457df581f97116a801ebbb317f42fd18c15362ac63622dcd783d757de798  https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2
+inter-greek.woff2  18908  3200c2fa36ae1ea9bf3090889e9c3fb97cab4422df551400eb46c2dca3c93ae3  https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2
+inter-latin-ext.woff2  85164  8bfb02595f5ea5b0869793008207c2b3cd9f8bebb4760c53f761c23c5d80b110  https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2
+inter-latin.woff2  48368  7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90  https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2
+inter-vietnamese.woff2  10300  b3d4ae8f6a279afbc6693def1554dfdd725aa35e3fef0ded09e227c644a858be  https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2
