@@ -11,14 +11,15 @@
 // carry built in is given to the page the way the app holds a downloaded one (fs_lib_g), from the same shelf copy.
 //
 //   node guidegen/guide-shots.mjs --tree <store tree> --app <fieldstrip-app> --lib <fieldstrip-library> --raw <folder>
-//        [--app-ref master] [--lib-ref main] [--only id,id]
+//        --stage <n|all> [--app-ref master] [--lib-ref main] [--only id,id]
+// (2026-12-12) --stage is the same as the page generator's: the rows of that stage's set (guide-pages-all-2026-12-12, section 1)
 // Writes assets/guides/<row>.webp (480 px wide, from the 780x1688 raw PNG) and guidegen/guide-capture.json. Exit 1 if any shot
 // failed its screen check (nothing is written for that row); exit 2 on a bad argument.
 // PLANT=wrongstep  starts the walk one step on, so the title check must refuse (shown in the order's report).
 import { launch } from './lib/cdp.mjs';
 import { serve, shim } from './lib/demo.mjs';
-import { readSources, buildSet, refusedRows } from './guide-set.mjs';
-import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readSources, buildSet, refusedRows, stageLimit } from './guide-set.mjs';
+import { writeFileSync, readFileSync, mkdirSync, existsSync, renameSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -34,7 +35,8 @@ catch (e) { console.log('REFUSED: ' + e.message); process.exit(2); }
 const capFile = join(SITE, 'guidegen', 'guide-capture.json');
 const cap = existsSync(capFile) ? JSON.parse(readFileSync(capFile, 'utf8')) : { rows: {} };
 cap.refused = cap.refused || {};
-const S = buildSet(src, { site: SITE, refused: refusedRows(cap) });
+let limit; try { limit = stageLimit(arg('--stage')); } catch (e) { console.log('REFUSED: ' + e.message); process.exit(2); }
+const S = buildSet(src, { site: SITE, refused: refusedRows(cap), limit });
 const ALL = process.argv.includes('--all');
 const only = (arg('--only', '') || '').split(',').filter(Boolean);
 // (2026-12-11) by default only the rows that have no current picture (none yet, or one taken of another guide) are shot; the
@@ -104,6 +106,16 @@ const chrome = await launch('C:/Program Files/Google/Chrome/Application/chrome.e
 console.log('chrome pid ' + chrome.proc.pid + ' · store tree index.html sha256 ' + treeSha.slice(0, 12) + ' · app ' + src.appCommit.slice(0, 8) + ' · shelf v' + src.shelf);
 let bad = 0;
 const refusedNow = [], passedOnSecond = [];
+// (2026-12-12) the capture is saved every SAVE_EVERY rows as well as at the end, by writing a whole new file and renaming it over
+// the old one, so a run that stops part way keeps the pictures it took and a reader never meets half a file
+const SAVE_EVERY = 20;
+const saveCap = () => {
+  if (process.env.PLANT) return;
+  Object.assign(cap, { _doc: 'Written by guidegen/guide-shots.mjs: what the built app page showed for each guide page row (gate heading and lines, the first step on screen) and the picture taken of it. The pages copy the gate from here; checks/guide-pages.mjs holds them to it.',
+    appCommit: src.appCommit, storeTreeIndexSha256: treeSha, libCommit: src.libCommit, shelf: src.shelf, at: new Date().toISOString() });
+  writeFileSync(capFile + '.tmp', JSON.stringify(cap, null, 1) + '\n'); renameSync(capFile + '.tmp', capFile);
+};
+let done = 0;
 try {
   const p = await chrome.page(); await p.ready;
   await p.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true,
@@ -135,7 +147,7 @@ try {
       console.log(JSON.stringify(line));
       if (!ok) lastWhy = (res && res.why || 'no answer') + (st.errs.length ? ' | errors: ' + st.errs.join(' / ') : '') + (st.net.length ? ' | network: ' + st.net.join(' ') : '');
     }
-    if (!ok) { bad++; refusedNow.push(c.i); cap.refused[c.i] = { times: (cap.refused[c.i] ? cap.refused[c.i].times : 0) + 2, why: lastWhy, at: new Date().toISOString() }; continue; }
+    if (!ok) { bad++; refusedNow.push(c.i); cap.refused[c.i] = { times: (cap.refused[c.i] ? cap.refused[c.i].times : 0) + 2, why: lastWhy, at: new Date().toISOString() }; saveCap(); continue; }
     if (cap.refused[c.i]) delete cap.refused[c.i];
     if (tries > 1) passedOnSecond.push(c.i);
     const png = await p.screenshot();
@@ -145,14 +157,13 @@ try {
     cap.rows[c.i] = { guideId: S.lrow.get(c.i).guideId, builtIn: built, gateHead: res.head, gate: res.gate, gateGo: res.goText,
       step1: { num: res.num, phase: res.phase, title: res.title }, modelNote: res.note || '', picture: 'assets/guides/' + c.i + '.webp',
       pictureSha256: sha(readFileSync(webp)), rawSha256: sha(png) };
+    if (++done % SAVE_EVERY === 0) { saveCap(); console.log('saved the capture after ' + done + ' pictures'); }
   }
   p.close();
 } finally { chrome.close(); appSrv.close(); }
-Object.assign(cap, { _doc: 'Written by guidegen/guide-shots.mjs: what the built app page showed for each guide page row (gate heading and lines, the first step on screen) and the picture taken of it. The pages copy the gate from here; checks/guide-pages.mjs holds them to it.',
-  appCommit: src.appCommit, storeTreeIndexSha256: treeSha, libCommit: src.libCommit, shelf: src.shelf, at: new Date().toISOString() });
 // (2026-12-11) the capture now keeps the passing shots and records each row refused twice, so the set can leave it out and the
 // next run shoots the row that takes its place. A planted run (PLANT=...) writes nothing: its refusals are the plant's.
-if (!process.env.PLANT) writeFileSync(capFile, JSON.stringify(cap, null, 1) + '\n');
+saveCap();
 if (passedOnSecond.length) console.log('passed on the second try: ' + passedOnSecond.join(', '));
 console.log(bad ? `REFUSED TWICE: ${bad} row(s) failed their screen check twice (${refusedNow.join(', ')}); recorded, no page for them this batch; ${rows.length - bad} shot(s) passed` : `ALL ${rows.length} SHOTS PASSED THEIR SCREEN CHECK`);
 process.exit(bad ? 1 : 0);

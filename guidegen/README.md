@@ -1,6 +1,7 @@
 # guidegen — the /guides/ preview pages
 
-Built for Darren's order guide-pages-2026-12-10; grown to about 250 gun pages by guide-pages-250-2026-12-11. Nothing here is wired into a publish tool; it runs by hand, from the
+Built for Darren's order guide-pages-2026-12-10; grown to about 250 gun pages by guide-pages-250-2026-12-11, and to every row with a
+published guide (in stages of about 300 new gun pages) by guide-pages-all-2026-12-12. Nothing here is wired into a publish tool; it runs by hand, from the
 site folder, with the app and library clones beside it (read only, through `git show` at named commits).
 
 ## Re-run
@@ -10,15 +11,19 @@ site folder, with the app and library clones beside it (read only, through `git 
 cd ../fieldstrip-app && node tools/devflag.js --tree store www <scratch>/store-tree && cd ../Fieldstrip_site
 
 # 2. the pictures and the gate, read off the built app page in headless Chrome
-node guidegen/guide-shots.mjs --tree <scratch>/store-tree --app ../fieldstrip-app --lib ../fieldstrip-library --raw <scratch>/shots-raw
+node guidegen/guide-shots.mjs --stage all --tree <scratch>/store-tree --app ../fieldstrip-app --lib ../fieldstrip-library --raw <scratch>/shots-raw
 
 # 3. the pages, sitemap.xml, robots.txt, llms.txt
-node guidegen/guide-pages.mjs --app ../fieldstrip-app --lib ../fieldstrip-library [--report <scratch>/selection.json]
+node guidegen/guide-pages.mjs --stage all --app ../fieldstrip-app --lib ../fieldstrip-library [--report <scratch>/selection.json]
 
 # 4. the check (and its planted faults)
 node checks/guide-pages.mjs
 node checks/guide-pages.mjs --prove
 ```
+
+`--stage n` (steps 2 and 3 alike) takes the 250 gun pages live at 6b07512 plus the first n x 300 new ones by rank; `--stage all`
+takes every row. The index's hidden stamp names the stage, and the check derives the same set from it. Since 2026-12-12 the
+capture is saved every 20 pictures, so a stopped picture run keeps what it took; run it again to go on.
 
 Since 2026-12-11 step 2 shoots only the rows with no current picture (`--all` shoots every row again, and is required
 when the store tree, app or library differs from the one the pictures were taken of). A refused shot is tried twice; a row
@@ -31,10 +36,10 @@ check refuses pages built from different commits than the capture.
 
 ## Files
 
-- `guide-set.mjs` — which pages exist: the gun pages live at 71f7a05 stay; the rest by the house ranking (tier, then
-  maker and model A–Z) under the 2026-12-11 rules (`chooseGuns`): kind numbers, no look-alike (three step bodies word for
-  word a chosen page's), family code at most 12, maker at most 20, Glock at most 12, no row refused twice, no guide the
-  pages cannot draw. The six families, plus any other catalog family code with 4+ gun pages whose code is the catalog's
+- `guide-set.mjs` — which pages exist: the gun pages live at 6b07512 stay; the rest by the house ranking (tier, then
+  maker and model A–Z) under the 2026-12-12 rules (`chooseGuns`): no caps, no exact twin (three step bodies word for word a
+  chosen page's), no row refused twice, no guide the pages cannot draw; up to the stage's limit. Where two published rows
+  share a short address, a new row keeps its bracket words in its address. (The 2026-12-11 caps and kind numbers are gone.) The six families, plus any other catalog family code with 4+ gun pages whose code is the catalog's
   or the guide's own word (AK and 2011 on shelf v83); the issued names and the rows they sit on.
 - `lib/body.mjs` — how a step body is drawn (the app's own helpers cut out of the committed page), which steps a page
   shows (the first three Clear/Strip steps), and the rest-of-guide lists (Cleaning, Inspect, Reassemble, by the guide's

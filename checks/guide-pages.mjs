@@ -10,12 +10,14 @@
 // citeShow/fsWhoShow/fsProhibits cut out of the app page at the commit each page names, and the order's fixed lines are
 // typed here a second time, from the order, on purpose.
 // Legs (each line names its leg; a red line is "FAIL <leg>: …"):
-//   set       the pages on disk are exactly the derived set (2026-12-11, guide-pages-250: the live gun pages, then about 250
-//             by the house ranking under the order's kind numbers, look-alike skip and caps; the six families + any catalog
+//   set       the pages on disk are exactly the derived set (2026-12-12, guide-pages-all: the 250 gun pages live at 6b07512,
+//             then every row with a published guide by the house ranking, no caps, skipping an exact twin, a row refused twice
+//             and a guide the pages cannot draw, up to the stage the index's stamp names; the six families + any catalog
 //             family code with 4+ gun pages whose code is the catalog's or the guide's own word; issued names on their rows);
-//             no extra page, none missing; each names a shelf row that HAS a published guide
+//             no extra page, none missing; each names a shelf row that HAS a published guide; and no page that is live
+//             (on origin/main) or was live at 6b07512 is gone or moved
 //   lookalike no two gun pages show word for word the same three step bodies (two pages live before the order are left be)
-//   caps      no family code over 12 gun pages, no maker over 20, Glock over 12, no more than 250 gun pages
+//   (caps     retired 2026-12-12 with the rule: guide-pages-all takes the caps per family, maker and kind off)
 //   picture   every page shows its row's picture, the file is there, and it is the one guide-shots.mjs recorded for that guide
 //   source    each page's hidden source names shelf/guide/row/commits, the shelf version at that commit, and the guide id the
 //             shelf routes the row to
@@ -43,7 +45,11 @@
 //             "built" day in its hidden stamp (links leg)
 //   render    at 390x844 and 1440x900: no sideways scroll, the top blocks do not overlap, every picture loads; the heading
 //             and the picture start on the first screen and the first store buttons are reachable (top within 1.5 screens
-//             at the phone size, on the first screen at the desktop size); weight before a tap under 300 KB
+//             at the phone size, on the first screen at the desktop size); weight before a tap under 300 KB; (2026-12-12) the
+//             index file itself under 300 KB, grouped by kind then maker, with a jump link to each of its headings
+// In a plant run (FS_PLANT, --prove) the page-by-page Chrome legs visit only the pages the plant touches and the six named in
+// onlyRender, so a plant costs about a minute at a thousand pages; every leg that reads the whole set (set, lookalike,
+// picture, related, links, sitemap) still reads all of it. A run with no plant visits every page.
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSync, rmSync, readdirSync } from 'node:fs';
@@ -109,6 +115,8 @@ const listGuides = () => {
 };
 const edit = (p, from, to) => { const t = read(p); if (t == null || !t.includes(from)) throw new Error(`plant could not find its text in ${p}: ${from.slice(0, 60)}`); overlay.set(p, t.replace(from, () => to)); };
 const srcOf = html => { const m = html.match(/<meta name="fieldstrip-source" content="([^"]*)">/); return m ? JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')) : null; };
+// the shelf rows at the library commit the index names (for a plant that needs a row's guide id before the legs run)
+const LROW_PLANT = () => new Map(indexAt(srcOf(read('guides/index.html')).lib).rows.map(r => [r.id, r]));
 const PLANTS = {
   // (2026-12-11) a cleaning group with no name drawn as "undefined" (the defect this order's first run of the check found)
   undef: { red: ['words'], line: /^FAIL words: guides\/savage-rxr22\/index\.html: no "undefined"/m, go: () => { const t = read('guides/savage-rxr22/index.html'); const m = t.match(/<p class="k restk">Cleaning<\/p>\n {4}<ul class="rest">\n {6}<li>[^<]*<\/li>/); edit('guides/savage-rxr22/index.html', m[0], m[0].replace(/<li>[^<]*<\/li>$/, '<li>undefined</li>')); } },
@@ -140,9 +148,15 @@ const PLANTS = {
   // Glock 17 page's (the set's rules skip it for exactly that)
   lookalike: { red: ['lookalike'], line: /^FAIL lookalike: guides\/glock-20\/index\.html: .*\(they are guides\/glock-17\/index\.html's\)/m,
     go: () => overlay.set('guides/glock-20/index.html', read('guides/glock-17/index.html').replace(/&quot;guide&quot;:&quot;glock17&quot;,&quot;row&quot;:&quot;glock17&quot;/, '&quot;guide&quot;:&quot;glock20&quot;,&quot;row&quot;:&quot;glock20&quot;')) },
-  // a family over its cap: a thirteenth double-action revolver page (the Ruger GP100, which the rules skip for the cap)
-  overcap: { red: ['caps'], line: /^FAIL caps: family fm:REV-DA: 13 gun pages/m,
-    go: () => { const t = read('guides/smith-wesson-686/index.html'); const s = srcOf(t); overlay.set('guides/ruger-gp100/index.html', t.replace(`&quot;guide&quot;:&quot;${s.guide}&quot;,&quot;row&quot;:&quot;${s.row}&quot;`, '&quot;guide&quot;:&quot;rugergp100&quot;,&quot;row&quot;:&quot;rugergp100&quot;')); } },
+  // (2026-12-12) the family-cap plant (overcap) and the maker cap are retired with their rule: guide-pages-all takes the caps off.
+  // A row refused twice getting a page: the Taurus GX2 (refused on 2026-12-11, Darren: "just skip them"), its page made from the
+  // Glock 19's with its own row, guide and picture address, the picture file standing in
+  refusedpage: { red: ['set', 'picture'], line: /^FAIL picture: guides\/taurus-gx2\/index\.html: its row is not recorded as refused/m,
+    go: () => { const gid = LROW_PLANT().get('taurusgx2').guideId; overlay.set('assets/guides/taurusgx2.webp', readFileSync(join(SITE, 'assets/guides/g19.webp')));
+      overlay.set('guides/taurus-gx2/index.html', read('guides/glock-19/index.html').replace(/&quot;guide&quot;:&quot;[^&]*&quot;,&quot;row&quot;:&quot;g19&quot;/, `&quot;guide&quot;:&quot;${gid}&quot;,&quot;row&quot;:&quot;taurusgx2&quot;`).replace('<img src="/assets/guides/g19.webp"', '<img src="/assets/guides/taurusgx2.webp"')); } },
+  // the index over its weight: 310 KB more of it
+  idxheavy: { red: ['render'], line: /^FAIL render: guides\/index\.html: the file is \d+\.\d KB/m,
+    go: () => edit('guides/index.html', '</main>', '<!-- ' + 'x'.repeat(310 * 1024) + ' -->\n</main>') },
   // a gun page with no picture: the file its page shows is gone
   nopicture: { red: ['picture'], line: /^FAIL picture: guides\/beretta-694-sporting\/index\.html: its picture assets\/guides\/[a-z0-9]+\.webp is there/m,
     go: () => { const s = srcOf(read('guides/beretta-694-sporting/index.html')); overlay.set(`assets/guides/${s.row}.webp`, null); } },
@@ -188,20 +202,26 @@ const CAT = catalogAt(APPC), IDX = indexAt(LIBC), LROW = new Map(IDX.rows.map(r 
 const pub = c => { const r = LROW.get(c.i); return !!(r && r.guide === true && r.guideId); };
 note(`sources: app ${APPC.slice(0, 8)}, library ${LIBC.slice(0, 8)} (shelf v${IDX.version}), capture of app ${String(capture.appCommit).slice(0, 8)}`);
 ok('source', capture.appCommit === APPC && capture.libCommit === LIBC, 'the capture was taken of the same app and shelf the pages were built from');
-// expected set, derived here independently from the order's words (guide-pages-250-2026-12-11 section 1), not with the
-// generator's code: the gun pages live at 71f7a05 stay; then rows with a published guide by the house ranking, each kind to
-// its number (a kind that runs out gives its places to the others by rank), skipping a row whose three shown step bodies are
-// word for word a chosen page's, a family (the catalog's family code; codes the app routes to one guide are one family) at 12,
-// a maker at 20, Glock at 12, a row whose picture was refused twice, and a row whose guide the pages cannot draw (a phase
-// other than Clear, Strip, Clean, Inspect, Reassemble; a non-field-strip step among the first three; markup in its text)
+// expected set, derived here independently from the order's words (guide-pages-all-2026-12-12 section 2), not with the
+// generator's code: the gun pages live at 6b07512 stay; then every row with a published guide by the house ranking, no cap
+// per family, maker or kind, skipping a row whose three shown step bodies are word for word a chosen page's (an exact twin), a
+// row whose picture was refused twice, and a row whose guide the pages cannot draw (a phase other than Clear, Strip, Clean,
+// Inspect, Reassemble; a non-field-strip step among the first three; markup in its text); in stages (section 1): the first
+// N new rows so taken, N from the index's own stamp, or every row when the stamp says "all"
+// a gun page's address: maker + model, a bracket dropped; (2026-12-12) where two published rows share that short address, a new
+// row keeps its bracket words (a live page keeps its address)
 const FAM = { 'ar-15': ['AR-15', 'an AR-15', c => /(^|-)AR15$/.test(c.fm || '')], glock: ['Glock', 'a Glock', c => c.mk === 'Glock'], '1911': ['1911', 'a 1911', c => /1911/.test(c.fm || '')],
   'pump-shotgun': ['Pump shotgun', 'a pump shotgun', c => c.gp === 'Shotguns' && /^PUMP/.test(c.fm || '')], revolver: ['Revolver', 'a revolver', c => c.gp === 'Revolvers'], suppressor: ['Suppressor', 'a suppressor', c => c.gp === 'Suppressors'] };
 const SIX = Object.keys(FAM);
 const slug = s => String(s).toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const NAMES = ['M4', 'M4A1', 'M4 Carbine', 'M16', 'M16A2', 'M16A4', 'M7', 'XM7', 'M9', 'M1014', 'M110', 'Mk 16', 'Mk 17', 'M17', 'M18', 'M14', 'M590A1', 'M107', 'M45', 'M27', 'M27 IAR', 'M24', 'M40', 'Mk 25', 'MK25', 'M249', 'M240', 'M250', 'M11'];
 const pairs = nm => { const n = sq(nm); const a = CAT.filter(c => String(c.al || '').split(' / ').some(x => sq(x) === n)); return a.length ? a : CAT.filter(c => sq(c.md) === n); };
-const LIVE_AT = '71f7a05';
-const KIND_N = { Pistols: 95, Rifles: 65, Shotguns: 35, Revolvers: 25, Suppressors: 25, Muzzleloaders: 5 }, ALL_N = 250, FAM_CAP = 12, MAKER_CAP = 20, GLOCK_CAP = 12;
+const LIVE_AT = '6b07512';
+const KIND_N = { Pistols: 0, Rifles: 0, Shotguns: 0, Revolvers: 0, Suppressors: 0, Muzzleloaders: 0 };   // the kinds, in the index's order
+const STAGE = (idxSrc && idxSrc.stage) || {};
+const LIMIT = STAGE.stage === 'all' ? Infinity : Number(STAGE.newGunPages);
+ok('set', (STAGE.stage === 'all' && STAGE.newGunPages === null) || (/^[1-9]\d*$/.test(String(STAGE.stage)) && STAGE.newGunPages === +STAGE.stage * STAGE.stageSize && STAGE.stageSize > 0),
+  `the index's stamp names its stage (${JSON.stringify(STAGE)})`);
 const H0 = helpersAt(APPC);
 const GF = JSON.parse(appPage(APPC).match(/const GUIDE_FAM=(\{[^}]*\});/)[1]);
 const famKey = c => { const g = GF[c.fm]; return g && Object.values(GF).filter(x => x === g).length > 1 ? 'guide:' + g : 'fm:' + (c.fm || c.i); };
@@ -215,18 +235,29 @@ const refusedTwice = new Set(Object.entries(capture.refused || {}).filter(([, r]
 const liveRows = git(SITE, ['ls-tree', '-d', '--name-only', LIVE_AT + ':guides']).split(/\r?\n/).filter(Boolean)
   .map(n => ({ n, s: srcOf(git(SITE, ['show', `${LIVE_AT}:guides/${n}/index.html`])) })).filter(x => x.s && x.s.kind === 'gun');
 const expGuns = [], have = { kind: {}, fam: {}, mk: {} }, words = new Set(), taken = new Set();
-const takeGun = c => { expGuns.push(c); have.kind[c.gp] = (have.kind[c.gp] || 0) + 1; have.fam[famKey(c)] = (have.fam[famKey(c)] || 0) + 1; have.mk[c.mk] = (have.mk[c.mk] || 0) + 1; words.add(bodyWords(guideOf(c))); taken.add(slug(c.mk + ' ' + c.md)); };
-for (const l of liveRows) { const c = CAT.find(x => x.i === l.s.row); ok('set', c && pub(c) && slug(c.mk + ' ' + c.md) === l.n, `live gun page /guides/${l.n}/ (row ${l.s.row}) keeps its address with a published guide`); if (c) takeGun(c); }
+const gunSlug = new Map();   // row -> its page's address
+const fullSlug = s => String(s).toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const shortCount = {}; for (const c of CAT) if (pub(c)) shortCount[slug(c.mk + ' ' + c.md)] = (shortCount[slug(c.mk + ' ' + c.md)] || 0) + 1;
+const takeGun = (c, s) => { expGuns.push(c); have.kind[c.gp] = (have.kind[c.gp] || 0) + 1; have.fam[famKey(c)] = (have.fam[famKey(c)] || 0) + 1; have.mk[c.mk] = (have.mk[c.mk] || 0) + 1; words.add(bodyWords(guideOf(c))); taken.add(s); gunSlug.set(c.i, s); };
+for (const l of liveRows) { const c = CAT.find(x => x.i === l.s.row); ok('set', c && pub(c) && slug(c.mk + ' ' + c.md) === l.n, `live gun page /guides/${l.n}/ (row ${l.s.row}) keeps its address with a published guide`); if (c) takeGun(c, l.n); }
 const keep = new Set(expGuns.map(c => c.i)), reservedSlugs = new Set([...SIX, ...NAMES.map(slug)]);
-const blocked = c => words.has(bodyWords(guideOf(c))) || (have.fam[famKey(c)] || 0) >= FAM_CAP || (have.mk[c.mk] || 0) >= (c.mk === 'Glock' ? GLOCK_CAP : MAKER_CAP) || taken.has(slug(c.mk + ' ' + c.md)) || reservedSlugs.has(slug(c.mk + ' ' + c.md));
-const later = [];
+const liveTaken = new Set(taken);
+const newSlug = c => { const s = slug(c.mk + ' ' + c.md); return shortCount[s] > 1 || reservedSlugs.has(s) || liveTaken.has(s) ? fullSlug(c.mk + ' ' + c.md) : s; };
+let added = 0, twinsSkipped = 0, leftOver = 0;
 for (const c of CAT.filter(x => pub(x) && !keep.has(x.i)).sort(rank)) {
   if (refusedTwice.has(c.i) || cannotDraw(guideOf(c))) continue;
-  if (expGuns.length >= ALL_N || (have.kind[c.gp] || 0) >= (KIND_N[c.gp] || 0)) { later.push(c); continue; }
-  if (!blocked(c)) takeGun(c);
+  if (added >= LIMIT) { leftOver++; continue; }
+  if (words.has(bodyWords(guideOf(c)))) { twinsSkipped++; continue; }
+  const s = newSlug(c); if (taken.has(s) || reservedSlugs.has(s)) continue;
+  takeGun(c, s); added++;
 }
-for (const c of later) if (expGuns.length < ALL_N && !blocked(c)) takeGun(c);
-note(`gun pages the order's rules give: ${expGuns.length} (${Object.keys(KIND_N).map(k => k + ' ' + (have.kind[k] || 0)).join(', ')}); live kept ${liveRows.length}; refused twice ${refusedTwice.size}`);
+note(`gun pages the order's rules give at stage ${STAGE.stage}: ${expGuns.length} (${Object.keys(KIND_N).map(k => k + ' ' + (have.kind[k] || 0)).join(', ')}); live kept ${liveRows.length}; new ${added}; twins skipped ${twinsSkipped}; refused twice ${refusedTwice.size}; rows after the stage ${leftOver}`);
+// (2026-12-12) nothing live is removed or renamed: every page live now (origin/main) and every page live at 6b07512 is on disk
+{
+  const dirsAt = ref => git(SITE, ['ls-tree', '-d', '--name-only', ref + ':guides']).split(/\r?\n/).filter(Boolean);
+  const onDisk = new Set(listGuides());
+  for (const ref of [LIVE_AT, 'origin/main']) { const ds = dirsAt(ref); const gone = ds.filter(d => !onDisk.has(d)); ok('set', !gone.length, `every one of the ${ds.length} pages at ${ref} is still there at its address (${gone.join(', ') || 'none gone'})`); }
+}
 // family pages: the six, and (2026-12-11) any other catalog family code with 4+ gun pages outside the six whose code is itself a
 // word the catalog (a row's maker, model or category) or the shown guide's text uses for those guns; its name is that code
 const inSix = c => SIX.some(s => FAM[s][2](c));
@@ -240,7 +271,7 @@ for (const [k, n] of Object.entries(outside)) {
 }
 note(`family pages the rules give: ${Object.keys(FAM).join(', ')}`);
 const expect = new Map();
-for (const c of expGuns) expect.set(slug(c.mk + ' ' + c.md), { kind: 'gun', show: c, label: c.mk + ' ' + c.md });
+for (const c of expGuns) expect.set(gunSlug.get(c.i), { kind: 'gun', show: c, label: c.mk + ' ' + c.md });
 for (const [s, [name, h, t]] of Object.entries(FAM)) { const m = CAT.filter(c => t(c) && pub(c)).sort(rank); if (m.length) expect.set(s, { kind: 'family', show: m[0], label: name, heading: h, count: new Set(m.map(c => LROW.get(c.i).guideId)).size, members: m }); }
 const seenN = new Set();
 for (const nm of NAMES) { if (seenN.has(sq(nm))) continue; seenN.add(sq(nm)); const tw = pairs(nm).filter(pub).sort(rank); if (tw.length) expect.set(slug(nm), { kind: 'soldier', show: tw[0], label: nm, twins: tw }); }
@@ -264,11 +295,9 @@ const kinds = {}; for (const e of expect.values()) kinds[e.kind] = (kinds[e.kind
     if (!o) first.set(w, x);
   }
   note(`look-alikes: ${disk.length} gun pages compared; live pairs left as they were: ${pairsLive}`);
+  // (the caps leg is retired 2026-12-12 with its rule; the counts are still printed)
   const n = { fam: {}, mk: {} }; for (const x of disk) { n.fam[famKey(x.c)] = (n.fam[famKey(x.c)] || 0) + 1; n.mk[x.c.mk] = (n.mk[x.c.mk] || 0) + 1; }
-  for (const [k, v] of Object.entries(n.fam)) ok('caps', v <= FAM_CAP, `family ${k}: ${v} gun pages (no more than ${FAM_CAP})`);
-  for (const [k, v] of Object.entries(n.mk)) ok('caps', v <= (k === 'Glock' ? GLOCK_CAP : MAKER_CAP), `maker ${k}: ${v} gun pages (no more than ${k === 'Glock' ? GLOCK_CAP : MAKER_CAP})`);
-  ok('caps', disk.length <= ALL_N, `${disk.length} gun pages (about ${ALL_N}, never more)`);
-  note(`caps: largest family ${Object.entries(n.fam).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x.join(' ')).join(', ')}; largest maker ${Object.entries(n.mk).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x.join(' ')).join(', ')}`);
+  note(`largest family ${Object.entries(n.fam).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x.join(' ')).join(', ')}; largest maker ${Object.entries(n.mk).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x.join(' ')).join(', ')}`);
   // every page's picture is its row's, taken by guide-shots.mjs of the guide the page shows, and the file is the one recorded
   const fileThere = p => overlay.has(p) ? overlay.get(p) !== null : existsSync(join(SITE, p));
   for (const p of pages) {
@@ -439,7 +468,8 @@ try {
     await send('Emulation.setScriptExecutionDisabled', { value: true });
     await view(390, 844, true); await goto(BASE + '/guides/');
     const d = await evalJS(`({lead:document.querySelector('.lead')&&document.querySelector('.lead').textContent, h2:[...document.querySelectorAll('h2')].map(e=>e.textContent), links:[...document.querySelectorAll('.idx a')].map(a=>a.getAttribute('href')),
-      kinds:[...document.querySelectorAll('section.idx')].map(s=>({h:s.querySelector('h2').textContent, mk:[...s.querySelectorAll('.mk')].map(m=>({n:m.querySelector('h3').textContent, a:[...m.querySelectorAll('a')].map(a=>a.getAttribute('href'))}))}))})`);
+      kinds:[...document.querySelectorAll('section.idx')].map(s=>({h:s.querySelector('h2').textContent, mk:[...s.querySelectorAll('.mk')].map(m=>({n:m.querySelector('h3').textContent, a:[...m.querySelectorAll('a')].map(a=>a.getAttribute('href'))}))})),
+      jump:[...document.querySelectorAll('main > p.jump a')].map(a=>{ const id=(a.getAttribute('href')||'').replace(/^#/,''); const s=id&&document.getElementById(id); const h=s&&s.matches('section.idx')&&s.querySelector('h2'); return {t:a.textContent, to:h?h.textContent:null}; })})`);
     ok('words', d.lead === O.index, 'index: the line at the top, word for word');
     const KINDS_ON = Object.keys(KIND_N).filter(k => expGuns.some(c => c.gp === k));
     ok('words', JSON.stringify(d.h2) === JSON.stringify([...KINDS_ON, 'By family', 'By issued name']), 'index: the plain headings, in order (' + d.h2.join(', ') + ')');
@@ -448,10 +478,16 @@ try {
     const az = (a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' });
     for (const k of KINDS_ON) {
       const sec = d.kinds.find(s => s.h === k) || { mk: [] }, gs = expGuns.filter(c => c.gp === k);
-      const want = [...new Set(gs.map(c => c.mk))].sort(az).map(m => ({ n: m, a: gs.filter(c => c.mk === m).map(c => c.mk + ' ' + c.md).sort(az).map(l => `/guides/${slug(l)}/`) }));
+      const want = [...new Set(gs.map(c => c.mk))].sort(az).map(m => ({ n: m, a: gs.filter(c => c.mk === m).sort((x, y) => az(x.mk + ' ' + x.md, y.mk + ' ' + y.md)).map(c => `/guides/${gunSlug.get(c.i)}/`) }));
       ok('words', JSON.stringify(sec.mk) === JSON.stringify(want), `index: ${k} grouped by maker A to Z, each maker's guns A to Z (${sec.mk.length} makers, want ${want.length})`);
     }
     ok('links', slugs.every(s => d.links.filter(h => h === `/guides/${s}/`).length === 1) && d.links.length === slugs.length, `index: lists every page once (${d.links.length} links, ${slugs.length} pages)`);
+    // (2026-12-12) jump links at the top: one to each heading, in order, each reading the heading's own word, each landing on it
+    const heads = [...KINDS_ON, 'By family', 'By issued name'];
+    ok('links', JSON.stringify(d.jump) === JSON.stringify(heads.map(h => ({ t: h, to: h }))), `index: a jump link to each of its ${heads.length} headings, in order (${d.jump.map(j => j.t + '->' + j.to).join(', ')})`);
+    const kb0 = Buffer.byteLength(index, 'utf8') / 1024;
+    ok('render', kb0 < 300, `guides/index.html: the file is ${kb0.toFixed(1)} KB (under 300)`);
+    note(`index: ${d.links.length} links, ${kb0.toFixed(1)} KB on disk`);
     // (2026-12-11) the index at both sizes, scripts on: only the site asked, no sideways scroll, no maker block on another, weight
     await send('Emulation.setScriptExecutionDisabled', { value: false });
     for (const [w, hgt, mob] of [[390, 844, true], [1440, 900, false]]) {
@@ -470,6 +506,7 @@ try {
   // ---- every page
   const famOf = new Map(); for (const [s, e] of expect) if (e.kind === 'family') for (const c of e.members) if (!famOf.has(c.i)) famOf.set(c.i, s);
   for (const p of pages) {
+    if (onlyRender && !onlyRender.has(p.slug) && !overlay.has(p.path)) continue;   // a plant run: see the header
     const e = expect.get(p.slug); const src = srcOf(p.html);
     if (!ok('source', !!src, `${p.path}: carries its hidden source`)) continue;
     const lr = LROW.get(src.row);
@@ -539,7 +576,7 @@ try {
     } else if (e.kind === 'family') {
       ok('counts', d.twin === `Fieldstrip has ${e.count} guides in this family. The steps below are from the ${nm} guide.`, `${p.path}: the family line gives the shelf's count (${e.count} guides) and the shown guide: "${d.twin}"`);
       // its list: every gun page in the family, by rank, under the family's name
-      const famGuns = expGuns.filter(FAM[p.slug][2]).sort(rank).map(c => `/guides/${slug(c.mk + ' ' + c.md)}/`);
+      const famGuns = expGuns.filter(FAM[p.slug][2]).sort(rank).map(c => `/guides/${gunSlug.get(c.i)}/`);
       ok('links', d.famHead === e.label && JSON.stringify(d.famList) === JSON.stringify(famGuns), `${p.path}: lists all ${famGuns.length} of its gun pages, by rank, under "${e.label}" (found ${d.famList.length} under "${d.famHead}")`);
     } else ok('twin', d.twin === null, `${p.path}: a gun page carries no twin line`);
     // counts: every number outside the guide's own words and the fixed lines

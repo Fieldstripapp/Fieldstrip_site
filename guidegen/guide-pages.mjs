@@ -14,7 +14,7 @@
 // run as is (APP_FNS), and proved against a control before any page is written.
 // ⛔ Stale pages. Every page carries, out of sight, the shelf version, the guide id and the commits it was built from
 // (<meta name="fieldstrip-source">), so a later run can tell what moved. Re-run after guides change: see guidegen/README.md.
-import { readSources, buildSet, FAMILIES, byRank, KINDS, refusedRows } from './guide-set.mjs';
+import { readSources, buildSet, FAMILIES, byRank, KINDS, refusedRows, stageLimit, STAGE_SIZE } from './guide-set.mjs';
 import { appHelpers, stepParts, partHtml, partText, fsStepsOf, undrawable, restLists } from './lib/body.mjs';
 export { appHelpers };
 import { writeFileSync, readFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
@@ -199,10 +199,14 @@ function webpSize(file) {
   throw new Error(file + ': unknown WebP kind ' + kind);
 }
 
-export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE }) {
+export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE, stage }) {
   const src = readSources({ app, appRef, lib, libRef });
   const cap = JSON.parse(readFileSync(join(SITE, 'guidegen', 'guide-capture.json'), 'utf8'));
-  const S = buildSet(src, { site: SITE, refused: refusedRows(cap) });
+  // (2026-12-12, Darren's order guide-pages-all-2026-12-12 section 1) the pages go live in stages: --stage n builds the gun pages
+  // live at 6b07512 plus the first n x STAGE_SIZE new ones by rank; --stage all builds every row. The index's hidden stamp names
+  // the stage, so the check derives the same set
+  const limit = stageLimit(stage);
+  const S = buildSet(src, { site: SITE, refused: refusedRows(cap), limit });
   const page = execGitShow(app, src.appCommit, 'www/index.html');
   const H = appHelpers(page);
   const url = slug => `${ORIGIN}/guides/${slug}/`;
@@ -369,16 +373,22 @@ ${tail}`;
   // (2026-12-11, at about 250 gun pages) each kind is grouped by maker: makers A to Z, each maker's guns A to Z, under the
   // maker's catalog name; the style for that is the index's own (IDX_CSS), so no other page's bytes change
   const az = (a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' });
-  let ih = head({ title: idxTitle, desc: FIXED.indexTop, url: ORIGIN + '/guides/', source: { shelf: src.shelf, app: src.appCommit, lib: src.libCommit, kind: 'index', built: '__BUILT__' }, ld: idxLd, css: IDX_CSS });
+  let ih = head({ title: idxTitle, desc: FIXED.indexTop, url: ORIGIN + '/guides/', source: { shelf: src.shelf, app: src.appCommit, lib: src.libCommit, kind: 'index', stage: { stage: String(stage), stageSize: STAGE_SIZE, newGunPages: limit }, built: '__BUILT__' }, ld: idxLd, css: IDX_CSS });
+  // (2026-12-12, section 3) at over a thousand links the index keeps its grouping (kind, then maker) and gets jump links at the
+  // top: one per heading below it, each the heading's own word, in the page's own link-row style (.links)
+  const kindsOn = groups.filter(gp => S.pages.some(p => p.kind === 'gun' && p.row.gp === gp));
+  const secId = h => h.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const jumps = [...kindsOn, 'By family', 'By issued name'];
   ih += `
   <p class="crumbs"><a href="/">Fieldstrip</a> / <span aria-current="page">Guides</span></p>
   <h1 style="margin-top:14px">Guides</h1>
   <p class="lead">${esc(FIXED.indexTop)}</p>
   ${STORES()}
+  <p class="links jump">${jumps.map(h => `<a href="#${secId(h)}">${esc(h)}</a>`).join(' ')}</p>
 ${groups.map(gp => { const ps = S.pages.filter(p => p.kind === 'gun' && p.row.gp === gp); if (!ps.length) return '';
     const makers = [...new Set(ps.map(p => p.row.mk))].sort(az);
     return `
-  <section class="idx">
+  <section class="idx" id="${secId(gp)}">
     <h2>${gp}</h2>
     <div class="mks">
 ${makers.map(mk => `      <div class="mk"><h3>${esc(mk)}</h3>
@@ -388,13 +398,13 @@ ${ps.filter(p => p.row.mk === mk).sort((a, b) => az(a.label, b.label)).map(q => 
       </div>`).join('\n')}
     </div>
   </section>`; }).join('')}
-  <section class="idx">
+  <section class="idx" id="by-family">
     <h2>By family</h2>
     <ul>
 ${S.pages.filter(p => p.kind === 'family').map(li).join('\n')}
     </ul>
   </section>
-  <section class="idx">
+  <section class="idx" id="by-issued-name">
     <h2>By issued name</h2>
     <ul>
 ${S.pages.filter(p => p.kind === 'soldier').map(li).join('\n')}
@@ -475,7 +485,10 @@ export const POPULAR = [
   { want: 'the highest-ranked suppressor with a page', family: 'suppressor', gp: 'Suppressors' },
 ];
 export function popularPicks(S) {
-  const guns = S.pages.filter(p => p.kind === 'gun');   // in the house ranking already
+  // (2026-12-12, Darren's order guide-pages-all-2026-12-12 section 3: "The Popular guides list on the home page does not
+  // change") worked out over the gun pages live at LIVE_BASE (6b07512, where the twelve went live), so a new page that ranks
+  // higher than a pick (the caps are off) cannot move it
+  const guns = S.pages.filter(p => p.kind === 'gun' && S.sel.liveIds.has(p.row.i));   // in the house ranking already
   const bare = md => String(md).replace(/\s*\([^)]*\)/g, '').trim();
   const out = [];
   for (const w of POPULAR) {
@@ -529,7 +542,7 @@ function execGitShow(dir, commit, path) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
   try {
-    const r = build({ app: arg('--app'), appRef: arg('--app-ref', 'master'), lib: arg('--lib'), libRef: arg('--lib-ref', 'main') });
+    const r = build({ app: arg('--app'), appRef: arg('--app-ref', 'master'), lib: arg('--lib'), libRef: arg('--lib-ref', 'main'), stage: arg('--stage') });
     const k = {}; for (const p of r.S.pages) k[p.kind] = (k[p.kind] || 0) + 1;
     console.log(`built ${r.written.length} pages (${Object.entries(k).map(x => x.join(' ')).join(', ')}, index 1) from app ${r.src.appCommit.slice(0, 8)} and shelf v${r.src.shelf} (library ${r.src.libCommit.slice(0, 8)}); sitemap.xml, robots.txt, llms.txt`);
     console.log('no page: ' + r.S.noPage.map(n => n.name).join(', '));
@@ -540,9 +553,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const nm = c => c.mk + ' ' + c.md, sel = r.S.sel;
       writeFileSync(rep, JSON.stringify({
         app: r.src.appCommit, lib: r.src.libCommit, shelf: r.src.shelf,
-        chosen: sel.chosen.map(c => ({ row: c.i, name: nm(c), kind: c.gp, tier: c.tr, family: sel.famKey(c), why: sel.why.get(c.i) })),
-        short: sel.short, given: sel.given.map(c => c.i),
-        skipped: sel.skipped.map(x => ({ row: x.row.i, name: nm(x.row), kind: x.row.gp, tier: x.row.tr, skip: x.kind, why: x.why })),
+        stage: arg('--stage'), limit: sel.limit,
+        chosen: sel.chosen.map(c => ({ row: c.i, name: nm(c), slug: sel.slug.get(c.i), kind: c.gp, tier: c.tr, family: sel.famKey(c), live: sel.liveIds.has(c.i), why: sel.why.get(c.i) })),
+        skipped: sel.skipped.map(x => ({ row: x.row.i, name: nm(x.row), kind: x.row.gp, tier: x.row.tr, family: sel.famKey(x.row), skip: x.kind, why: x.why })),
         left: sel.left.map(c => ({ row: c.i, name: nm(c), kind: c.gp, tier: c.tr })),
         families: r.S.families.map(f => ({ slug: f.slug, name: f.name, added: !!f.added, key: f.key || null })),
         noFamily: r.S.noFamily,

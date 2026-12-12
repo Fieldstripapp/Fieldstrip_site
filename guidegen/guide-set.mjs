@@ -38,6 +38,10 @@ export const byRank = (a, b) => (tierOf(a) - tierOf(b)) || (a.mk + ' ' + a.md).l
 
 // short lowercase addresses: maker + model, a parenthesis dropped ("19 (Gen 3-6)" -> 19), "&" dropped, the rest to dashes
 export const slugOf = s => String(s).toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+// (2026-12-12) where two published rows share that short address (Weatherby Mark XXII (clip) and (tubular); Ruger Charger and
+// Ruger Charger (pistol)), a new row keeps its bracket words in its address, so neither row holds an address that could be the
+// other's; a live page keeps the address it has
+export const fullSlugOf = s => String(s).toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 // B. the six families the order names (its words for the heading), each matched by the catalog's own fields
 export const FAMILIES = [
@@ -63,21 +67,23 @@ export function pairsOf(name, catalog) {
   return byAl.length ? { how: 'search name', rows: byAl } : { how: 'model', rows: catalog.filter(c => squash(c.md) === n) };
 }
 
-// ---- which gun pages (Darren's order guide-pages-250-2026-12-11, section 1) ----
-// The gun pages live before this order all stay at their addresses: they are read off the site's own commit LIVE_BASE (each
-// page's hidden stamp names its kind and row), not typed here. Every other row with a published guide is taken in the house
-// ranking, best first, while its kind has places (KIND_TARGET), unless:
-//   - its three shown step bodies are word for word those of a gun page already chosen (look-alike);
-//   - its family already has FAMILY_CAP gun pages (the family is the catalog's own family code; codes the app's GUIDE_FAM
-//     sends to one guide family count as one: GLOCK + GLOCK-SLIM, AR15 + FOLDAR);
-//   - its maker already has MAKER_CAP gun pages, or it is a Glock and Glocks already have GLOCK_CAP (the live ones stay);
-//   - its picture was refused twice (guide-capture.json "refused"), or this generator cannot draw its guide.
-// A kind that runs out of rows gives its places to the others, by rank (a second pass with the kind places lifted).
-export const LIVE_BASE = '71f7a05';
-export const KIND_TARGET = { Pistols: 95, Rifles: 65, Shotguns: 35, Revolvers: 25, Suppressors: 25, Muzzleloaders: 5 };
-export const TOTAL = Object.values(KIND_TARGET).reduce((a, b) => a + b, 0);
-export const FAMILY_CAP = 12, MAKER_CAP = 20, GLOCK_CAP = 12, NEW_FAMILY_MIN = 4;
-export const KINDS = Object.keys(KIND_TARGET);
+// ---- which gun pages (Darren's order guide-pages-all-2026-12-12, section 2) ----
+// The gun pages live before this order (the 250 of guide-pages-250-2026-12-11) all stay at their addresses: they are read off
+// the site's own commit LIVE_BASE (each page's hidden stamp names its kind and row), not typed here. Every other row with a
+// published guide is taken in the house ranking, best first (the caps per family, maker and kind are off), unless:
+//   - its three shown step bodies are word for word those of a gun page already chosen, live or earlier in the ranking
+//     (an exact twin);
+//   - its picture was refused twice (guide-capture.json "refused": the five refused on 2026-12-11 stay there), or this
+//     generator cannot draw its guide (a Clean-phase step among its first three);
+//   - its address is already another page's.
+// Go live in stages (section 1): a stage is the first `limit` new gun pages in that order, so each stage is the one before it
+// plus the next rows by rank, and nothing a stage put live moves in the next. `limit` null = every row (the last stage).
+export const LIVE_BASE = '6b07512';
+export const NEW_FAMILY_MIN = 4;
+export const KINDS = ['Pistols', 'Rifles', 'Shotguns', 'Revolvers', 'Suppressors', 'Muzzleloaders'];
+export const STAGE_SIZE = 300;
+// --stage <n>: the first n x STAGE_SIZE new gun pages; --stage all: every row
+export const stageLimit = st => st === 'all' ? null : (Number.isInteger(+st) && +st > 0 ? +st * STAGE_SIZE : (() => { throw new Error('--stage <1, 2, 3 ... | all> is required'); })());
 
 export function guideFamOf(page) {
   const m = page.match(/const GUIDE_FAM=(\{[^}]*\});/);
@@ -110,7 +116,7 @@ export function liveGunRows(site, base = LIVE_BASE) {
   return out;
 }
 
-export function chooseGuns(src, { site, refused = new Set(), H }) {
+export function chooseGuns(src, { site, refused = new Set(), H, limit = null }) {
   const { catalog, index } = src;
   const lrow = new Map(index.rows.map(r => [r.id, r]));
   const published = c => { const r = lrow.get(c.i); return !!(r && r.guide === true && r.guideId); };
@@ -118,14 +124,17 @@ export function chooseGuns(src, { site, refused = new Set(), H }) {
   const famKey = famKeyFn(src.page);
   const name = c => c.mk + ' ' + c.md;
   const live = liveGunRows(site);
-  const chosen = [], why = new Map(), slugTaken = new Map();
-  const cnt = { kind: {}, fam: {}, mk: {}, glock: 0 };
+  const chosen = [], why = new Map(), slugTaken = new Map(), slug = new Map();
+  const bare = {}; for (const c of catalog) if (published(c)) bare[slugOf(name(c))] = (bare[slugOf(name(c))] || 0) + 1;
+  const liveSlug = new Map(live.map(l => [l.row, l.slug]));
+  const reserved = new Set(FAMILIES.map(f => f.slug).concat(ISSUED_NAMES.map(slugOf)));
+  const gunSlug = c => liveSlug.has(c.i) ? liveSlug.get(c.i) : (bare[slugOf(name(c))] > 1 || reserved.has(slugOf(name(c))) || [...liveSlug.values()].includes(slugOf(name(c)))) ? fullSlugOf(name(c)) : slugOf(name(c));
+  const cnt = { kind: {}, fam: {}, mk: {}, added: 0 };
   const bodyKey = new Map();   // body text key -> the chosen row it belongs to
   const keyOf = c => JSON.stringify(bodiesOf(src.guide(lrow.get(c.i).guideId), H));
   const take = (c, w) => {
-    chosen.push(c); why.set(c.i, w); slugTaken.set(slugOf(name(c)), c.i);
+    chosen.push(c); why.set(c.i, w); slugTaken.set(gunSlug(c), c.i); slug.set(c.i, gunSlug(c));
     cnt.kind[c.gp] = (cnt.kind[c.gp] || 0) + 1; cnt.fam[famKey(c)] = (cnt.fam[famKey(c)] || 0) + 1; cnt.mk[c.mk] = (cnt.mk[c.mk] || 0) + 1;
-    if (c.mk === 'Glock') cnt.glock++;
     const k = keyOf(c); if (!bodyKey.has(k)) bodyKey.set(k, c.i);
   };
   for (const l of live) {
@@ -136,7 +145,6 @@ export function chooseGuns(src, { site, refused = new Set(), H }) {
     take(c, 'live before this order');
   }
   const liveIds = new Set(live.map(l => l.row));
-  const reserved = new Set(FAMILIES.map(f => f.slug).concat(ISSUED_NAMES.map(slugOf)));
   const skipped = [];   // { row, why, kind: 'lookalike'|'family'|'maker'|'glock'|'address'|'refused'|'undrawable' }
   const cand = catalog.filter(c => published(c) && !liveIds.has(c.i)).sort(byRank);
   const open = [];
@@ -149,35 +157,25 @@ export function chooseGuns(src, { site, refused = new Set(), H }) {
   const test = c => {
     const k = keyOf(c);
     if (bodyKey.has(k)) return { kind: 'lookalike', why: 'its three step bodies are word for word those of ' + name(byId.get(bodyKey.get(k))) };
-    if ((cnt.fam[famKey(c)] || 0) >= FAMILY_CAP) return { kind: 'family', why: 'its family (' + famKey(c) + ') has ' + FAMILY_CAP + ' gun pages' };
-    if ((cnt.mk[c.mk] || 0) >= MAKER_CAP) return { kind: 'maker', why: 'its maker has ' + MAKER_CAP + ' gun pages' };
-    if (c.mk === 'Glock' && cnt.glock >= GLOCK_CAP) return { kind: 'glock', why: 'Glocks have ' + GLOCK_CAP + ' gun pages' };
-    const sl = slugOf(name(c));
+    const sl = gunSlug(c);
     if (slugTaken.has(sl) || reserved.has(sl)) return { kind: 'address', why: 'its address /guides/' + sl + '/ is already another page\'s' };
     return null;
   };
-  const deferred = [];
-  for (const c of open) {
-    if (chosen.length >= TOTAL) { deferred.push(c); continue; }
-    if ((cnt.kind[c.gp] || 0) >= (KIND_TARGET[c.gp] || 0)) { deferred.push(c); continue; }
-    const t = test(c); if (t) { skipped.push({ row: c, ...t }); continue; }
-    take(c, 'rank ' + ((cnt.kind[c.gp] || 0) + 1) + ' of ' + KIND_TARGET[c.gp] + ' ' + c.gp.toLowerCase());
-  }
-  const short = KINDS.filter(k => (cnt.kind[k] || 0) < KIND_TARGET[k]).map(k => ({ kind: k, short: KIND_TARGET[k] - (cnt.kind[k] || 0) }));
-  const given = [];
+  // the stage's rows: every open row by rank until the stage holds `limit` new gun pages; the rows after that wait for the
+  // next stage (not judged here, so a later stage's twins are counted by the stage that reaches them)
   const rest = [];
-  for (const c of deferred) {
-    if (chosen.length >= TOTAL) { rest.push(c); continue; }
+  for (const c of open) {
+    if (limit != null && cnt.added >= limit) { rest.push(c); continue; }
     const t = test(c); if (t) { skipped.push({ row: c, ...t }); continue; }
-    take(c, 'a place given by ' + short.map(x => x.kind.toLowerCase()).join(', ') + ' (ran out of rows), by rank'); given.push(c);
+    cnt.added++;
+    take(c, 'new, rank ' + cnt.added + ' of the rows still without a page');
   }
-  // good rows left for the next batch: not chosen, drawable, picture not refused, and not a look-alike of the final set
-  const left = [...rest, ...skipped.filter(x => x.kind === 'family' || x.kind === 'maker' || x.kind === 'glock' || x.kind === 'address').map(x => x.row)]
-    .filter(c => !bodyKey.has(keyOf(c))).sort(byRank);
-  return { chosen: chosen.sort(byRank), why, skipped, short, given, left, famKey, cnt };
+  // good rows left for the next stage: not chosen, drawable, picture not refused, and not a twin of the set so far
+  const left = rest.filter(c => !bodyKey.has(keyOf(c))).sort(byRank);
+  return { chosen: chosen.sort(byRank), why, skipped, left, famKey, cnt, liveIds, limit, slug };
 }
 
-export function buildSet(src, { site, refused = new Set() } = {}) {
+export function buildSet(src, { site, refused = new Set(), limit = null } = {}) {
   if (!site) throw new Error('buildSet needs the site folder (the live gun pages are read off its commit ' + LIVE_BASE + ')');
   const { catalog, index } = src;
   const lrow = new Map(index.rows.map(r => [r.id, r]));
@@ -188,7 +186,7 @@ export function buildSet(src, { site, refused = new Set() } = {}) {
   const H = appHelpers(src.page);
 
   // A. gun pages (section 1 of guide-pages-250-2026-12-11): chooseGuns above
-  const sel = chooseGuns(src, { site, refused, H });
+  const sel = chooseGuns(src, { site, refused, H, limit });
   const guns = sel.chosen, why = sel.why;
 
   // B. family pages: the six of guide-pages-2026-12-10, and (2026-12-11) a page for any other family the catalog groups
@@ -217,7 +215,7 @@ export function buildSet(src, { site, refused = new Set() } = {}) {
     if (seen.has(p.slug)) throw new Error(`two pages want /guides/${p.slug}/: ${seen.get(p.slug)} and ${p.kind} ${p.label}`);
     seen.set(p.slug, p.kind + ' ' + p.label); pages.push(p);
   };
-  for (const c of guns) add({ kind: 'gun', slug: slugOf(name(c)), label: name(c), row: c, show: c, guideId: gid(c), group: groupOf(c), why: why.get(c.i) });
+  for (const c of guns) add({ kind: 'gun', slug: sel.slug.get(c.i), label: name(c), row: c, show: c, guideId: gid(c), group: groupOf(c), why: why.get(c.i) });
 
   for (const f of families) {
     const members = catalog.filter(c => f.test(c) && published(c)).sort(byRank);

@@ -27,6 +27,11 @@
 //            sitemap, and robots.txt does not keep crawlers from it
 //   render   every page at 390x844 and 1440x900: nothing scrolls sideways, and no two drawn things overlap (text, pictures,
 //            buttons, fields: every element with no element inside it that has a box of its own and is on screen)
+// (2026-12-12, Darren's order guide-pages-all-2026-12-12 section 3: "The Popular guides list on the home page does not change.
+// Nothing else on the home page changes.") the twelve are worked out over the gun pages live at LIVE_AT (6b07512, where they went
+// live), not over every page on disk, and the home page must be LIVE_AT's byte for byte (line endings set aside). In a plant run
+// the fresh-browser visits cover the root pages, the index, the Glock 19 and AR-15 pages and the pages the plant touches, so a
+// plant costs about a minute at a thousand pages; a run with no plant visits every address in the sitemap.
 // No dependencies: Node 22+, git and Chrome.
 import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -44,6 +49,7 @@ const PROVE = process.argv.includes('--prove');
 const PLANT = process.env.FS_PLANT || '';
 const ORIGIN = 'https://fieldstripapp.com';
 const BEFORE = 'df9b7f7';   // site main before this order (live 2026-12-10 21:26)
+const LIVE_AT = '6b07512';  // site main where the Popular twelve went live (guide-pages-250-2026-12-11, live 2026-12-11 11:30)
 const OWNER = 'google1da922187100eb8e.html', OWNER_BODY = 'google-site-verification: google1da922187100eb8e.html\n';
 const FIXED = ['privacy.html', 'terms.html', 'support.html', 'get.html'];
 const ROOT_PAGES = ['index.html', 'get.html', 'privacy.html', 'support.html', 'terms.html'];
@@ -206,7 +212,10 @@ let top12 = [];
   const WANT = [['Glock', '19'], ['Glock', '17'], ['Glock', '43X'], ['SIG Sauer', 'P320'], ['SIG Sauer', 'P365'], ['Beretta', '92FS'],
     [null, c => /1911/.test(c.fm || ''), 'Pistols'], [null, c => /(^|-)AR15$/.test(c.fm || ''), 'Rifles'], ['Ruger', '10/22'], ['Remington', '870'], ['Mossberg', '500'], [null, c => c.gp === 'Suppressors', 'Suppressors']];
   const byId = new Map(CAT.map(c => [c.i, c]));
-  const guns = readdirSync(join(SITE, 'guides'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
+  // (2026-12-12) the gun pages live at LIVE_AT that are still on disk (the set at LIVE_AT, read off git; a page gone from disk
+  // drops out, so a pick whose page is gone is still caught below)
+  const liveDirs = new Set(git(SITE, ['ls-tree', '-d', '--name-only', LIVE_AT + ':guides']).toString().split(/\r?\n/).filter(Boolean));
+  const guns = readdirSync(join(SITE, 'guides'), { withFileTypes: true }).filter(d => d.isDirectory() && liveDirs.has(d.name)).map(d => d.name)
     .map(n => { const t = read(`guides/${n}/index.html`); const m = t && t.match(/<meta name="fieldstrip-source" content="([^"]*)">/); const s = m && JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&')); return s && s.kind === 'gun' && byId.get(s.row) ? { slug: n, c: byId.get(s.row) } : null; })
     .filter(Boolean).filter(x => pub(x.c)).sort((a, b) => rank(a.c, b.c));
   const bare = md => String(md).replace(/\s*\([^)]*\)/g, '').trim();
@@ -220,6 +229,8 @@ let top12 = [];
   }
   note(`Popular guides (app ${appSrc.app.slice(0, 8)}, library ${appSrc.lib.slice(0, 8)}, ${guns.length} gun pages): ${top12.map(x => x.name).join(' | ')}`);
   const h = read('index.html');
+  const atLive = LF(git(SITE, ['show', LIVE_AT + ':index.html']).toString('utf8'));
+  ok('popular', h === atLive, `the home page is ${LIVE_AT}'s byte for byte (line endings set aside): its Popular guides and everything else unchanged`);
   const secs = h.match(/<section id="popular">/g) || [];
   if (ok('popular', secs.length === 1 && (h.match(/Popular guides/g) || []).length === 1, `the home page has one Popular guides section (${secs.length})`)) {
     const sec = popSection();
@@ -249,7 +260,8 @@ let top12 = [];
 const sitemap = read('sitemap.xml') || '';
 const addrs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1].replace(ORIGIN, ''));
 ok('hosts', addrs.length > 80, `the sitemap names the pages (${addrs.length})`);
-const visits = [...addrs, '/get.html?stay=1'];
+const touched = [...overlay.keys()].filter(p => /\.html$/.test(p)).map(p => '/' + p.replace(/index\.html$/, ''));
+const visits = PLANT ? [...new Set(['/', '/guides/', '/guides/glock-19/', '/guides/ar-15/', '/support.html', '/privacy.html', '/terms.html', ...touched].filter(a => addrs.includes(a))), '/get.html?stay=1'] : [...addrs, '/get.html?stay=1'];
 const T = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 const wasLocal = new Map(FIXED.map(f => [f, (atBefore(f) || '').replace(FONT_OLD, () => FONT_NEW)]));
 const server = createServer((req, res) => {
