@@ -19822,6 +19822,4634 @@
    "picture": "assets/guides/weatherbypa08.webp",
    "pictureSha256": "290f0a78ac75b29179a8c084b275f0b887540c5e15035c11a588b9dd80c50d60",
    "rawSha256": "2cf6737fd33319a42cf18ef385001ec2f0049523c8e9c52658c05453e0990528"
+  },
+  "weatherbypa459": {
+   "guideId": "weatherbypa459",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby PA459 first.",
+   "gate": [
+    {
+     "t": "Work the action fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 18",
+    "phase": "Clear",
+    "title": "Safety button pushed left to right - that is SAFE"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbypa459.webp",
+   "pictureSha256": "11e775d94d59f8ffa6e9a1261df1c217575bcb15cc9f6fda33cb66e83b7fe9de",
+   "rawSha256": "e353b7c636ab67c3631ab25da6025b246acd1507ffbfbc319ffc69d3d6800def"
+  },
+  "weatherbysa08": {
+   "guideId": "weatherbysa08",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby SA-08 / SA-459 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 8",
+    "phase": "Clear",
+    "title": "Muzzle safe, fingers out of the trigger guard — the whole time"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbysa08.webp",
+   "pictureSha256": "963e75d5598ee430d168b754c6f4dea9a662bd0033b43b74f8ad9af7b3e2f57b",
+   "rawSha256": "47d0584d30b475496008cfbc3228fd30f9b7defaece7055bea5b20615dd04069"
+  },
+  "weatherbyvanguard": {
+   "guideId": "weatherbyvanguard",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby Vanguard first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Safety to OFF SAFE, then open the bolt"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbyvanguard.webp",
+   "pictureSha256": "8fd4a7650207bc12d2bfb2ed442f72df971ec427aa7d8b797044293ba2347b97",
+   "rawSha256": "e6c2d4d2d342563ab936372b57ae13fdd15b2c8a013994b2c1432f0e6f671065"
+  },
+  "wilsoncombatar9": {
+   "guideId": "wilsoncombatar9",
+   "builtIn": true,
+   "gateHead": "Unload the Wilson Combat AR9 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Muzzle safe, finger off, selector on SAFE"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatar9.webp",
+   "pictureSha256": "d4b3520288bdd1c6ed3a3ae61ca8161271e8e4c0699f03c21eb943af5505f51c",
+   "rawSha256": "34eef3830099546f4cd1891f17b7308fb77813235d29a25e67573d5250d22f3c"
+  },
+  "wilsoncombatbulwark": {
+   "guideId": "wilsoncombatbulwark",
+   "builtIn": true,
+   "gateHead": "Unload the Wilson Combat BULWARK first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Magazine out, slide locked open"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatbulwark.webp",
+   "pictureSha256": "7aed311f440e3bd17d8ef2a9bbfe8bf7ca438fa446d8c9750b6efbf18be727a5",
+   "rawSha256": "8776991db7eb1d3abf4e2df38b0c94361b6578ce10879c77660b34e9bdc379a1"
+  },
+  "wilsoncombatcqbelitefullsize": {
+   "guideId": "wilsoncombatcqbelitefullsize",
+   "builtIn": false,
+   "gateHead": "Unload the Wilson Combat CQB Elite Full Size first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Glasses on, magazine out, slide back, chamber looked into"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatcqbelitefullsize.webp",
+   "pictureSha256": "18b9179581945f6f45f35a182a366eba55ef43c07505b2b96fd10552050da3cc",
+   "rawSha256": "9d46b6f2624772217c5037bba37c3ec6907b6a1593297765ebcdbae28d3eb48d"
+  },
+  "wilsoncombatdivision77project1": {
+   "guideId": "wilsoncombatdivision77project1",
+   "builtIn": true,
+   "gateHead": "Unload the Wilson Combat Division 77 Project 1 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "Magazine out first, and set it aside"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatdivision77project1.webp",
+   "pictureSha256": "3def3c16e989f06cdccd79d728350386007f425eb3527a17acfa3434d04b097a",
+   "rawSha256": "c93f19f62a1c6c6ac188bb438f8115bc76df24aeb7abd7cf85a86fb0ba45ba60"
+  },
+  "wilsoncombatedcx9": {
+   "guideId": "wilsoncombatedcx9",
+   "builtIn": true,
+   "gateHead": "Unload the Wilson Combat EDC X9 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "Magazine out before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatedcx9.webp",
+   "pictureSha256": "c0b924507d5be6b482ee6f9b48976a3b2f3e78473ca5d909562db64019a35bec",
+   "rawSha256": "85d7d0704dbf92d041f5952e1b290463b3d637ff24fe9ec8d11a48285f4d34c0"
+  },
+  "wilsoncombatedcx920": {
+   "guideId": "wilsoncombatedcx920",
+   "builtIn": true,
+   "gateHead": "Unload the Wilson Combat EDC X9 2.0 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "Magazine out before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatedcx920.webp",
+   "pictureSha256": "6638a329afa5615b5437961e85be9a99b757e03911eac1918c16938885433368",
+   "rawSha256": "7097f3779940e613d4fbf4fbe5a04247371b9fb7230c9440a04e20fc0357af41"
+  },
+  "wilsoncombatedcx9l": {
+   "guideId": "wilsoncombatedcx9l",
+   "builtIn": true,
+   "gateHead": "Unload the Wilson Combat EDC X9L first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 18",
+    "phase": "Clear",
+    "title": "Magazine out before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatedcx9l.webp",
+   "pictureSha256": "5dee324e865916369c544ae31dbef7a0738bcb3ca2d327ef30149486fe5be459",
+   "rawSha256": "0b641a80b8e8f270fd96d58b92e25513845adf1bbe91dad50a6cb2d5c6bdc354"
+  },
+  "wilsoncombatedcx9l20": {
+   "guideId": "wilsoncombatedcx9l20",
+   "builtIn": true,
+   "gateHead": "Unload the Wilson Combat EDC X9L 2.0 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 17",
+    "phase": "Clear",
+    "title": "Magazine out before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatedcx9l20.webp",
+   "pictureSha256": "76fdaf0532bc3cb66676154cf6de0798bd6382fdfc7b6ff30ee9b333a55c6937",
+   "rawSha256": "7891635d794e87b264883712263db6b06a98e48708416f6733fc41a9ff4a778f"
+  },
+  "wilsoncombatexperiorelite": {
+   "guideId": "wilsoncombatexperiorelite",
+   "builtIn": true,
+   "gateHead": "Unload the Wilson Combat eXperior Elite first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "Magazine out before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatexperiorelite.webp",
+   "pictureSha256": "ead1d8b6b3f1daa43bd8118badea022bef7b05ccb178d9fe441d7a3536fc2e19",
+   "rawSha256": "2c29573bd5271b885594956637ee8c932116ac99485393dd2c70ac39d66bbab6"
+  },
+  "wilsoncombatsilentbandit": {
+   "guideId": "wilsoncombatsilentbandit",
+   "builtIn": false,
+   "gateHead": "Take the Wilson Combat Silent Bandit off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Let it cool completely before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatsilentbandit.webp",
+   "pictureSha256": "f0f58dc36201101c42bda30b25aa6f3b1c6ee48585b0786bf4571081ed2c2c18",
+   "rawSha256": "a1751f3adfa82b0aeb3db0906f7edd4d0cb28fd3412a425faec775e475f2698e"
+  },
+  "wilsoncombatsupergradecommanderspecial": {
+   "guideId": "wilsoncombatsupergradecommanderspecial",
+   "builtIn": false,
+   "gateHead": "Unload the Wilson Combat Supergrade Commander Special first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Glasses on, magazine out, slide back, chamber looked into"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombatsupergradecommanderspecial.webp",
+   "pictureSha256": "d7b7236723bb34e55d91eae9cf7ee9747f21b33200f5fdd67e50be9726d2ef46",
+   "rawSha256": "3c5be4503da3dc3de6a46a9d52627784b176f4c5053f3e092eaba6b39674ff42"
+  },
+  "wilsoncombattacticalsupergradefullsize": {
+   "guideId": "wilsoncombattacticalsupergradefullsize",
+   "builtIn": false,
+   "gateHead": "Unload the Wilson Combat Tactical Supergrade Full Size first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Glasses on, magazine out, slide back, chamber looked into"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/wilsoncombattacticalsupergradefullsize.webp",
+   "pictureSha256": "d178f7ba2c7c90bc9e90e09d5c7d9efae0cc3da55662324e4b3b903a471d2ddc",
+   "rawSha256": "d6825aff81df1327581c444d45806ef86e5960d4b404218e3ce0d8e8d0272534"
+  },
+  "winchester1873": {
+   "guideId": "winchester1873",
+   "builtIn": true,
+   "gateHead": "Unload the Winchester 1873 first.",
+   "gate": [
+    {
+     "t": "Work the lever fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "This book covers the Model 1873 only — and special editions add a supplement"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/winchester1873.webp",
+   "pictureSha256": "91f488991c03bdf31224d7a7904e7ff939d68bc21dc935c2b22f6bd99ee9ce90",
+   "rawSha256": "57ee7f8e13bb7ee7073353c35296e489324c2c0232a17b378c3d972fe1dbe24a"
+  },
+  "winchester120": {
+   "guideId": "winchester120",
+   "builtIn": false,
+   "gateHead": "Unload the Winchester Model 120 first.",
+   "gate": [
+    {
+     "t": "Work the action fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Safety on: push the button left to right until the red band is gone"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/winchester120.webp",
+   "pictureSha256": "250dc6d8c1b8a1aebf413b3bb3d96cd40aeef2106c0d5436ac6072ba6fb0a7b3",
+   "rawSha256": "2aeb6346a5b3d7f8f93d311330df28fb50d287c7653c57cc0d2ddefa094819d8"
+  },
+  "winchestermodel1300": {
+   "guideId": "winchestermodel1300",
+   "builtIn": true,
+   "gateHead": "Unload the Winchester Model 1300 first.",
+   "gate": [
+    {
+     "t": "Work the action fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Cycle the tube empty, then feel the magazine entry"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/winchestermodel1300.webp",
+   "pictureSha256": "7f0d06dfc8d216756da2549fdc0381f23618240ffa9669b6cea058124d66fd3d",
+   "rawSha256": "67607d99e6a5a217f163fdd8b3926af7cdd8fe9bedc9f20a6cf2ffecbeed7aea"
+  },
+  "winchestermodel9422": {
+   "guideId": "winchestermodel9422",
+   "builtIn": true,
+   "gateHead": "Unload the Winchester Model 9422 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Hammer to half-cock, then empty the tube out of the muzzle end"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/winchestermodel9422.webp",
+   "pictureSha256": "248d4c0e23c1a9beaf5fadf7dcd38113511ba07cabf27996222a92c18028cadd",
+   "rawSha256": "61dbf0f8db853907e30b8864e3ac66553a868272a3cdfafe55b2f1558427c0a6"
+  },
+  "winchesterwildcat": {
+   "guideId": "winchesterwildcat",
+   "builtIn": true,
+   "gateHead": "Unload the Winchester Wildcat first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Safety on — the button behind the trigger guard, pressed to the right"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/winchesterwildcat.webp",
+   "pictureSha256": "bbe1ef966a1831ab3a9dbac454a87edc297173a29ae5b6c8c96ad6731c5f0504",
+   "rawSha256": "f3b56da3e313673692d20784ae650dd4620fa34d133e8f2f89677f25ab6c96be"
+  },
+  "winchesterxpr": {
+   "guideId": "winchesterxpr",
+   "builtIn": true,
+   "gateHead": "Unload the Winchester XPR first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Prove it empty — chamber, barrel, feed mechanism and magazine, all four"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/winchesterxpr.webp",
+   "pictureSha256": "f1f9e82bec8b62e4b3f4c1b8171ad260c91677df9a7d3258f87d19fdcdaaf45d",
+   "rawSha256": "d3cd15dcfac9c94102a76dc18f62c5c375261e8b585129c6b8f1c9e1da6f6c3f"
+  },
+  "yhmbadlarry": {
+   "guideId": "yhmbadlarry",
+   "builtIn": true,
+   "gateHead": "Take the YHM Bad Larry off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Host unloaded and the action open before the can moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmbadlarry.webp",
+   "pictureSha256": "a90dda10d8026f19e6915c57ff56c196479f9d392b0b443a722b2362998608c6",
+   "rawSha256": "00409dbac22c72ddee93b797ec58c97f0fd92ccc492172a1e3d1db743f7c34f3"
+  },
+  "yhmnitron20": {
+   "guideId": "yhmnitron20",
+   "builtIn": true,
+   "gateHead": "Take the YHM Nitro N20 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Firearm unloaded and pointed somewhere safe before the can is touched"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmnitron20.webp",
+   "pictureSha256": "33d5f1dcb5c892929ee89d679e0913022be7d54c205928d41ad40a5788cf8d40",
+   "rawSha256": "ce6c6f4f7b42ca0228febaf78f31424897d8d797b876a68742bb7901376c9ea9"
+  },
+  "yhmr9": {
+   "guideId": "yhmr9",
+   "builtIn": true,
+   "gateHead": "Take the YHM R9 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Firearm unloaded and pointed somewhere safe before the can is touched"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmr9.webp",
+   "pictureSha256": "d42de91a45a3114bbce5c484967f349aab6a18bcf2d95125405d312d9c6acf48",
+   "rawSha256": "393b2bf96ccc46d5387365fa5d31a553a71a107f1622613151a3c1cb902e4300"
+  },
+  "yhmresonatork": {
+   "guideId": "yhmresonatork",
+   "builtIn": true,
+   "gateHead": "Take the YHM Resonator K off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Host unloaded and the action open before the can moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmresonatork.webp",
+   "pictureSha256": "1f8a7de322f339a547734393dfa8378542f7e8bdae8060b22626698c736a8368",
+   "rawSha256": "2872a8d20b76be98d435168da6159713c6ea3905f2b3191b2e284ee58a69c6d2"
+  },
+  "yhmresonatorr2": {
+   "guideId": "yhmresonatorr2",
+   "builtIn": true,
+   "gateHead": "Take the YHM Resonator R2 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Firearm unloaded and pointed somewhere safe before the can is touched"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmresonatorr2.webp",
+   "pictureSha256": "09f93f33a999990f8db74620e09c0c1a108f9cd50e7d90e49978c1c1e6b2a356",
+   "rawSha256": "1e42e793772edd7eac11800a33c25a5eab0a007bc1ba673d8e4ce370fd3af54c"
+  },
+  "yhmturbok": {
+   "guideId": "yhmturbok",
+   "builtIn": true,
+   "gateHead": "Take the YHM Turbo K off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Read the greeting line carefully — this PDF names two different models"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmturbok.webp",
+   "pictureSha256": "f9b7aa33909fe01df713c88743ecdb3ffa9e58ccfd51b8a4eec11b30d26de127",
+   "rawSha256": "14af2971ebeea6642943da465cf1812f4719e5f7942aa81d280d24ff03e3b7fe"
+  },
+  "yhmturbot3": {
+   "guideId": "yhmturbot3",
+   "builtIn": true,
+   "gateHead": "Take the YHM Turbo T3 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Host unloaded and the action open before the can moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmturbot3.webp",
+   "pictureSha256": "3a6b6f7327adb4223d634a3d733ac611f21105a0957e03cdc3886c98ee59ce51",
+   "rawSha256": "516adf7a727383fbce315826be97df1b0b971b414b3c31089973ba2c14d33ad8"
+  },
+  "yhmvictra20modular": {
+   "guideId": "yhmvictra20modular",
+   "builtIn": true,
+   "gateHead": "Take the YHM VICTRA-20 Modular off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Shotgun unloaded, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmvictra20modular.webp",
+   "pictureSha256": "02a389d1f720bff55608b596750635a05208e1483a524ed2021fef7a6099cd93",
+   "rawSha256": "847fb474149d52084cf1ae7914bf6b6f0059eabb48eabb42a15c7bdd4dbed7a7"
+  },
+  "zastavam93": {
+   "guideId": "zastavam93",
+   "builtIn": false,
+   "gateHead": "Unload the Zastava M93 Black Arrow first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Empty it and CHECK it before a single part moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/zastavam93.webp",
+   "pictureSha256": "1d4ea05d813b534460be5f4c3aad93e78cfedee02668336d08e574b2c65ec80e",
+   "rawSha256": "93fa337672423c3340d3a4d66c29c434ab9b2f96d95d1e1d46b916ca03a0e173"
+  },
+  "zastavazpap92pistol": {
+   "guideId": "zastavazpap92pistol",
+   "builtIn": true,
+   "gateHead": "Unload the Zastava ZPAP92 (pistol) first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Magazine off, safety down to FIRE"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/zastavazpap92pistol.webp",
+   "pictureSha256": "9ee9e80d1fcc2a7d093158d689caa4192095384d0f8c583759a3cadffe321985",
+   "rawSha256": "b923c6adc6271ffc67ae41806489ad67830df5dfad0e1cd27a01a3beb97d2c31"
+  },
+  "aacranger7": {
+   "guideId": "aacranger7",
+   "builtIn": true,
+   "gateHead": "Take the AAC Ranger 7 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Make the HOST rifle safe first: magazine out, empty, on SAFE"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/aacranger7.webp",
+   "pictureSha256": "33e88b310a6819e9383ff629978061a5a2307798c8bd9ab26381da83daf1b376",
+   "rawSha256": "1927ea389297211f71980ad8f8e9f7c7d9a7983492cf15d46c541a154c85ddce"
+  },
+  "alchemycustomweaponryprime": {
+   "guideId": "alchemycustomweaponryprime",
+   "builtIn": false,
+   "gateHead": "Unload the Alchemy Custom Weaponry Prime first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 21",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/alchemycustomweaponryprime.webp",
+   "pictureSha256": "e456465d6d7443e434104c2bf1ca233a9a790bb9909d5b5e8231da8639dbf378",
+   "rawSha256": "c1d1ecd748f56b7a318aeadee13018a0126c7e23e2206f71259ea8ad249f6334"
+  },
+  "americantacticalfx45": {
+   "guideId": "americantacticalfx45",
+   "builtIn": true,
+   "gateHead": "Unload the American Tactical FX45 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Magazine out, chamber checked from top and rear"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/americantacticalfx45.webp",
+   "pictureSha256": "6103c360c581920a7cb6046bb8f4c513262ab2b3dc98e142df89fe5b5234564e",
+   "rawSha256": "75683870cfac84def21f68f9cf79009703f26d5fcce09769e53054f0c269000e"
+  },
+  "ashburysaberm700": {
+   "guideId": "ashburysaberm700",
+   "builtIn": false,
+   "gateHead": "Unload the Ashbury Precision Ordnance SABER-M700 first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/ashburysaberm700.webp",
+   "pictureSha256": "066fa1eae1dc2f3347d6ab7d959e4e6ecf48f47098a6128919612820423a35b6",
+   "rawSha256": "dedb7b3ea84b86f7df27151787424a835351b6140c1069f05ab4f3afa9392920"
+  },
+  "barrettrec10": {
+   "guideId": "barrettrec10",
+   "builtIn": false,
+   "gateHead": "Unload the Barrett REC10 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "One procedure covers every REC10 configuration"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/barrettrec10.webp",
+   "pictureSha256": "da9f1a53e76593e7896769cde1dd4e28b46dcba92579ddd9985db0fa6718020c",
+   "rawSha256": "42309d687743048fb9156a29486c941edb122078a71f462ea6aeda8afaba982a"
+  },
+  "beretta486parallelo": {
+   "guideId": "beretta486parallelo",
+   "builtIn": true,
+   "gateHead": "Unload the Beretta 486 Parallelo first.",
+   "gate": [
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — push the top lever and let the barrels drop.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into both chambers. Confirm each one is empty, and remove any shells.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Muzzles safe, safety on"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/beretta486parallelo.webp",
+   "pictureSha256": "dc8d6e4e1a447232cf8d3813b661fd3e6e68cb612186032982258d41f4e8c332",
+   "rawSha256": "0120c3c2cc063dd29f0ea2b0ea9165bc3b4778eeee60fc10028c016c9a23a639"
+  },
+  "beretta80xcheetah": {
+   "guideId": "beretta80xcheetah",
+   "builtIn": true,
+   "gateHead": "Unload the Beretta 80X Cheetah first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 8",
+    "phase": "Clear",
+    "title": "Unloaded, pointed safe, glasses on"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/beretta80xcheetah.webp",
+   "pictureSha256": "63d844be7ceaa98103a8f914c89e2c3ed53afcb0f083cfc8616b1c3e1277a513",
+   "rawSha256": "54639a3512aaae3c29ab60938b4b8e21be17a22b49330bd330facbff4c99a323"
+  },
+  "bergarabmr": {
+   "guideId": "bergarabmr",
+   "builtIn": true,
+   "gateHead": "Unload the Bergara BMR first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 7",
+    "phase": "Clear",
+    "title": "Safety to Safe, magazine out"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/bergarabmr.webp",
+   "pictureSha256": "2f3b36349657b1db7140db7fa48d7a4a1bcd71306bc7a0b4e04952aa766af7ad",
+   "rawSha256": "dc830be319fee22e24ff6a9c5ed77226e4d71aa7e9dd7842e24a7d917f79374a"
+  },
+  "blaserk95": {
+   "guideId": "blaserk95",
+   "builtIn": false,
+   "gateHead": "Unload the Blaser K95 first.",
+   "gate": [
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — push the top lever and let the barrel drop.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the chamber. Confirm it is empty, and remove any cartridge.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "⛔ The slide is a COCKING slide — back is at rest, forward is armed"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/blaserk95.webp",
+   "pictureSha256": "45e4a05b43fc9007e413f58b77dc8ec112985aeb1a4fe49596a995a748220782",
+   "rawSha256": "f6558491abe604d0a8a46d99cbd95400c2f7a31a58819aeeeaa08b48d41cb6a0"
+  },
+  "blaserr8selous": {
+   "guideId": "blaserr8selous",
+   "builtIn": false,
+   "gateHead": "Unload the Blaser R8 Selous first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "⚠ This book does NOT cover the whole rifle — ten subsystems have their own"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/blaserr8selous.webp",
+   "pictureSha256": "5b1566ee6b48fe5f28cab37cbb8781e7b7187fb93391ad5af4cf627d69eb080b",
+   "rawSha256": "b4b37739b03758825d6312e876a946ef5e43b948a074f24ff6935da72b371f38"
+  },
+  "bowersuss22": {
+   "guideId": "bowersuss22",
+   "builtIn": false,
+   "gateHead": "Take the Bowers USS 22 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "Host unloaded and the action open before the can moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/bowersuss22.webp",
+   "pictureSha256": "a66b1c92c96d14c6682d267fe172ce52f490e3ed9e6369044cd4188cd82bd1f9",
+   "rawSha256": "a770e2d8a4b35c63e2309adc805af893f7d6d9c81c0a8cf18d41fc5c08af8612"
+  },
+  "caesargueriniwoodlander": {
+   "guideId": "caesargueriniwoodlander",
+   "builtIn": false,
+   "gateHead": "Unload the Caesar Guerini Woodlander first.",
+   "gate": [
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — push the top lever and let the barrels drop.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into both chambers. Confirm each one is empty, and remove any shells.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Safety on S, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/caesargueriniwoodlander.webp",
+   "pictureSha256": "63c6b69a9fdc9b16a8bd1574697bfb78cf408d16f9092ec1722aabd9708261bb",
+   "rawSha256": "3ebd2100a87ef128cafe983955f98fe1a5adeab07543da4498cf449d30a56b27"
+  },
+  "cgshyperion": {
+   "guideId": "cgshyperion",
+   "builtIn": false,
+   "gateHead": "Take the CGS Hyperion off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 8",
+    "phase": "Clear",
+    "title": "Clear the host firearm first"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/cgshyperion.webp",
+   "pictureSha256": "33bc2b0649ab76d42b9ec677bff8bf6940a26b9f6d6433db5bb41346500cbda3",
+   "rawSha256": "a82c1681efb131d8ac3475e0c8b4387021703c47dce5533557dd2e629f823a14"
+  },
+  "chiapparhino200ds": {
+   "guideId": "chiapparhino200ds",
+   "builtIn": true,
+   "gateHead": "Unload the Chiappa Rhino 200DS first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Finger off, muzzle safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/chiapparhino200ds.webp",
+   "pictureSha256": "159947c3d38ac9cd517fd6a74fe7d1f2f552eea5a70b1cb4d0463765824b86fb",
+   "rawSha256": "e3f1e610bfdd836de11c127f0480fc068ec2b01c10d61910fe9b30a2ceb917c7"
+  },
+  "christensenarmsca10": {
+   "guideId": "christensenarmsca10",
+   "builtIn": true,
+   "gateHead": "Unload the Christensen Arms CA-10 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/christensenarmsca10.webp",
+   "pictureSha256": "db1c6804327ad0663fb72ed9e0dff67d4ad5c1ce9d4503b2f45031441b301498",
+   "rawSha256": "eed305ed9b603c3e72b67723cf16256b6030b54b9275df246a2e10651a752b24"
+  },
+  "christensenarmsca15": {
+   "guideId": "christensenarmsca15",
+   "builtIn": true,
+   "gateHead": "Unload the Christensen Arms CA-15 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Safety glasses, and safety selector to SAFE"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/christensenarmsca15.webp",
+   "pictureSha256": "454333288559887c4c535fdab8348c85fa86d13cae879ba48089d450aebe764f",
+   "rawSha256": "def9b0e7462b402d01e461350526e928a7d361b2087677cae2f86c44ecf8ac33"
+  },
+  "cimarronevilroy": {
+   "guideId": "cimarronevilroy",
+   "builtIn": true,
+   "gateHead": "Unload the Cimarron Evil Roy first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Whose book this is"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/cimarronevilroy.webp",
+   "pictureSha256": "afe36c069f4111aaa58abe138e38a40ff08388df67b3f4e24dce84434bde8e04",
+   "rawSha256": "392718671da69d908d47dd2cac67a1c374fdd752d1eabd0e4c21602066be151b"
+  },
+  "cmpm1911a1": {
+   "guideId": "cmpm1911a1",
+   "builtIn": true,
+   "gateHead": "Unload the CMP M1911A1 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 21",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/cmpm1911a1.webp",
+   "pictureSha256": "29e015118141af2d456837b824a3fd4815b34663d114d27d5b88c4e1d574f7e6",
+   "rawSha256": "c11c33eef0cb94635d05461cbe93c92f6607b3c5a31be0eed458b089b7f49d58"
+  },
+  "coltsingleactionarmy": {
+   "guideId": "coltsingleactionarmy",
+   "builtIn": true,
+   "gateHead": "Unload the Colt Single Action Army first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Hammer to half-cock so the cylinder turns"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/coltsingleactionarmy.webp",
+   "pictureSha256": "2d9c3e848a6a080b16988bdf3ee84a27ad97141accbcb3be57c6ee2ca16b3dbd",
+   "rawSha256": "ef4dd62494472608f47f50549ebf0769cf90156803143cd20fc0cf18ce9a5cee"
+  },
+  "coltwoodsmanlegacy": {
+   "guideId": "coltwoodsmanlegacy",
+   "builtIn": true,
+   "gateHead": "Unload the Colt Woodsman (legacy) first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Magazine out, then look into the chamber"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/coltwoodsmanlegacy.webp",
+   "pictureSha256": "0800a6160f10240b9f631432ebe91f7e57cfb56d9b7165c403820a1bae2a1315",
+   "rawSha256": "0fe7ab05536fbb9bdece82bc74f77a21d50198773109f20a9a34005836e184db"
+  },
+  "czp09": {
+   "guideId": "czp09",
+   "builtIn": true,
+   "gateHead": "Unload the CZ P-09 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "⛔ Magazine out first — it is a precondition, not a courtesy"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/czp09.webp",
+   "pictureSha256": "62bedda572efedae9064a0ca7766632ccf55c13447a2ee66c90f21e702d0d750",
+   "rawSha256": "e9a7265d0311e762c353a439546f5d753f499cb225e981b4afc4509c1cfa8ba4"
+  },
+  "deadairnomadltixc": {
+   "guideId": "deadairnomadltixc",
+   "builtIn": true,
+   "gateHead": "Take the Dead Air Nomad LTi XC off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 7",
+    "phase": "Clear",
+    "title": "Unloaded, magazine out, chamber empty, and COLD"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/deadairnomadltixc.webp",
+   "pictureSha256": "feafe2d3fe4bc35175dbc69d07bde2f8c8a62882769ebf16015e9427cbf0aa26",
+   "rawSha256": "d45243d10395e60e5aa80f28081dcef6f4c0e24aa9e976431e0cbc1958da2b32"
+  },
+  "deadairnomadtiotb": {
+   "guideId": "deadairnomadtiotb",
+   "builtIn": true,
+   "gateHead": "Take the Dead Air Nomad Ti OTB off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Unloaded, cold, and by the firearm maker's instructions"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/deadairnomadtiotb.webp",
+   "pictureSha256": "2dfec4aad7f80a4bd4291d3d1e8e7d9ca586e2702ca59bf6d859e9af88330996",
+   "rawSha256": "e1fa8ea373d7eccc03fc6b01829135eee1d40c2da75d7208f20d9ba5d69a1b0b"
+  },
+  "deadairprimal": {
+   "guideId": "deadairprimal",
+   "builtIn": true,
+   "gateHead": "Take the Dead Air Primal off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Clear the host, and use the host's own manual"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/deadairprimal.webp",
+   "pictureSha256": "684e355c6551e5b8114e01fbb7055f45190a4d4c8f69feb42bde14df9f5d65a1",
+   "rawSha256": "df60d29c0d132242d1e4b0df044cead41865d041752889d40dadb289b7aac833"
+  },
+  "diamondbackdb9": {
+   "guideId": "diamondbackdb9",
+   "builtIn": true,
+   "gateHead": "Unload the Diamondback DB9 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Magazine out, slide racked, chamber inspected by eye"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/diamondbackdb9.webp",
+   "pictureSha256": "88e077e80073ba5801547f3e1015b9062ca581c3d6fb1b755b4e7b6a5f7022e3",
+   "rawSha256": "3073d3e6b9ca667c44a7ea039c43b771ba92b8f7dac6f83ae9d07f5084d55067"
+  },
+  "edbrownspecialforces": {
+   "guideId": "edbrownspecialforces",
+   "builtIn": false,
+   "gateHead": "Unload the Ed Brown Special Forces first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Magazine out, hand underneath it"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/edbrownspecialforces.webp",
+   "pictureSha256": "4cef19806dcc0411e52bcbc70f4007cbc5798d4c3927135190b68eb80bf134ec",
+   "rawSha256": "7d31fb03738f29535c31d09eeba0f3ccd93b5aee594b7ae72336bd5867be509a"
+  },
+  "energeticarmamentvoxs": {
+   "guideId": "energeticarmamentvoxs",
+   "builtIn": false,
+   "gateHead": "Take the Energetic Armament Vox S off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Clear the host firearm before the can is touched"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/energeticarmamentvoxs.webp",
+   "pictureSha256": "cb4ed31544ce8eeefa1938bfbf1d8cf8942a3082349532c5766a9c79d1f0c8c9",
+   "rawSha256": "d2b04f1441337bfca4093136e0f656b93a56996fed309d11ba3f0c851209afe4"
+  },
+  "faxonfirearmsar10": {
+   "guideId": "faxonfirearmsar10",
+   "builtIn": true,
+   "gateHead": "Unload the Faxon Firearms AR-10 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 23",
+    "phase": "Clear",
+    "title": "Selector on SAFE"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/faxonfirearmsar10.webp",
+   "pictureSha256": "f111bc082a901551a22c379ff6e996134854e09aced403721a6f0a4779ad3b47",
+   "rawSha256": "90738002684fdc3db27f9dcf79f39045c4a858f768c49df57364582be51125d6"
+  },
+  "faxonfirearmsarak21": {
+   "guideId": "faxonfirearmsarak21",
+   "builtIn": true,
+   "gateHead": "Unload the Faxon Firearms ARAK-21 upper first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Muzzle safe, safety on SAFE, magazine out"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/faxonfirearmsarak21.webp",
+   "pictureSha256": "0a13c577cf4207881a2086ea9b181182532d4621bbf8aaba4245721038b613cd",
+   "rawSha256": "87d848a902c3666771a08696780355e68e8911ccda4a68b5ef720ea653d172f2"
+  },
+  "faxonfx19patriot": {
+   "guideId": "faxonfx19patriot",
+   "builtIn": true,
+   "gateHead": "Unload the Faxon Firearms FX-19 Patriot first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Muzzle safe, magazine out"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/faxonfx19patriot.webp",
+   "pictureSha256": "e87b759c43c0fda39814bc3bc327bac9740fd468ddba3ee8c0c6666f3507972d",
+   "rawSha256": "0fea6825e325fc2a7116a7f17727afb3edb9cf4bb817b768e30150fbe5057fb3"
+  },
+  "faxonfirearmsfx22": {
+   "guideId": "faxonfirearmsfx22",
+   "builtIn": true,
+   "gateHead": "Unload the Faxon Firearms FX22 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Muzzle safe, cross-button safety on safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/faxonfirearmsfx22.webp",
+   "pictureSha256": "bedb67bec3cff634ba0fe1eec8d1ffe50d197f80ea7bb5cdb444847811abc5ee",
+   "rawSha256": "b6a7e3c281a933e9c7f9ee29123124eb3025145a740e0a767fde62fde17fc6d6"
+  },
+  "faxonfirearmsfx7": {
+   "guideId": "faxonfirearmsfx7",
+   "builtIn": true,
+   "gateHead": "Unload the Faxon Firearms FX7 first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 8",
+    "phase": "Clear",
+    "title": "Safety lever all the way back to S"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/faxonfirearmsfx7.webp",
+   "pictureSha256": "55078df7e04b1d00845958e54badb6cc0c95aa6fd11ee652034a85fd68ea5ab6",
+   "rawSha256": "95b2958d0b384ea93b4c033d73848b451f208fa7311d54672c7233029698aa93"
+  },
+  "fnhighpower": {
+   "guideId": "fnhighpower",
+   "builtIn": true,
+   "gateHead": "Unload the FN High Power first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Is this an FN America High Power, or a legacy Hi Power?"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/fnhighpower.webp",
+   "pictureSha256": "74831a9b946e3b5dabde4dc98a799ae718f8821b8f48eb9b0bd40787102eed31",
+   "rawSha256": "fd032bbcec3ec5f6b1142db82da1d98177a8ce0e753c8179911c0adfc4806b08"
+  },
+  "foldar556": {
+   "guideId": "foldar556",
+   "builtIn": false,
+   "gateHead": "Unload the FoldAR 5.56 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Magazine out - the button is on the right, above the trigger"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/foldar556.webp",
+   "pictureSha256": "c724129c00d20369d1fc1241f9d8a00648e6d5f94acd452872f6c242190c4c39",
+   "rawSha256": "66ce1a767652cc0ffb1546975e50679e258f198964d0276610523448e34bfffe"
+  },
+  "gunwerksnexus": {
+   "guideId": "gunwerksnexus",
+   "builtIn": false,
+   "gateHead": "Unload the Gunwerks Nexus first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 7",
+    "phase": "Clear",
+    "title": "Muzzle first — and treat it as loaded"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/gunwerksnexus.webp",
+   "pictureSha256": "d97377b4f8dfeca3421d14ae805613eb4618e2e5a7dad2288bf78d1d60b32d2e",
+   "rawSha256": "b1120641f082a4f908cfc8d148157f1b64b3f5e27c2615aaaeaea8cf9d6c5001"
+  },
+  "hecklerkochhk45": {
+   "guideId": "hecklerkochhk45",
+   "builtIn": true,
+   "gateHead": "Unload the Heckler & Koch HK45 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "One name, four models — and your trigger variant on top"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/hecklerkochhk45.webp",
+   "pictureSha256": "895092afd28523987be975d2537982c3af4706055e530779d8ac305901b2eb20",
+   "rawSha256": "1661e84da9220b3f05c4f630fda84006144f1db59f55ed7b14fcc12afdc0f7d0"
+  },
+  "hecklerkochmark23": {
+   "guideId": "hecklerkochmark23",
+   "builtIn": true,
+   "gateHead": "Unload the Heckler & Koch Mark 23 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "⛔ CLEAR THE PISTOL — and get the ammunition off the bench"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/hecklerkochmark23.webp",
+   "pictureSha256": "d68b68a7659548460fe5e734a66fbbc4af659f2f1e0584b8c819b4760420a585",
+   "rawSha256": "9daef51b4683baa95e25d7121f929b65479a46659139e12dead54aa69cec5fba"
+  },
+  "hecklerkochp2000": {
+   "guideId": "hecklerkochp2000",
+   "builtIn": true,
+   "gateHead": "Unload the Heckler & Koch P2000 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "P2000 or P2000SK, LEM or V3 — read your gun first"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/hecklerkochp2000.webp",
+   "pictureSha256": "ab457a595d466dbda7865d073ebf374301f33a9327d22ae9bacbae621f4609f8",
+   "rawSha256": "a9c656e26c86e47bd98be01e8ae710cf4056d9d2950c7aa6f043178f3aa7f53b"
+  },
+  "henrylongranger": {
+   "guideId": "henrylongranger",
+   "builtIn": true,
+   "gateHead": "Unload the Henry Long Ranger first.",
+   "gate": [
+    {
+     "t": "Work the lever fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Lever CLOSED before you reach for the magazine"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/henrylongranger.webp",
+   "pictureSha256": "7bb0dfe3835f6b88d72d05b3e2b1d3203fd38e47cec7f03d6be428f583430819",
+   "rawSha256": "5ef1d5ca433ae5400583c9f17b8da2f3cbd6383ffa67e1bda4086aa3e9e89901"
+  },
+  "horizonfirearmsvandal": {
+   "guideId": "horizonfirearmsvandal",
+   "builtIn": true,
+   "gateHead": "Unload the Horizon Firearms Vandal first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/horizonfirearmsvandal.webp",
+   "pictureSha256": "36af0b583d68e1b2fc72f64c24b7476bfd11ca68a605151081b0d36e96f2fbc7",
+   "rawSha256": "842d9f04e5f01f11f04ebd9fa55364c7e6527265964514a1eba99a8403e3fbf1"
+  },
+  "iverjohnson1911a1": {
+   "guideId": "iverjohnson1911a1",
+   "builtIn": true,
+   "gateHead": "Unload the Iver Johnson 1911A1 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "One book, two strips — check which pages are yours"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/iverjohnson1911a1.webp",
+   "pictureSha256": "c6f6e466788607039e72d491b7ff3611aa9f04b2d5ecd8752142f4e4826e190c",
+   "rawSha256": "e857341efa0541bb765f900052276b390f9623c59f906639d7e884b8eecc1a49"
+  },
+  "iwijericho941": {
+   "guideId": "iwijericho941",
+   "builtIn": true,
+   "gateHead": "Unload the IWI Jericho 941 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Safety on, magazine out, safety off, slide back"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/iwijericho941.webp",
+   "pictureSha256": "0ca7007b4dc935bd2048ebc6c4600183b5c7989f365f217b5fb3b8be77ffcacf",
+   "rawSha256": "14b64d6e78736f02282d4b28dbbfc8fbab1aa8e243432529af9a56363574709c"
+  },
+  "iwimafteah": {
+   "guideId": "iwimafteah",
+   "builtIn": true,
+   "gateHead": "Unload the IWI Mafteah first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Empty, and empty again — the tube holds shells the chamber does not"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/iwimafteah.webp",
+   "pictureSha256": "1080376fd6501fd384e91f83f5636c8e969c431f923fafa68bc42ecec9fee078",
+   "rawSha256": "c45f197c7fd820b647d4b0dd96fb3dd81e76fd4dcc0618a5ea4390b69ceb53ce"
+  },
+  "iwitavor7": {
+   "guideId": "iwitavor7",
+   "builtIn": true,
+   "gateHead": "Unload the IWI Tavor 7 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Safety to SAFE, magazine out, stock in the shoulder"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/iwitavor7.webp",
+   "pictureSha256": "491b59ce89fe8ba08707d65b55a0267b65048a6973e30c9c05f615a4118a6ffd",
+   "rawSha256": "d4967563d3796c954609187c5da9ec2d50ceca3b8317dc7022744633ad4ff114"
+  },
+  "iwitavorsar": {
+   "guideId": "iwitavorsar",
+   "builtIn": true,
+   "gateHead": "Unload the IWI Tavor SAR first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Safety lever to SAFE, magazine out"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/iwitavorsar.webp",
+   "pictureSha256": "73b970482b7a478ad325209dabcd665fc4be14c01e58b091e61049529efb8f0a",
+   "rawSha256": "db32d1d976755b145974c60476a29bf387c7c4ac96560b3871c1e695c4994430"
+  },
+  "jacobgreyhexpro2011": {
+   "guideId": "jacobgreyhexpro2011",
+   "builtIn": true,
+   "gateHead": "Unload the Jacob Grey Hex Pro 2011 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/jacobgreyhexpro2011.webp",
+   "pictureSha256": "40a3c41739b03429742b4cff44136640711a18ab1b298a5cbae49c2da3b5f247",
+   "rawSha256": "58f9be95e36d80b736ff9f33b9ed0dccde4d6e1b9c25cff90936cf9849efae7a"
+  },
+  "keltecks7": {
+   "guideId": "keltecks7",
+   "builtIn": true,
+   "gateHead": "Unload the Kel-Tec KS7 first.",
+   "gate": [
+    {
+     "t": "Work the action fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Confirm you have the KS7, not one of the dual-tube guns"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/keltecks7.webp",
+   "pictureSha256": "5ece97c213979a51bd93798f656732b02447c5aabe80f13e50570535ec2fc9e0",
+   "rawSha256": "8379e26ec7778a396ae043dd7f6f7cafa5d0f02d5ed1ffb865b3410a0517faa4"
+  },
+  "keltecp11": {
+   "guideId": "keltecp11",
+   "builtIn": true,
+   "gateHead": "Unload the Kel-Tec P11 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Magazine out, slide back briskly, look and feel"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/keltecp11.webp",
+   "pictureSha256": "e1f4900d6ab98fb2186e3c509a8d9cb22a04ecdd3591392c68ea8a50fd3dcda2",
+   "rawSha256": "b995a6d9d5da18e02f3352b06d4275c8fc2d129bec0d8425d760a1fac3bcaafe"
+  },
+  "keltecp15": {
+   "guideId": "keltecp15",
+   "builtIn": true,
+   "gateHead": "Unload the Kel-Tec P15 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Know what this pistol does not have: a manual safety"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/keltecp15.webp",
+   "pictureSha256": "1f08d2cde0b5b4781a316e32cefbc1ae6ceeba07ef18bc257188c9a0ca8b315c",
+   "rawSha256": "63c1069b732246cf9822d46bd3a5bcb37c3ed2c0ae379e15382720ab8968ca09"
+  },
+  "keltecp32": {
+   "guideId": "keltecp32",
+   "builtIn": true,
+   "gateHead": "Unload the Kel-Tec P32 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Confirm this is the .32 Auto gun before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/keltecp32.webp",
+   "pictureSha256": "db2d792085cb98918901f593869331bea926e930986ce45dd5467f4cc8e52346",
+   "rawSha256": "200094e1f34524bae43e8f823c3c079d39c150a39ec3d3789c0e4c8baf5e0691"
+  },
+  "keltecsu16": {
+   "guideId": "keltecsu16",
+   "builtIn": true,
+   "gateHead": "Unload the Kel-Tec SU-16 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Establish which SU-16 you are holding before you touch anything"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/keltecsu16.webp",
+   "pictureSha256": "170c4a8a9771aed09e6f265ebdb9635cb82dbca743892a989d8810340834fd4b",
+   "rawSha256": "ad2f27a9b0c1f289e640b1dd294cd348ce5f11e348cccb4efbf36849e8a0db52"
+  },
+  "kimber8400caprivi": {
+   "guideId": "kimber8400caprivi",
+   "builtIn": true,
+   "gateHead": "Unload the Kimber 8400 Caprivi first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Safety to position 2, finger outside the guard"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/kimber8400caprivi.webp",
+   "pictureSha256": "51e8ffe394cc9c4fd4c4206aa567057b54409e28df7c409a64b8f3a508514b4e",
+   "rawSha256": "a9332344b6c78230daeee30b170e7a45b5d4d599bba2c2ba493d12021fbc2324"
+  },
+  "kimberhunter": {
+   "guideId": "kimberhunter",
+   "builtIn": true,
+   "gateHead": "Unload the Kimber Hunter first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Safety to position 2, finger outside the guard"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/kimberhunter.webp",
+   "pictureSha256": "c5e736a54e81bfef01ce26c25b75abbc6ee76d293a2ca8ced4b8763b41c1d02c",
+   "rawSha256": "22dd5bb8a4317e41d7da9040ad3b63035a67d79d593b2f16cab20d02af63f365"
+  },
+  "langdontacticallttimpact": {
+   "guideId": "langdontacticallttimpact",
+   "builtIn": true,
+   "gateHead": "Unload the Langdon Tactical LTT Impact first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/langdontacticallttimpact.webp",
+   "pictureSha256": "0e366ef162cd70d7d3c6b001e0669d56f8d0a55c1fff825958f9c7a3babcd4fb",
+   "rawSha256": "8263bb95adb30b56e10f830081f4164d73da15a09d4d0df00d1cc603587cdff1"
+  },
+  "laugoarmsalien": {
+   "guideId": "laugoarmsalien",
+   "builtIn": false,
+   "gateHead": "Unload the Laugo Arms Alien first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Magazine out, chamber empty — look and feel"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/laugoarmsalien.webp",
+   "pictureSha256": "5308fd1ea545e63f0eb15b8bd5e1791e13db388185e15d5a2c5f3646896b9031",
+   "rawSha256": "49e66e8095e386ac0e7f2dd0561a2bfebf8ba103ea3cf8534ad4b71ee817b70d"
+  },
+  "laugoarmsalienremus": {
+   "guideId": "laugoarmsalienremus",
+   "builtIn": false,
+   "gateHead": "Unload the Laugo Arms Alien Remus first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Magazine out, chamber empty — look and feel"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/laugoarmsalienremus.webp",
+   "pictureSha256": "20d2e69a0477967682a55bf74e105e4faa042e842264a45f16c4e77ac8669ef9",
+   "rawSha256": "d1b5275a9ce36d4bc8ad160ec412545fccd7aea971a0200ebd1f2cacb1cf50c3"
+  },
+  "lonewolfdusk": {
+   "guideId": "lonewolfdusk",
+   "builtIn": true,
+   "gateHead": "Unload the Lone Wolf Dusk first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 18",
+    "phase": "Clear",
+    "title": "Ammunition out of the area"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/lonewolfdusk.webp",
+   "pictureSha256": "e5709d97a2042d05d31c3f68c37a6b9d73f4e762cc1ffd0bfa4f0965ebeb4cee",
+   "rawSha256": "a45d9ec058894279d7974f7be96b1613c352f8a8cce42457f5ab9b25de8351d3"
+  },
+  "lonewolfelimin8r45": {
+   "guideId": "lonewolfelimin8r45",
+   "builtIn": true,
+   "gateHead": "Take the Lone Wolf ELIMIN8R .45 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 8",
+    "phase": "Clear",
+    "title": "Host unloaded, magazine out, chamber checked"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/lonewolfelimin8r45.webp",
+   "pictureSha256": "cd8d2e4300dbc97b38464d4313b57722fdb46ce5fdd7cceab5ee1618885141e4",
+   "rawSha256": "9f0d1a17f0e56266221ba437f39818fd4d165ef2a45f810dc975ff4e08ed0188"
+  },
+  "lonewolfeliminator22": {
+   "guideId": "lonewolfeliminator22",
+   "builtIn": true,
+   "gateHead": "Take the Lone Wolf ELIMINATOR 22 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 6",
+    "phase": "Clear",
+    "title": "Host unloaded and safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/lonewolfeliminator22.webp",
+   "pictureSha256": "8be10ba4226521f3c81c3761b78ad6aa9220a3c7555a23e4dd366a26859d2b91",
+   "rawSha256": "11f78580bf6d23fe1cf1f57629fb605b479b5249c1465769c62a5e927b9248e6"
+  },
+  "lonewolftimberwolf": {
+   "guideId": "lonewolftimberwolf",
+   "builtIn": true,
+   "gateHead": "Unload the Lone Wolf Timberwolf first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "Ammunition away, magazine out"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/lonewolftimberwolf.webp",
+   "pictureSha256": "a28998c15d78e4d675258796210083061c82c3f15611d77797c590aba8e23667",
+   "rawSha256": "90342687ab34e3edbaff54b00a235720c308418be52bf9a05d674fd99ee2d3ca"
+  },
+  "magnumresearchbfr": {
+   "guideId": "magnumresearchbfr",
+   "builtIn": true,
+   "gateHead": "Unload the Magnum Research BFR first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Decock first if it is cocked"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/magnumresearchbfr.webp",
+   "pictureSha256": "7cd6e1ccb3e2e4ace941300cf2d96f40d76181a4e925a8102550953c1d5226a3",
+   "rawSha256": "89305f965c46b0e368bbf884549d996bd5f4f8a8a53b8e8df0b85273ca3b971d"
+  },
+  "mossberg500bullpup": {
+   "guideId": "mossberg500bullpup",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg 500 Bullpup first.",
+   "gate": [
+    {
+     "t": "Work the action fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Crossbolt safety fully to the right - SAFE"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossberg500bullpup.webp",
+   "pictureSha256": "b01f3267e0c8c26aed86be7a48867a6e15eb5ae979c2c2cecb811a32e06aaa2c",
+   "rawSha256": "e525b65604d112764b9f57cb1aa7b760c56ae4a6f35c9c4e712fddc3841ab28f"
+  },
+  "mossberg5500mkii": {
+   "guideId": "mossberg5500mkii",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg 5500 MK II first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 22",
+    "phase": "Clear",
+    "title": "Safety button fully rearward to ON"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossberg5500mkii.webp",
+   "pictureSha256": "5622f0280353ab9a094e402990df49b628612cc6250fdf44de11bc986f6f8ef6",
+   "rawSha256": "9c058dba4056d0a8a759511bbf4c826b6436450b62782fd25a7aaf8dbacb41ca"
+  },
+  "mossberg590da1": {
+   "guideId": "mossberg590da1",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg 590DA1 first.",
+   "gate": [
+    {
+     "t": "Work the action fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Safety button fully rearward - SAFE"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossberg590da1.webp",
+   "pictureSha256": "a914ddc91fe75deef3bdb324293f8fda05fbc2aa49454bf797eec894ebd02d25",
+   "rawSha256": "748ab29d46432b20e3e99bb7155086b0ce998d7ccde90bcd046d5ba50b70482a"
+  },
+  "mossberg695": {
+   "guideId": "mossberg695",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg 695 first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 5",
+    "phase": "Clear",
+    "title": "Safety cap fully counterclockwise to ON"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossberg695.webp",
+   "pictureSha256": "bad55c7a93d7891c1125417e7013a559e59326137787e186d3b50535933c1c38",
+   "rawSha256": "7b26525191fac23683b860a43846e97ce9c29ab00bd4efd00f089c2bf5a959ee"
+  },
+  "mossberg9200": {
+   "guideId": "mossberg9200",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg 9200 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 22",
+    "phase": "Clear",
+    "title": "Safety button fully rearward to ON"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossberg9200.webp",
+   "pictureSha256": "2d0266aaefc7985d49d01485be3a5206120b93df2bd2050acf676f0eb427bdef",
+   "rawSha256": "b1ad1371c92b2bdb5c135b04324c995f67a607791f8b25070c59cedc6391f916"
+  },
+  "mossberginternational410": {
+   "guideId": "mossberginternational410",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg International .410 autoloader first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 22",
+    "phase": "Clear",
+    "title": "Safety button pushed fully to the RIGHT - that is ON"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossberginternational410.webp",
+   "pictureSha256": "02db75fae2906e558f533143d5eb3d5cb444d587a506b1949c11d4b520ea4e72",
+   "rawSha256": "96795854a8f712ec5beb4684d5cacc014ae84dea00d00bce59281577d3eb8912"
+  },
+  "mossbergmaverickou": {
+   "guideId": "mossbergmaverickou",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg Maverick Over/Under first.",
+   "gate": [
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — push the top lever and let the barrels drop.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into both chambers. Confirm each one is empty, and remove any shells.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 8",
+    "phase": "Clear",
+    "title": "Safety fully rearward to ON"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossbergmaverickou.webp",
+   "pictureSha256": "5ef8ddb2dfb0ca308c05114157e1613ec5ad90d48cf5d3dca306c72e93bf7eca",
+   "rawSha256": "df5c9864a396242a4f9980a9867de6cc4881ea65b62c4f632eadb3f306cfe957"
+  },
+  "mossbergmc1sc": {
+   "guideId": "mossbergmc1sc",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg MC1sc first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Safety ON if it has one, and nothing on the trigger"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossbergmc1sc.webp",
+   "pictureSha256": "c6999ad1a0dff4290df3a1d5c3d9cf61d42efd2fad170f7eead4082d228376ef",
+   "rawSha256": "697a69fb0b6f86f458f898818db9dc1337b82d11b64290c332f51b2becaf7f7a"
+  },
+  "mossbergssione": {
+   "guideId": "mossbergssione",
+   "builtIn": true,
+   "gateHead": "Unload the Mossberg SSi-One first.",
+   "gate": [
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — push the top lever and let the barrel drop.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the chamber. Confirm it is empty, and remove any shell.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 6",
+    "phase": "Clear",
+    "title": "Prove the single chamber empty, by eye and finger"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mossbergssione.webp",
+   "pictureSha256": "c88a4f18f86dc51a6bb2c962229e5ce806125ba372961326fa5a7ea60a673b18",
+   "rawSha256": "0f9e4cce9513e975ccc5c7c7961e02184555c6a2643a607f7964b28dab338e1a"
+  },
+  "nighthawkcustom1911": {
+   "guideId": "nighthawkcustom1911",
+   "builtIn": false,
+   "gateHead": "Unload the Nighthawk Custom 1911 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Thumb safety ON, magazine caught in your hand"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/nighthawkcustom1911.webp",
+   "pictureSha256": "a62d7096b318e727d1038485505ba93f6946d7e0f9083b46b695abf9b9096cc9",
+   "rawSha256": "4b0d0c22dc9017701cd528aa674538990071fa4701f75e9d3304f27838dac41c"
+  },
+  "nighthawkcustomsandhawk": {
+   "guideId": "nighthawkcustomsandhawk",
+   "builtIn": true,
+   "gateHead": "Unload the Nighthawk Custom Sandhawk first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/nighthawkcustomsandhawk.webp",
+   "pictureSha256": "ddad6dbc09e872c446c491720252b8939949665914650708a41c222fea4a7387",
+   "rawSha256": "3b68e871b44b5ba25311debba79d6f92e38db60b9e88cf72064a039d4370e42b"
+  },
+  "northamericanarmsblackwidow": {
+   "guideId": "northamericanarmsblackwidow",
+   "builtIn": true,
+   "gateHead": "Unload the North American Arms Black Widow first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Hammer to half-cock, and know what half-cock is not"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/northamericanarmsblackwidow.webp",
+   "pictureSha256": "73d646e025c44caf7e4a1033343dc4819eb3574954609909b4aae844213bb1f0",
+   "rawSha256": "817f0b0d2cbd2992db062ed5289efa6f678a8f50dfba3a401f8e550a2504a7de"
+  },
+  "noslermodel48longrangecarbon": {
+   "guideId": "noslermodel48longrangecarbon",
+   "builtIn": true,
+   "gateHead": "Unload the Nosler Model 48 Long Range Carbon first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Safety to the rear: Safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/noslermodel48longrangecarbon.webp",
+   "pictureSha256": "b639b10decb99caec516c6afebaee7e555a5a1d2e5eb8b42fbd7fb421a250a80",
+   "rawSha256": "230c01200ff756ec9b8401114296bc4db844427fca27c8e34b43261456bb850d"
+  },
+  "noslermodel48mountaincarbon": {
+   "guideId": "noslermodel48mountaincarbon",
+   "builtIn": true,
+   "gateHead": "Unload the Nosler Model 48 Mountain Carbon first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Safety to the rear: Safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/noslermodel48mountaincarbon.webp",
+   "pictureSha256": "efa5c026dd25b9a0dae3d65e2f0f106f7f55abdfcb3c6f49774f25e3e6a47b46",
+   "rawSha256": "7ac19d3f2f85bf0bba1cb50fe1636fadd5ff1b7750e6b4fe33d02156cbf4e8b8"
+  },
+  "pofrevolutiondi": {
+   "guideId": "pofrevolutiondi",
+   "builtIn": true,
+   "gateHead": "Unload the POF Revolution DI first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/pofrevolutiondi.webp",
+   "pictureSha256": "8985ab35c187375b6320258b0d1c90f17231883048ac6daca0a50dd670e2576a",
+   "rawSha256": "6a6464f18361939e7f0c63107a591e687f8a317f1e8209aa4946c9da285f42dd"
+  },
+  "proofresearchconvictiontacii": {
+   "guideId": "proofresearchconvictiontacii",
+   "builtIn": true,
+   "gateHead": "Unload the Proof Research Conviction TAC II first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/proofresearchconvictiontacii.webp",
+   "pictureSha256": "36af0b583d68e1b2fc72f64c24b7476bfd11ca68a605151081b0d36e96f2fbc7",
+   "rawSha256": "842d9f04e5f01f11f04ebd9fa55364c7e6527265964514a1eba99a8403e3fbf1"
+  },
+  "qerector": {
+   "guideId": "qerector",
+   "builtIn": true,
+   "gateHead": "Take the Q Erector off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Clear the host — bolt or slide locked back"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/qerector.webp",
+   "pictureSha256": "95948c8cbba413797870c5ca4fdda0ff79c26ce87718441e641ce5679f7d58e9",
+   "rawSha256": "d82be7aa5c4bbce06e473286482dc36304f47bd54d1c817c7361b0b673a3cfdd"
+  },
+  "qhalfnelson": {
+   "guideId": "qhalfnelson",
+   "builtIn": true,
+   "gateHead": "Take the Q Half Nelson off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Clear the host, bolt locked to the rear"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/qhalfnelson.webp",
+   "pictureSha256": "b0c94dfac94406d84eacbf0cdb97f96cf5494999050ea24aef4469f727a09c42",
+   "rawSha256": "3a0fe5cd6b315a91ba6bba6686edb27394e0191ccf78932d813702b3a0ce506b"
+  },
+  "qthunderchicken": {
+   "guideId": "qthunderchicken",
+   "builtIn": true,
+   "gateHead": "Take the Q Thunder Chicken off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Clear the host before the can comes off"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/qthunderchicken.webp",
+   "pictureSha256": "056050b6b6df3b317c3f8b41890155bdac0a3d5eb2c90a2845e99083371519bd",
+   "rawSha256": "499fc405ffb43146552422fb93a3baf398b53d5106ffffd552c23a4bf885a8b1"
+  },
+  "rugerp95dao": {
+   "guideId": "rugerp95dao",
+   "builtIn": true,
+   "gateHead": "Unload the Ruger P95DAO first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Check you are on the right P95 book"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/rugerp95dao.webp",
+   "pictureSha256": "7cc3c10422de17dfd48bd3edb47b81d775fc5007bc7eb43b7c3ed4730901681a",
+   "rawSha256": "429d351a77bf8887602c96578c925e9238c9d45a75ca358871fb6d4e7aa6464b"
+  },
+  "rugerp95dpr": {
+   "guideId": "rugerp95dpr",
+   "builtIn": true,
+   "gateHead": "Unload the Ruger P95DPR first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Check you are on the right P95 book"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/rugerp95dpr.webp",
+   "pictureSha256": "9b6ab29131246d6000ebbb1028af9f3b8fbb616fbfb377a2bdbe188b8de79a06",
+   "rawSha256": "4c7902c0255cc450bdf5b8903f2cc7d72d40815f278f3e50a05ba87d7ff9f4de"
+  },
+  "rugerp95pr": {
+   "guideId": "rugerp95pr",
+   "builtIn": true,
+   "gateHead": "Unload the Ruger P95PR first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Check you are on the right P95 book"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/rugerp95pr.webp",
+   "pictureSha256": "bd2d4c99a16ead15af139fbcd77000cd1411a0be439bc0714cab15d5ea2ada58",
+   "rawSha256": "541b365fdc6f4a7220ab87982f11f756602ad47d41c84518159c745b72d0dcbd"
+  },
+  "rugersecuritysix": {
+   "guideId": "rugersecuritysix",
+   "builtIn": true,
+   "gateHead": "Unload the Ruger Security-Six first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "One book, three revolvers"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/rugersecuritysix.webp",
+   "pictureSha256": "494d6704cb8d7c5a42ff5260630405c3330a43a6d206494412c5ffb4f741826f",
+   "rawSha256": "1a044c556beab7126702658ad72765b8f46ac1ffdd14f0c3e280a268f7ebd16b"
+  },
+  "rugersingleseven": {
+   "guideId": "rugersingleseven",
+   "builtIn": true,
+   "gateHead": "Unload the Ruger Single-Seven first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 6",
+    "phase": "Clear",
+    "title": "Hammer down before you unload"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/rugersingleseven.webp",
+   "pictureSha256": "7a885cc5c30add8e91961012f77ecbf0ac2dcd5d3196f75afeac661e73e084f3",
+   "rawSha256": "792030e84b1537b13b9f3878db310f9e7fa34d063bbed298bdea9e09590bd7ad"
+  },
+  "ruggedalaskan360": {
+   "guideId": "ruggedalaskan360",
+   "builtIn": true,
+   "gateHead": "Take the Rugged Alaskan360 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Clear the host, and never clean an Alaskan360 that is still on it"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/ruggedalaskan360.webp",
+   "pictureSha256": "f1e1007f4a48d793674e116097808824eddb5d5209ec00ce5fbff64fb0fc46ad",
+   "rawSha256": "679cb710ed87355415de0c2bc29501acb7542cd3db781d76e457e9a46356e2b1"
+  },
+  "sako90": {
+   "guideId": "sako90",
+   "builtIn": true,
+   "gateHead": "Unload the Sako 90 first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "This book covers four rifles — work the Sako 90 parts only"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/sako90.webp",
+   "pictureSha256": "322d66b069818ba7fccc2e0a3b1e5937ffc48e03773155a1ed3ac963449930c0",
+   "rawSha256": "9266f7ce599513b2c9136d90f049eb5b0efe4d4c1631a4e3c366095197d0cd96"
+  },
+  "savagerenegauge": {
+   "guideId": "savagerenegauge",
+   "builtIn": true,
+   "gateHead": "Unload the Savage Renegauge first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 17",
+    "phase": "Clear",
+    "title": "This is the short guide, and Savage says so"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/savagerenegauge.webp",
+   "pictureSha256": "48108885404286b110a69d48277d8142a4d64fa4c76fe20daabbec6a9b4fb1b1",
+   "rawSha256": "984fbdcb7a6dee3609faf397c216727a5d7271478836cee9bc71885e2fd898d9"
+  },
+  "savagestance": {
+   "guideId": "savagestance",
+   "builtIn": true,
+   "gateHead": "Unload the Savage Stance first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 21",
+    "phase": "Clear",
+    "title": "Not every Stance has a thumb safety — find out which one you own"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/savagestance.webp",
+   "pictureSha256": "c29cb571813b9f20558f2f90bb54bf3bbaad3f75bd73339531438f1ac6231bf4",
+   "rawSha256": "fa84fd44bf880441885f43a75381a51ef3cb88d10f3ce62cb69113eed36018fb"
+  },
+  "sct19": {
+   "guideId": "sct19",
+   "builtIn": true,
+   "gateHead": "Unload the SCT 19 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 18",
+    "phase": "Clear",
+    "title": "Ammunition out of the room, muzzle somewhere safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/sct19.webp",
+   "pictureSha256": "53e7591ae273c2bf31d8b986a5ce843f0c35904d45800a7098109d5881944992",
+   "rawSha256": "57065e553a93e8c6b85dbd3fed55a048ebb2a85a76ef749496cc202ac4b03d1e"
+  },
+  "sigsauer716g2dmr": {
+   "guideId": "sigsauer716g2dmr",
+   "builtIn": true,
+   "gateHead": "Unload the SIG Sauer 716 G2 DMR first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 18",
+    "phase": "Clear",
+    "title": "Check this is the G2 DMR — the piston gun, not the 716 TREAD"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/sigsauer716g2dmr.webp",
+   "pictureSha256": "ec0e43e76ef9317b662e47761babab75beabbb04ef8730fd9c0b4c75e77b7a69",
+   "rawSha256": "376875406b56eaec63c75df8eb69f7da3f82055cec9ec69e6e13c84dfd6e6303"
+  },
+  "sigsauer716tread": {
+   "guideId": "sigsauer716tread",
+   "builtIn": true,
+   "gateHead": "Unload the SIG Sauer 716 TREAD first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Check this is the 716 TREAD — the direct-gas gun, not the G2 DMR"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/sigsauer716tread.webp",
+   "pictureSha256": "5fdc30485afe807ea7b53e94397d201485e91de933dfe227b602ed13dca9c3ab",
+   "rawSha256": "a01a0ca0ec2f5c17f04ec19edda5292f8779700fbde07eaaec248f8ba92ee253"
+  },
+  "silencercoharvester300": {
+   "guideId": "silencercoharvester300",
+   "builtIn": true,
+   "gateHead": "Take the SilencerCo Harvester 300 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 8",
+    "phase": "Clear",
+    "title": "Firearm unloaded and the action OPEN before the can moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/silencercoharvester300.webp",
+   "pictureSha256": "89c9c97858b7713a000c75cc9d835cb9204c9ce8a7457fe877b6708545cf128f",
+   "rawSha256": "91ce875bb74aecd5855ad72068020e1e0da63d98d655c2af7336444b042858fc"
+  },
+  "silencercosakerasr556": {
+   "guideId": "silencercosakerasr556",
+   "builtIn": true,
+   "gateHead": "Take the SilencerCo Saker ASR 556 off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 7",
+    "phase": "Clear",
+    "title": "Firearm unloaded and the action OPEN before the can moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/silencercosakerasr556.webp",
+   "pictureSha256": "55e814474dc1af6810e1800334714b041e4f95cd9c3e169b337433285940ab2d",
+   "rawSha256": "84e77e9d7e2f684fdbfa4d8102b1472104096232ed8b794c1b44515caff28847"
+  },
+  "smithwesson5906legacy": {
+   "guideId": "smithwesson5906legacy",
+   "builtIn": true,
+   "gateHead": "Unload the Smith & Wesson 5906 (legacy) first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 17",
+    "phase": "Clear",
+    "title": "Decock, then drop the magazine"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/smithwesson5906legacy.webp",
+   "pictureSha256": "26e680e672d56d5c12ec059c490368622be3acc9e062afedff077b8c258f6637",
+   "rawSha256": "14b5f8605cbd81e3fffa8154e3650d42716c0c7fb52145e5aef70b6395fa91ee"
+  },
+  "smithwessonmp57": {
+   "guideId": "smithwessonmp57",
+   "builtIn": true,
+   "gateHead": "Unload the Smith & Wesson M&P 5.7 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "Determine which features are present on your specific M&P 5.7"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/smithwessonmp57.webp",
+   "pictureSha256": "fb033c50bc8e1c4a1a9d80fea3ca9db0fb8bd731afafc2f779973b96f8f99e1b",
+   "rawSha256": "a433d908b90a4219f6061e4bba7a61f11a58a9873eed5c71e812b2e063918411"
+  },
+  "smithwessonmodel25": {
+   "guideId": "smithwessonmodel25",
+   "builtIn": true,
+   "gateHead": "Unload the Smith & Wesson Model 25 first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Make sure this is the book for your revolver"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/smithwessonmodel25.webp",
+   "pictureSha256": "aaf9a0474b762f2df7b161ede14fdd81e657b6df07baad0ed415a8a7e0070a81",
+   "rawSha256": "e5fc7a1564c28274194c4c7441e953e4c3dbeeeecde9c39eb259a1d46aa252cd"
+  },
+  "smithwessonmodel327": {
+   "guideId": "smithwessonmodel327",
+   "builtIn": true,
+   "gateHead": "Unload the Smith & Wesson Model 327 first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Make sure this is the book for your revolver"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/smithwessonmodel327.webp",
+   "pictureSha256": "bc09f46010ec1efde7aea311c0435f97f18c8d8f8067c87fb35bef57ff7c07a6",
+   "rawSha256": "c1a3045d40eab586c0d6b2e93a6b2e132c4f4753a444e9a0dd9a4c29c80c1b12"
+  },
+  "smithwessonmodel350": {
+   "guideId": "smithwessonmodel350",
+   "builtIn": true,
+   "gateHead": "Unload the Smith & Wesson Model 350 first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Confirm you are holding an X-Frame, not a J, K, L, N or Governor"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/smithwessonmodel350.webp",
+   "pictureSha256": "45322ecdc8128a8f9c189b2322b6b95a4dc19e35f70482afbebfcbe1b8306dba",
+   "rawSha256": "e6926a11a1e38178483329f84e1f45891a60fcb11965562e7b0907252a10ddc3"
+  },
+  "smithwessonmodel649": {
+   "guideId": "smithwessonmodel649",
+   "builtIn": true,
+   "gateHead": "Unload the Smith & Wesson Model 649 first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Make sure this is the book for your revolver"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/smithwessonmodel649.webp",
+   "pictureSha256": "9b0911fed4dece4c24b4b56156c28341fb6a9975a3b3f172110a3c3f7ec3cccc",
+   "rawSha256": "5698c722ba370277669781b6a6fcf50e3be1cf5615e5328c96ebe3a364850329"
+  },
+  "smithwessonmodel986": {
+   "guideId": "smithwessonmodel986",
+   "builtIn": true,
+   "gateHead": "Unload the Smith & Wesson Model 986 first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Make sure this is the book for your revolver"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/smithwessonmodel986.webp",
+   "pictureSha256": "e5574619c946ce17cfa25550534c058e350a3dc2e87b571da473de361d1756ed",
+   "rawSha256": "0f3b653a32e98549cb6b2e389a52777e687fcfa672cf0a0f211fe2fdff1bac0d"
+  },
+  "smithwessonsd40ve": {
+   "guideId": "smithwessonsd40ve",
+   "builtIn": true,
+   "gateHead": "Unload the Smith & Wesson SD40VE first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 16",
+    "phase": "Clear",
+    "title": "This is the SD-series book — the SD40VE is its .40 S&W member"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/smithwessonsd40ve.webp",
+   "pictureSha256": "173f22043153bee2ac35fb8bf2b1bee956e7d51535e36a0329efe6f658d294ef",
+   "rawSha256": "b27e00e81c5ce7c96195dffdaab02fe12fed0f3dafdfc5f5681fe9224bcbcdeb"
+  },
+  "springfieldarmory2020waypo": {
+   "guideId": "springfieldarmory2020waypo",
+   "builtIn": true,
+   "gateHead": "Unload the Springfield Armory 2020 Waypoint first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 8",
+    "phase": "Clear",
+    "title": "Glasses on, muzzle safe, safety to S"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/springfieldarmory2020waypo.webp",
+   "pictureSha256": "c235e16059d6b6ac5fd98be50ade09aaea64c7cb9f8d21eba0631f0353bdfb72",
+   "rawSha256": "9287dab0fc7b267ff4c0050b526b14d6c78f2b6902d86b1555224d2ec39ab642"
+  },
+  "springfieldarmoryemp": {
+   "guideId": "springfieldarmoryemp",
+   "builtIn": true,
+   "gateHead": "Unload the Springfield Armory EMP first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Section 4 is the EMP’s section"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/springfieldarmoryemp.webp",
+   "pictureSha256": "70c482ab40d670cc6e94b9cbaa0b2285675117d8fcebfaeb42ee0e3ca498ba12",
+   "rawSha256": "6e051542660541ade2271ccb03a65733c9c46bc09f0b2b245838075551d9745c"
+  },
+  "stiinternationaltrojan": {
+   "guideId": "stiinternationaltrojan",
+   "builtIn": true,
+   "gateHead": "Unload the STI International Trojan first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "⛔ Magazine and chamber first, goggles on, then READ the whole procedure"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/stiinternationaltrojan.webp",
+   "pictureSha256": "82bd1641cc0eaa092c12c6782acab12d2945ab7c1215dcb9da788e2b0c5c6248",
+   "rawSha256": "76e07b2235790dbd88078d4fdc26f4d378d5bf233c0b8d4e237a16566647cc66"
+  },
+  "tacticalsolutionsaxiom": {
+   "guideId": "tacticalsolutionsaxiom",
+   "builtIn": true,
+   "gateHead": "Take the Tactical Solutions Axiom off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Unload the host — and go to the host's own manual for how"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/tacticalsolutionsaxiom.webp",
+   "pictureSha256": "6f3d5d70261039af2a36793342ddfcc60748a2df75ffc50ca587ae51e202e11d",
+   "rawSha256": "4c3595180fa7da89e0551843e0c41d83e051a455da6549ff948bdf6f9e23da3d"
+  },
+  "tauruspt1911": {
+   "guideId": "tauruspt1911",
+   "builtIn": true,
+   "gateHead": "Unload the Taurus PT1911 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Settle your frame size before you touch anything"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/tauruspt1911.webp",
+   "pictureSha256": "e24cc4972ccfd70d19be328898a477d83b89e2a1467e1cdebc0d953f1c957f46",
+   "rawSha256": "17f0ffa47539c85c0bf14e4290d11b5a89c08e5c881e9e3e11075cb58a02b819"
+  },
+  "taurusraginghunter": {
+   "guideId": "taurusraginghunter",
+   "builtIn": true,
+   "gateHead": "Unload the Taurus Raging Hunter first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Confirm the chambering - five Raging Hunters share this book"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/taurusraginghunter.webp",
+   "pictureSha256": "b8ee0189cdcae2250d111045409888b843e19cffa8b634c02104260357146c87",
+   "rawSha256": "61940eb31c9d1c5d32d962d3ccadb20fc4fc989f499fdf8c02c2b36279531c3a"
+  },
+  "taurusth9": {
+   "guideId": "taurusth9",
+   "builtIn": true,
+   "gateHead": "Unload the Taurus TH9 first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "TH9, not TH9C - and not one of the other four in this book"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/taurusth9.webp",
+   "pictureSha256": "adc1cfafc155304ebf5fbdb1149e711790cb3395aec7fc9f9674841a783d97f6",
+   "rawSha256": "45258932d161d496a854c93b3db4cfacf2a6c8da37830e4eaaf3ccb371f73409"
+  },
+  "thunderbeastdominussr": {
+   "guideId": "thunderbeastdominussr",
+   "builtIn": false,
+   "gateHead": "Take the Thunder Beast Dominus-SR off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Host unloaded and the action open before the can moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/thunderbeastdominussr.webp",
+   "pictureSha256": "284e5e50eeefddea783b970f199dd0fbc4e8e0fa296b3031ca33efbd85f9e7b0",
+   "rawSha256": "b5f67f8fea019d20d12f8d44d4935f4f3f501d96fbf3db8126759269680006c3"
+  },
+  "ubertistallion": {
+   "guideId": "ubertistallion",
+   "builtIn": true,
+   "gateHead": "Unload the Uberti Stallion first.",
+   "gate": [
+    {
+     "t": "Open the cylinder — swing it out, or open the loading gate — and look into every chamber, all of them, one at a time.",
+     "s": "Rounds hide in a cylinder you only glanced at. Point it in a safe direction the whole time."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Half cock, gate open, all six chambers looked at"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/ubertistallion.webp",
+   "pictureSha256": "de8a648479863a052d6a65c9b4ab970ce5a1dd41aa442d145c7d19b2a46e13f8",
+   "rawSha256": "45cb2914b43a9e40dc7cefe6e4907767343967ed37cb6270b1a544a9c2822286"
+  },
+  "waltherp38surplus": {
+   "guideId": "waltherp38surplus",
+   "builtIn": true,
+   "gateHead": "Unload the Walther P38 (surplus) first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Safety catch on, muzzle down - the rule for the whole session"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/waltherp38surplus.webp",
+   "pictureSha256": "98f42376ef08d5efacd0d95638c36cab02a47296e69a620a0839d1be322bec92",
+   "rawSha256": "2f483fe29e25183cdac68c0254b665d9220fb332909e29b35a3b7ab1fe3d8cee"
+  },
+  "waltherp99as": {
+   "guideId": "waltherp99as",
+   "builtIn": true,
+   "gateHead": "Unload the Walther P99 AS first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Establish that it is an AS, and which frame"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/waltherp99as.webp",
+   "pictureSha256": "e01fb05289dee2b663576d4d755c6ee47ca61e20eef14b02fbfbc4c7dfd4c1df",
+   "rawSha256": "799aa2cdece060491c3fcbdac5af319b49d25da39ebf4488e08724f2d0e683af"
+  },
+  "weatherbymarkxxiiclip": {
+   "guideId": "weatherbymarkxxiiclip",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby Mark XXII (clip) first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Safety on: pulled back so the S shows"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbymarkxxiiclip.webp",
+   "pictureSha256": "3f4909f95a9b656914b718414a3b8cd817bf35b07bcf2f9c41fdfce2d7f556be",
+   "rawSha256": "bfee40b120e7ee48ba9c95ac051a8dcee4abba5d9662d432c890f2fe0d28f165"
+  },
+  "weatherbymarkxxiitubular": {
+   "guideId": "weatherbymarkxxiitubular",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby Mark XXII (tubular) first.",
+   "gate": [
+    {
+     "t": "Remove the magazine. Lock the action open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Safety on: pulled back so the S shows"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbymarkxxiitubular.webp",
+   "pictureSha256": "ab484a0231cbcee3792d5e3cb31319d5d158193ac41e83eaa113e685ccf3283b",
+   "rawSha256": "979bc7f9710f90a0867f2f2d855e3ea7733c66488904bc55d303ead3d01dd5e7"
+  },
+  "weatherbymodel92": {
+   "guideId": "weatherbymodel92",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby Model 92 first.",
+   "gate": [
+    {
+     "t": "Work the action fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Safety on: button pushed to the right"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbymodel92.webp",
+   "pictureSha256": "3f349fdfd4d736d48cee14b7673b7690b05b88b6f0ae5ecfec1d9f1633ac0577",
+   "rawSha256": "a554034d98f58d4e38729ae6c09d6e40a6018fbfcf913c80063f2fe5f125a6d8"
+  },
+  "weatherbyolympian": {
+   "guideId": "weatherbyolympian",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby Olympian first.",
+   "gate": [
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — push the top lever and let the barrels drop.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into both chambers. Confirm each one is empty, and remove any shells.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Safety on: tang lever rearward, S showing"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbyolympian.webp",
+   "pictureSha256": "84b257f8c05cda0421644ca71c044b31f9b4c3792ceb595d69d535769d99d14f",
+   "rawSha256": "6b061ce73fbf1f40609687ae4a3410345a8f4398dddf1c5742d661e6ee4022c9"
+  },
+  "weatherbypatrician": {
+   "guideId": "weatherbypatrician",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby Patrician first.",
+   "gate": [
+    {
+     "t": "Work the action fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Safety on: button pushed to the right"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbypatrician.webp",
+   "pictureSha256": "ae22769a04d8779b7e1a206a5b22ab9a61ab96d19985015fb21210ed722387c5",
+   "rawSha256": "22bd43dc9fba5dd93dff4d405adbe3c40a84a441b1958d5f9f58afc2e144abdc"
+  },
+  "weatherbyregency": {
+   "guideId": "weatherbyregency",
+   "builtIn": true,
+   "gateHead": "Unload the Weatherby Regency first.",
+   "gate": [
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — push the top lever and let the barrels drop.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into both chambers. Confirm each one is empty, and remove any shells.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Safety on: slide on the top tang rearward, S showing"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/weatherbyregency.webp",
+   "pictureSha256": "d7710ac05422f841d31d6df2b75d21b67f0d42f40a6101ad9d0927775057836b",
+   "rawSha256": "70ff334bdec7dff8825930a54c289cac646085c327f8972caea93d269cad6bcd"
+  },
+  "winchester101": {
+   "guideId": "winchester101",
+   "builtIn": true,
+   "gateHead": "Unload the Winchester 101 first.",
+   "gate": [
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — push the top lever and let the barrels drop.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into both chambers. Confirm each one is empty, and remove any shells.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Open the action and prove both chambers empty"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/winchester101.webp",
+   "pictureSha256": "e7b00e08ae9267719c151bf0c69bbf90b8d20fc9f220ec0a3d775714cff9de3b",
+   "rawSha256": "862fd115b028d4f78497d705ec57f894754aa132ddd87fe2f48cb36b1c392ad1"
+  },
+  "winchester1892": {
+   "guideId": "winchester1892",
+   "builtIn": true,
+   "gateHead": "Unload the Winchester 1892 first.",
+   "gate": [
+    {
+     "t": "Work the lever fully open and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Check the magazine tube — rounds hide there.",
+     "s": "Cycle the action until nothing comes out, then look into the tube itself."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "This book is the Model 1892 only — and it covers two builds"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/winchester1892.webp",
+   "pictureSha256": "2458ea36c40eed60cfecae0e02657d7951feba57aa3bed454e5b7dcefe470f56",
+   "rawSha256": "82b81b69dc0532bfd4754dc4225e59a0a894c6960bd897e1a6ee525893f77ae8"
+  },
+  "yhmmite": {
+   "guideId": "yhmmite",
+   "builtIn": true,
+   "gateHead": "Take the YHM Mite off its host first.",
+   "gate": [
+    {
+     "t": "Clear the host first, using the host's own manual — then take the can off it.",
+     "s": "The can comes off an unloaded firearm with its action open. Point the host in a safe direction the whole time."
+    },
+    {
+     "t": "Can at hand-warm or cooler before you touch it.",
+     "s": "Gloves on before anything comes apart."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Host unloaded and the action open before the can moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/yhmmite.webp",
+   "pictureSha256": "4a21a1b20f85a7a226d8b215f520cec2e19c982c9a6f349ebb37afb60a507c94",
+   "rawSha256": "0117e861ea35a951b5c987f75ed475cd7e6c35b1949a0bb636c37ae60f545bb7"
+  },
+  "mlcvaendura": {
+   "guideId": "mlcvaendura",
+   "builtIn": false,
+   "gateHead": "Unload the CVA Endura first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Check the serial number against CVA's recall"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlcvaendura.webp",
+   "pictureSha256": "ca5ebf000ec70eac156119baedc59cb910059974a76f925723001fe4c4c69f50",
+   "rawSha256": "55d0d82a9e4f6c020ba58da51e9189c02eda2ff4e75d215a6bf534baf98af8b5"
+  },
+  "mlcvaoptimav2": {
+   "guideId": "mlcvaoptimav2",
+   "builtIn": false,
+   "gateHead": "Unload the CVA Optima V2 first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — pull the breeching lever to the rear and open the action.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "⛔ Read the serial number FIRST — CVA recalled a range of in-lines"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlcvaoptimav2.webp",
+   "pictureSha256": "a60b4093ec697c93416b653b4a7aa42eeb9f82b85679cd34dddc5be2bcaae256",
+   "rawSha256": "31173d53ba646baa03dbd867d2b51055ee607533b456bb43d42ea745e9629620"
+  },
+  "mlknightbighorn": {
+   "guideId": "mlknightbighorn",
+   "builtIn": false,
+   "gateHead": "Unload the Knight Bighorn first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Prove the bore is empty"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlknightbighorn.webp",
+   "pictureSha256": "e13cde04db26dce97911ff680001df9ef386f47d3aa64040b1d28e4cf909a9a2",
+   "rawSha256": "ae29b21239e265d68dcb9da67a191d5f6df75162aa1fa9b0d152b30d10404ca3"
+  },
+  "mlknightdiscx": {
+   "guideId": "mlknightdiscx",
+   "builtIn": false,
+   "gateHead": "Unload the Knight DISC Extreme first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Prove the bore is empty"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlknightdiscx.webp",
+   "pictureSha256": "e07e33590b87ca6cae5911e03d5f43666259146170febc4f1a6b3e92a1d79457",
+   "rawSha256": "5706c9abdc13dcf6a9e69cba98373923c236fe5cc979782a0746313923dc21c8"
+  },
+  "mlknightmountaineer": {
+   "guideId": "mlknightmountaineer",
+   "builtIn": false,
+   "gateHead": "Unload the Knight Mountaineer first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Prove the bore is empty"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlknightmountaineer.webp",
+   "pictureSha256": "e07e33590b87ca6cae5911e03d5f43666259146170febc4f1a6b3e92a1d79457",
+   "rawSha256": "5706c9abdc13dcf6a9e69cba98373923c236fe5cc979782a0746313923dc21c8"
+  },
+  "mlknightperegrine": {
+   "guideId": "mlknightperegrine",
+   "builtIn": false,
+   "gateHead": "Unload the Knight Peregrine first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Prove the bore is empty"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlknightperegrine.webp",
+   "pictureSha256": "e07e33590b87ca6cae5911e03d5f43666259146170febc4f1a6b3e92a1d79457",
+   "rawSha256": "5706c9abdc13dcf6a9e69cba98373923c236fe5cc979782a0746313923dc21c8"
+  },
+  "mlknightridgerunner": {
+   "guideId": "mlknightridgerunner",
+   "builtIn": false,
+   "gateHead": "Unload the Knight Ridge Runner first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Prove the bore is empty"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlknightridgerunner.webp",
+   "pictureSha256": "e07e33590b87ca6cae5911e03d5f43666259146170febc4f1a6b3e92a1d79457",
+   "rawSha256": "5706c9abdc13dcf6a9e69cba98373923c236fe5cc979782a0746313923dc21c8"
+  },
+  "mlknighttk2000": {
+   "guideId": "mlknighttk2000",
+   "builtIn": false,
+   "gateHead": "Unload the Knight TK2000 first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 21",
+    "phase": "Clear",
+    "title": "Prove the bore is empty"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlknighttk2000.webp",
+   "pictureSha256": "bf4f6fcdaad2aa3aac7cac096372df31dc72ef62a97bbb390724aa9479ce36a4",
+   "rawSha256": "bb06e7a4397d7f42ff92eb3351edce06d9bf87091771c8cc34c2e902cf5f352a"
+  },
+  "mlknightultralite": {
+   "guideId": "mlknightultralite",
+   "builtIn": false,
+   "gateHead": "Unload the Knight Ultra-Lite first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Prove the bore is empty"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlknightultralite.webp",
+   "pictureSha256": "e07e33590b87ca6cae5911e03d5f43666259146170febc4f1a6b3e92a1d79457",
+   "rawSha256": "5706c9abdc13dcf6a9e69cba98373923c236fe5cc979782a0746313923dc21c8"
+  },
+  "mllymandeerstalker": {
+   "guideId": "mllymandeerstalker",
+   "builtIn": false,
+   "gateHead": "Unload the Lyman Deerstalker first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Deprime before you handle the rifle"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mllymandeerstalker.webp",
+   "pictureSha256": "2b71d4e2f75c2cba68b77eefb81b33745cfbf3688df8c915772a1e7a215059b5",
+   "rawSha256": "6745dc09e3133dcd84076d126c3589c335de62f65d43c00a3f4c10b9784d8105"
+  },
+  "mllymangph": {
+   "guideId": "mllymangph",
+   "builtIn": false,
+   "gateHead": "Unload the Lyman Great Plains Hunter first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Deprime before you handle the rifle"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mllymangph.webp",
+   "pictureSha256": "8d6dce4f6566860f5b47c22a64225717fa7852b661ad48d2e10dcbd9aa2a8c94",
+   "rawSha256": "9b4ad5564fe8ec28bc9eb82ecfc0abcc11503b463d2176c7cd61d04539c39a7f"
+  },
+  "mllymangpr": {
+   "guideId": "mllymangpr",
+   "builtIn": false,
+   "gateHead": "Unload the Lyman Great Plains Rifle first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Deprime before you handle the rifle"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mllymangpr.webp",
+   "pictureSha256": "edcdec6ccca06b9c04bb468ee9c514bf1f32ff1086ea8a1a1443250b646f257b",
+   "rawSha256": "0c8cd054efd6594ad926533f126513acd9cb3fa5736748c642c48143f5f5bc1f"
+  },
+  "mllymantrade": {
+   "guideId": "mllymantrade",
+   "builtIn": false,
+   "gateHead": "Unload the Lyman Trade Rifle first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Deprime before you handle the rifle"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mllymantrade.webp",
+   "pictureSha256": "4a25a2e0b00b80d59e7391c2792106e1ab73ac43bc204a956a18eec9e9158022",
+   "rawSha256": "e5f338be6f7cc73dd8a5351a4ae5d72624fb3499b8a9c3033fd7fddb566c5127"
+  },
+  "mlpedsxsflint": {
+   "guideId": "mlpedsxsflint",
+   "builtIn": false,
+   "gateHead": "Unload the Pedersoli Side-by-side flintlock shotgun first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Both barrels unloaded, both pans empty, muzzles safe"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlpedsxsflint.webp",
+   "pictureSha256": "735fafd90a26cb75e2432b0eaf0e6e53298ba4f9ed8172c3039f2ce88d8753ec",
+   "rawSha256": "9b79f5777ee49225964e554ab351018f478d13d09e50a73dfef97c6bfed8b889"
+  },
+  "mlpedsxsperc": {
+   "guideId": "mlpedsxsperc",
+   "builtIn": false,
+   "gateHead": "Unload the Pedersoli Side-by-side percussion shotgun first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Both barrels unloaded, muzzles safe, before anything moves"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlpedsxsperc.webp",
+   "pictureSha256": "72012f537fc1d869f5072298d3af24f83645febc7d9eb362171e6f9d1c6ef4c7",
+   "rawSha256": "d680d2a19a2651b5d245462ebab13702cddca6334b980ccd18a50b8e64021520"
+  },
+  "mlpiettalemat": {
+   "guideId": "mlpiettalemat",
+   "builtIn": false,
+   "gateHead": "Unload the Pietta LeMat first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Carry it unloaded — it has no safety at all"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlpiettalemat.webp",
+   "pictureSha256": "0534badd3436ce3e93a2d1cbc6e2b6cde8ff104816218f42844abd54f756615d",
+   "rawSha256": "57ee6cb72bd274bea2fbcfca3bece95c62618bc18f447424652985372c0890d6"
+  },
+  "mlpiettastarr": {
+   "guideId": "mlpiettastarr",
+   "builtIn": false,
+   "gateHead": "Unload the Pietta Starr DA 1858 first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Never cock this one by hand"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mlpiettastarr.webp",
+   "pictureSha256": "e4d5294a243217a9d97331e7de18a3f94702de065df16fbf2fe97bc00984e31f",
+   "rawSha256": "e0dc97f567d2d319c3858757d62dafaeaa2bbdc0fe9465bd8f059da3b216b664"
+  },
+  "mltcencore": {
+   "guideId": "mltcencore",
+   "builtIn": false,
+   "gateHead": "Unload the Thompson/Center Encore / Pro Hunter first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — pull up and back on the trigger guard spur and let the barrel fall open.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Check this manual covers your Encore before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltcencore.webp",
+   "pictureSha256": "564bf42fcf2df360c439071708b6cdabd437e7de023975dc57013ba55eb7433e",
+   "rawSha256": "03c316b21e213ad83ec408c4c2f32c779f942925e62883072976dc445ae1b6ca"
+  },
+  "mltchawken": {
+   "guideId": "mltchawken",
+   "builtIn": false,
+   "gateHead": "Unload the Thompson/Center Hawken first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Drop the ramrod down the bore to check for a charge"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltchawken.webp",
+   "pictureSha256": "7e493123133bb71f4b4011e3eeb7aeadefb87f96163d3a86b0a3d9bdd713cb22",
+   "rawSha256": "1ba5ce07f8a1a73ffa740ab95755e5fd6549ce4c3cccf10de40d61f6f9374239"
+  },
+  "mltchawkenfl": {
+   "guideId": "mltchawkenfl",
+   "builtIn": false,
+   "gateHead": "Unload the Thompson/Center Hawken Flintlock first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Drop the ramrod down the bore to check for a charge"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltchawkenfl.webp",
+   "pictureSha256": "bcf6a22fc3635019a681b58d371467eafe7508f70527c402aa8c44d0fdc2eff7",
+   "rawSha256": "c4d1978a6f50d750e809ecadad40f496744c26be4921ba84bfd0ec2551790b5e"
+  },
+  "mltcimpact": {
+   "guideId": "mltcimpact",
+   "builtIn": false,
+   "gateHead": "Unload the Thompson/Center Impact! first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — pull rearward on the hood ears and tip the barrel down.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Confirm the rifle is unprimed and uncharged"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltcimpact.webp",
+   "pictureSha256": "5829c00f68bc088f7d05e8a1fcbc5b8087e2de68679d04793504cd4c51071e68",
+   "rawSha256": "6da5a4064afac14e1c932108c95f16810e300f6d8722cc27e290b55b07a3fb60"
+  },
+  "mltcnwexplorer": {
+   "guideId": "mltcnwexplorer",
+   "builtIn": false,
+   "gateHead": "Unload the Thompson/Center Northwest Explorer first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Confirm the rifle is unprimed and uncharged"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltcnwexplorer.webp",
+   "pictureSha256": "60cb24c6fded3db14a0e9ebe93615b967f05d3c6760c8fb57bfeb509528c9780",
+   "rawSha256": "6e74cdfefbc6028e8b77f3d9d7ec367c1b29f25f67bb556a536924f2ff1a427b"
+  },
+  "mltcomega": {
+   "guideId": "mltcomega",
+   "builtIn": false,
+   "gateHead": "Unload the Thompson/Center Omega first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 12",
+    "phase": "Clear",
+    "title": "Confirm the rifle is unprimed and uncharged"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltcomega.webp",
+   "pictureSha256": "d25babf56648478d186006eba32491930d91e6a2aac2cf91837bf09576c1a806",
+   "rawSha256": "0a29bab10f712f5bd73d047701869d21e3c5a6e196f27ad7dd3f0547167b3565"
+  },
+  "mltctriumph": {
+   "guideId": "mltctriumph",
+   "builtIn": false,
+   "gateHead": "Unload the Thompson/Center Triumph first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — tip the trigger guard down and forward, then tip the barrel open.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Confirm the rifle is unprimed and uncharged"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltctriumph.webp",
+   "pictureSha256": "0cc6a6970e3fd0ea5e5bf8929a0760cc95a4e5ca95dcc9000af9082b16a862b3",
+   "rawSha256": "dfa859dfcf64fd837133e9acc87c9b1f456a074f5155fd6a950338013a3f69d4"
+  },
+  "mltrad1853enfield": {
+   "guideId": "mltrad1853enfield",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions 1853 Enfield first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Treat it as loaded before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltrad1853enfield.webp",
+   "pictureSha256": "acf7c41a2d929d402aabb2c9939d906bf419792fd8d0e11f29dbfe0e34e64876",
+   "rawSha256": "00352fd6b53e124bd2a8b2f9973a261656c4904ad9150843b396ed0d5148bc27"
+  },
+  "mltradbuckstalkerxt": {
+   "guideId": "mltradbuckstalkerxt",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions Buckstalker XT first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — depress the barrel catch lever and open the rifle.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Treat it as loaded"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltradbuckstalkerxt.webp",
+   "pictureSha256": "1445c0b271d24e8b51b6ef914f71eeba1a0471218ae4cc16a44ea54c516839ce",
+   "rawSha256": "16b7a96a2583447dcf560eddc511a8eadf932f6aa855f449de248536201120ac"
+  },
+  "mltraddeerhunter": {
+   "guideId": "mltraddeerhunter",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions Deerhunter first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Treat it as loaded before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltraddeerhunter.webp",
+   "pictureSha256": "6b0a2b5772e5c11337ea757dffcefeff491c1fc3399766c1b4401b0a5c8b3942",
+   "rawSha256": "4dbc5547ce6f57cb9dec50273a99b9da04256b5c739270493f534eef330a9a89"
+  },
+  "mltraddeerhunterfl": {
+   "guideId": "mltraddeerhunterfl",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions Deerhunter Flintlock first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 15",
+    "phase": "Clear",
+    "title": "Treat it as loaded before anything else"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltraddeerhunterfl.webp",
+   "pictureSha256": "ceb1407fb82721a51348a70febf568dbb62ff06869ad913539725bbd4562adab",
+   "rawSha256": "0d4095cde148a1a5c8aa45109c1bddb1dd07578304223c335c722e69d2c28381"
+  },
+  "mltradnitrobolt": {
+   "guideId": "mltradnitrobolt",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions NitroBolt first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Treat it as loaded"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltradnitrobolt.webp",
+   "pictureSha256": "958e3ce036181ab75ca7c63010bfb058b50c066cc8b39a63be331261d142a175",
+   "rawSha256": "d289522b9101c8fa2982c9856e94cd8af0784fbd89764ee342660b774a036d6a"
+  },
+  "mltradnitrofire": {
+   "guideId": "mltradnitrofire",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions NitroFire first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — depress the barrel catch lever and open the action.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Treat it as loaded"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltradnitrofire.webp",
+   "pictureSha256": "1eff1ccefd0d2925521a8e80f74be35031857854f15ec686e892bfbac620ab94",
+   "rawSha256": "0a2d8e32ec1693ceefd037855eff688f71b794e1fef4cef06c4d3e6d52db8ae4"
+  },
+  "mltradpapellet": {
+   "guideId": "mltradpapellet",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions PA Pellet Ultralight first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 14",
+    "phase": "Clear",
+    "title": "Muzzle up and downrange, nothing over it"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltradpapellet.webp",
+   "pictureSha256": "825237a9e4d406ea30ff16798b65733b3aecab0777ac9a4b25c8c4674d8168a9",
+   "rawSha256": "3fb7d8b7c914d4015a7bc337d0f8d1a1fc5e385c387e10b9b267c8ea7be8b6a4"
+  },
+  "mltradpursuitxt": {
+   "guideId": "mltradpursuitxt",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions Pursuit XT first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — depress the barrel catch lever and open the rifle.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Treat it as loaded"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltradpursuitxt.webp",
+   "pictureSha256": "80226bb15c2596465a77c2bcb01838b9149cc6e05cf8622ca4bfd30087e33406",
+   "rawSha256": "da9b3e28ca8e7784463443357ba8e5546a6e2bdb47e457ddf659141256b6a205"
+  },
+  "mltradshedhorn": {
+   "guideId": "mltradshedhorn",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions ShedHorn first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 18",
+    "phase": "Clear",
+    "title": "Hammer at half cock, and treat it as loaded"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltradshedhorn.webp",
+   "pictureSha256": "fd6fb81b790560f874922d8d1a5bb33ffeb4614341e23825119062cb2da4515f",
+   "rawSha256": "d5dea6f251295a73a64834199fd87bf58d03d10997553b69146a6b1458bfb4bf"
+  },
+  "mltradvortek": {
+   "guideId": "mltradvortek",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions Vortek StrikerFire first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — press the barrel catch lever and open the action.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 9",
+    "phase": "Clear",
+    "title": "Confirm nothing live is present"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltradvortek.webp",
+   "pictureSha256": "86c117dfcdb4f169a07560f5af2990ccab00a116c44b2c1d7ad64788dd8f79e5",
+   "rawSha256": "e12e441076102545ace6f44a1827e9298c50fbfd3898c516ff5e6a252886da4c"
+  },
+  "mltradvortekldr": {
+   "guideId": "mltradvortekldr",
+   "builtIn": false,
+   "gateHead": "Unload the Traditions Vortek StrikerFire LDR first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "1. Keep the muzzle pointed in a safe direction, finger off the trigger.",
+     "s": ""
+    },
+    {
+     "t": "2. Open the action — press the barrel catch lever and open the action.",
+     "s": ""
+    },
+    {
+     "t": "3. Look into the breech. Confirm no primer is seated, and remove it if one is.",
+     "s": ""
+    },
+    {
+     "t": "4. Leave the action open until this guide tells you to close it.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Nothing live on the bench"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mltradvortekldr.webp",
+   "pictureSha256": "1353794d41dc41262f645e9bbf3260d737aeb71122faf92723fd8fc35a983385",
+   "rawSha256": "3357f715303e0d7004c6fea0bb103a5e0de43444f4a25929d69a1da7b202f69c"
+  },
+  "mluberti1847": {
+   "guideId": "mluberti1847",
+   "builtIn": false,
+   "gateHead": "Unload the Uberti 1847 Walker first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Empty confirmed and all six nipples bare"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mluberti1847.webp",
+   "pictureSha256": "68674e626679b747cbba7c63b5c975e428072aadffed857e6e755fde48f15e0e",
+   "rawSha256": "e771621a1a134a01f04711a657533ecc6c71d965978e244efff6fddb81974828"
+  },
+  "mluberti1851": {
+   "guideId": "mluberti1851",
+   "builtIn": false,
+   "gateHead": "Unload the Uberti 1851 Navy first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Unloaded confirmed and every nipple checked for a cap"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mluberti1851.webp",
+   "pictureSha256": "23e7d674d654ac1e741fdbbfb3c041f85455ee780a31e375d217031ee7751493",
+   "rawSha256": "7d818ae66be94563585e4a54bd32534956005a24d4bcd59bbef9900b871216fe"
+  },
+  "mluberti1858": {
+   "guideId": "mluberti1858",
+   "builtIn": false,
+   "gateHead": "Unload the Uberti 1858 New Army first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 10",
+    "phase": "Clear",
+    "title": "Empty confirmed, every nipple checked"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mluberti1858.webp",
+   "pictureSha256": "a3a5ffddebc6a670f13758666aa94d9f745085f763815cab5186e2765ebf4796",
+   "rawSha256": "e08f5e611514b4529c835647142ef409881045c1301e3ed44321ca23e0e1ff79"
+  },
+  "mluberti1860": {
+   "guideId": "mluberti1860",
+   "builtIn": false,
+   "gateHead": "Unload the Uberti 1860 Army first.",
+   "gate": [
+    {
+     "t": "Is there a charge in the bore? Check with the ramrod against its empty-bore mark.",
+     "s": "If it is loaded, clear it the way your rifle's manual says before going on."
+    },
+    {
+     "t": "Take the cap, primer or priming off, and keep the muzzle pointed in a safe direction.",
+     "s": "No powder, caps or primers on your bench."
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 11",
+    "phase": "Clear",
+    "title": "Prove it empty, then clear the nipples"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/mluberti1860.webp",
+   "pictureSha256": "6409f85504d27e8e07f32580fd8e9fcd9089842524370b6af84960ba77f8cba1",
+   "rawSha256": "c3eec8046483efff1c79f5024a3e8e026d1ab92b74d472e189a675c176457bed"
   }
  },
  "_doc": "Written by guidegen/guide-shots.mjs: what the built app page showed for each guide page row (gate heading and lines, the first step on screen) and the picture taken of it. The pages copy the gate from here; checks/guide-pages.mjs holds them to it.",
@@ -19829,7 +24457,7 @@
  "storeTreeIndexSha256": "5a5fc2eea32918f0a20af53516b2de646649c8449704faf9b742c0c350d849cb",
  "libCommit": "73108d06094a6b9fd2d427ee977723e6a261ea3a",
  "shelf": 83,
- "at": "2026-12-12T15:34:25.856Z",
+ "at": "2026-12-12T16:55:50.967Z",
  "refused": {
   "taurusgx2": {
    "times": 2,
