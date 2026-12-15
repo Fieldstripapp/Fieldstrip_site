@@ -220,11 +220,8 @@ ok('source', capture.appCommit === APPC && capture.libCommit === LIBC, 'the late
 // (2026-12-15, fixed-gun-pages section 3) each picture names the app, store tree and library it was taken of, on its own row. A
 // row some page live at LIVE_AT showed keeps the record it had there, byte for byte (the three per-row fields aside, which must
 // then be LIVE_AT's run-wide record); every other shown row was taken of the app the pages are built from (7677669f for this
-// order), of the same library, and carries guide-shots' proof that the screen walked the row's own published guide.
-const capAtLive = JSON.parse(git(SITE, ['show', LIVE_AT + ':guidegen/guide-capture.json']));
-const liveShown = new Set(git(SITE, ['grep', '-h', '-o', 'name="fieldstrip-source" content="[^"]*"', LIVE_AT, '--', 'guides/*/index.html']).split(/\r?\n/).filter(Boolean)
-  .map(l => srcOf('<meta ' + l + '>')).filter(s => s && s.row).map(s => s.row));
-note(`rows shown by the pages live at ${LIVE_AT}: ${liveShown.size}`);
+// order), of the same library, and carries guide-shots' proof that the screen walked the row's own published guide (the
+// live record and the rows it showed are read just after LIVE_AT below; the legs use them under "picture").
 // expected set, derived here independently from the order's words (guide-pages-all-2026-12-12 section 2), not with the
 // generator's code: the gun pages live at LIVE_AT (1168f2f since 2026-12-15) stay; then every row with a published guide by the house ranking, no cap
 // per family, maker or kind, skipping a row whose three shown step bodies are word for word a chosen page's (an exact twin), a
@@ -243,6 +240,10 @@ const pairs = nm => { const n = sq(nm); const a = CAT.filter(c => String(c.al ||
 // guide-pages-all order put live); a row that comes back is judged against all of them. 6b07512 is still checked below: no page
 // live there is gone.
 const LIVE_AT = '1168f2f', LIVE_250 = '6b07512';
+const capAtLive = JSON.parse(git(SITE, ['show', LIVE_AT + ':guidegen/guide-capture.json']));
+const liveShown = new Set(git(SITE, ['grep', '-h', '-o', 'name="fieldstrip-source" content="[^"]*"', LIVE_AT, '--', 'guides/*/index.html']).split(/\r?\n/).filter(Boolean)
+  .map(l => srcOf('<meta ' + l + '>')).filter(s => s && s.row).map(s => s.row));
+note(`rows shown by the pages live at ${LIVE_AT}: ${liveShown.size}`);
 const KIND_N = { Pistols: 0, Rifles: 0, Shotguns: 0, Revolvers: 0, Suppressors: 0, Muzzleloaders: 0 };   // the kinds, in the index's order
 const STAGE = (idxSrc && idxSrc.stage) || {};
 const LIMIT = STAGE.stage === 'all' ? Infinity : Number(STAGE.newGunPages);
