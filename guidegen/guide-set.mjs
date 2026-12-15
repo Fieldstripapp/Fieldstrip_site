@@ -73,12 +73,18 @@ export function pairsOf(name, catalog) {
 // published guide is taken in the house ranking, best first (the caps per family, maker and kind are off), unless:
 //   - its three shown step bodies are word for word those of a gun page already chosen, live or earlier in the ranking
 //     (an exact twin);
-//   - its picture was refused twice (guide-capture.json "refused": the five refused on 2026-12-11 stay there), or this
+//   - it is on guide-capture.json's "refused" list (its picture refused twice; since 2026-12-15 the rows the app 1.0.4 fixed are
+//     off it and only Gewehr 88 is on it, held off the public site with its reason written beside it), or this
 //     generator cannot draw its guide (a Clean-phase step among its first three);
 //   - its address is already another page's.
 // Go live in stages (section 1): a stage is the first `limit` new gun pages in that order, so each stage is the one before it
 // plus the next rows by rank, and nothing a stage put live moves in the next. `limit` null = every row (the last stage).
-export const LIVE_BASE = '6b07512';
+// (2026-12-15, Darren's order fixed-gun-pages-2026-12-15) the live base is now 1168f2f, the 1,042 gun pages that order put
+// live: they are all taken first, at their addresses, so a row that comes back (the wrong-guide rows the app 1.0.4 fixed) is
+// judged against every live page and can never make a live page its twin. The Popular guides stay worked out over the gun
+// pages live at POPULAR_BASE (6b07512, where the twelve went live), so the home page cannot move.
+export const LIVE_BASE = '1168f2f';
+export const POPULAR_BASE = '6b07512';
 export const NEW_FAMILY_MIN = 4;
 export const KINDS = ['Pistols', 'Rifles', 'Shotguns', 'Revolvers', 'Suppressors', 'Muzzleloaders'];
 export const STAGE_SIZE = 300;
@@ -102,8 +108,10 @@ export function famMembersOfKey(page, key) {
   return key.startsWith('guide:') ? Object.entries(gf).filter(([, g]) => 'guide:' + g === key).map(([fm]) => fm) : [key.slice(3)];
 }
 
-// the gun pages live at LIVE_BASE, from their own stamps
-export function liveGunRows(site, base = LIVE_BASE) {
+// every guide page live at `base`, from its own stamp: { slug, row, kind }
+const stampCache = new Map();
+export function liveStamps(site, base = LIVE_BASE) {
+  const k = site + '@' + base; if (stampCache.has(k)) return stampCache.get(k);
   const names = git(site, ['ls-tree', '-d', '--name-only', base + ':guides']).split(/\r?\n/).filter(Boolean);
   const out = [];
   for (const n of names) {
@@ -111,10 +119,12 @@ export function liveGunRows(site, base = LIVE_BASE) {
     const m = html.match(/<meta name="fieldstrip-source" content="([^"]*)">/);
     if (!m) throw new Error('live page guides/' + n + '/ at ' + base + ' has no stamp');
     const st = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
-    if (st.kind === 'gun') out.push({ slug: n, row: st.row });
+    out.push({ slug: n, row: st.row, kind: st.kind });
   }
-  return out;
+  stampCache.set(k, out); return out;
 }
+// the gun pages live at LIVE_BASE, from their own stamps
+export const liveGunRows = (site, base = LIVE_BASE) => liveStamps(site, base).filter(s => s.kind === 'gun').map(s => ({ slug: s.slug, row: s.row }));
 
 export function chooseGuns(src, { site, refused = new Set(), H, limit = null }) {
   const { catalog, index } = src;
@@ -141,7 +151,8 @@ export function chooseGuns(src, { site, refused = new Set(), H, limit = null }) 
     const c = byId.get(l.row);
     if (!c) throw new Error('live gun page /guides/' + l.slug + '/ shows row ' + l.row + ', which the catalog no longer has');
     if (!published(c)) throw new Error('live gun page /guides/' + l.slug + '/ shows row ' + l.row + ', which has no published guide now');
-    if (slugOf(name(c)) !== l.slug) throw new Error('live gun page /guides/' + l.slug + '/ would move to /guides/' + slugOf(name(c)) + '/');
+    // a live page keeps its address: the short one, or (2026-12-12) the bracket-words one of a row in a pair
+    if (slugOf(name(c)) !== l.slug && fullSlugOf(name(c)) !== l.slug) throw new Error('live gun page /guides/' + l.slug + '/ is neither ' + slugOf(name(c)) + ' nor ' + fullSlugOf(name(c)) + ' for its row');
     take(c, 'live before this order');
   }
   const liveIds = new Set(live.map(l => l.row));
@@ -149,7 +160,7 @@ export function chooseGuns(src, { site, refused = new Set(), H, limit = null }) 
   const cand = catalog.filter(c => published(c) && !liveIds.has(c.i)).sort(byRank);
   const open = [];
   for (const c of cand) {
-    if (refused.has(c.i)) { skipped.push({ row: c, kind: 'refused', why: 'its picture was refused twice' }); continue; }
+    if (refused.has(c.i)) { skipped.push({ row: c, kind: 'refused', why: (refused.get && refused.get(c.i)) || 'its picture was refused twice' }); continue; }
     const u = undrawable(src.guide(lrow.get(c.i).guideId), H);
     if (u) { skipped.push({ row: c, kind: 'undrawable', why: 'this generator cannot draw its guide: ' + u }); continue; }
     open.push(c);
@@ -172,7 +183,10 @@ export function chooseGuns(src, { site, refused = new Set(), H, limit = null }) 
   }
   // good rows left for the next stage: not chosen, drawable, picture not refused, and not a twin of the set so far
   const left = rest.filter(c => !bodyKey.has(keyOf(c))).sort(byRank);
-  return { chosen: chosen.sort(byRank), why, skipped, left, famKey, cnt, liveIds, limit, slug };
+  const popularIds = new Set(liveGunRows(site, POPULAR_BASE).map(l => l.row));
+  // every row some page live at LIVE_BASE shows (gun, family and issued-name pages): its picture predates this run
+  const liveShown = new Set(liveStamps(site).map(s => s.row).filter(Boolean));
+  return { chosen: chosen.sort(byRank), why, skipped, left, famKey, cnt, liveIds, liveShown, popularIds, limit, slug };
 }
 
 export function buildSet(src, { site, refused = new Set(), limit = null } = {}) {
@@ -253,4 +267,5 @@ export function buildSet(src, { site, refused = new Set(), limit = null } = {}) 
 
 // the rows whose picture guide-shots.mjs refused twice (guide-capture.json "refused": { row: { times, why, at } }); such a row
 // gets no page in this batch (Darren's order guide-pages-250-2026-12-11, section 5)
-export const refusedRows = cap => new Set(Object.entries(cap.refused || {}).filter(([, r]) => r.times >= 2).map(([id]) => id));
+// (2026-12-15) a Map row -> the reason written beside it (Gewehr 88: held off the public site, fixed-gun-pages-2026-12-15)
+export const refusedRows = cap => new Map(Object.entries(cap.refused || {}).filter(([, r]) => r.times >= 2).map(([id, r]) => [id, r.why]));

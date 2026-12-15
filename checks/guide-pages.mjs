@@ -10,15 +10,17 @@
 // citeShow/fsWhoShow/fsProhibits cut out of the app page at the commit each page names, and the order's fixed lines are
 // typed here a second time, from the order, on purpose.
 // Legs (each line names its leg; a red line is "FAIL <leg>: …"):
-//   set       the pages on disk are exactly the derived set (2026-12-12, guide-pages-all: the 250 gun pages live at 6b07512,
+//   set       the pages on disk are exactly the derived set (2026-12-12, guide-pages-all; since 2026-12-15 the gun pages live at 1168f2f,
 //             then every row with a published guide by the house ranking, no caps, skipping an exact twin, a row refused twice
 //             and a guide the pages cannot draw, up to the stage the index's stamp names; the six families + any catalog
 //             family code with 4+ gun pages whose code is the catalog's or the guide's own word; issued names on their rows);
 //             no extra page, none missing; each names a shelf row that HAS a published guide; and no page that is live
-//             (on origin/main) or was live at 6b07512 is gone or moved
+//             (on origin/main) or was live at 6b07512 or 1168f2f is gone or moved
 //   lookalike no two gun pages show word for word the same three step bodies (two pages live before the order are left be)
 //   (caps     retired 2026-12-12 with the rule: guide-pages-all takes the caps per family, maker and kind off)
-//   picture   every page shows its row's picture, the file is there, and it is the one guide-shots.mjs recorded for that guide
+//   picture   every page shows its row's picture, the file is there, and it is the one guide-shots.mjs recorded for that guide;
+//             (2026-12-15) a row shown live at 1168f2f keeps its record from there, any other was taken of the pages' app and library
+//             and carries the proof that the screen walked the row's own published guide (no Best Practices or pattern stand-in)
 //   source    each page's hidden source names shelf/guide/row/commits, the shelf version at that commit, and the guide id the
 //             shelf routes the row to
 //   words     heading, twin/family line, straight answer (step count), free line, gate (= capture), intro, the three steps
@@ -149,11 +151,24 @@ const PLANTS = {
   lookalike: { red: ['lookalike'], line: /^FAIL lookalike: guides\/glock-20\/index\.html: .*\(they are guides\/glock-17\/index\.html's\)/m,
     go: () => overlay.set('guides/glock-20/index.html', read('guides/glock-17/index.html').replace(/&quot;guide&quot;:&quot;glock17&quot;,&quot;row&quot;:&quot;glock17&quot;/, '&quot;guide&quot;:&quot;glock20&quot;,&quot;row&quot;:&quot;glock20&quot;')) },
   // (2026-12-12) the family-cap plant (overcap) and the maker cap are retired with their rule: guide-pages-all takes the caps off.
-  // A row refused twice getting a page: the Taurus GX2 (refused on 2026-12-11, Darren: "just skip them"), its page made from the
-  // Glock 19's with its own row, guide and picture address, the picture file standing in
-  refusedpage: { red: ['set', 'picture'], line: /^FAIL picture: guides\/taurus-gx2\/index\.html: its row is not recorded as refused/m,
-    go: () => { const gid = LROW_PLANT().get('taurusgx2').guideId; overlay.set('assets/guides/taurusgx2.webp', readFileSync(join(SITE, 'assets/guides/g19.webp')));
-      overlay.set('guides/taurus-gx2/index.html', read('guides/glock-19/index.html').replace(/&quot;guide&quot;:&quot;[^&]*&quot;,&quot;row&quot;:&quot;g19&quot;/, `&quot;guide&quot;:&quot;${gid}&quot;,&quot;row&quot;:&quot;taurusgx2&quot;`).replace('<img src="/assets/guides/g19.webp"', '<img src="/assets/guides/taurusgx2.webp"')); } },
+  // A refused row getting a page. (2026-12-15, Darren's order fixed-gun-pages-2026-12-15 section 4: "The plant 'a refused row getting
+  // a page' now uses Gewehr 88") It was the Taurus GX2, which that order gives a page; now the Gewehr 88, the one row left on the
+  // refused list (held off the public site: its guide quotes a military manual). Its page is made from the Glock 19's with its own
+  // row, guide and picture address, the picture file standing in
+  refusedpage: { red: ['set', 'picture'], line: /^FAIL picture: guides\/various-gewehr-88\/index\.html: its row is not recorded as refused/m,
+    go: () => { const gid = LROW_PLANT().get('gewehr88').guideId; overlay.set('assets/guides/gewehr88.webp', readFileSync(join(SITE, 'assets/guides/g19.webp')));
+      overlay.set('guides/various-gewehr-88/index.html', read('guides/glock-19/index.html').replace(/&quot;guide&quot;:&quot;[^&]*&quot;,&quot;row&quot;:&quot;g19&quot;/, `&quot;guide&quot;:&quot;${gid}&quot;,&quot;row&quot;:&quot;gewehr88&quot;`).replace('<img src="/assets/guides/g19.webp"', '<img src="/assets/guides/gewehr88.webp"')); } },
+  // (2026-12-15, fixed-gun-pages section 3) a new page whose picture carries no proof that the screen showed the row's own published
+  // guide (the proof taken off the Taurus GX2's capture record, as a picture of a stand-in would have none)
+  standin: { red: ['picture'], line: /^FAIL picture: guides\/taurus-gx2\/index\.html: its picture carries the proof that the screen walked the row's own published guide/m,
+    go: () => { const c = JSON.parse(read('guidegen/guide-capture.json')); delete c.rows.taurusgx2.proof; overlay.set('guidegen/guide-capture.json', JSON.stringify(c, null, 1) + '\n'); } },
+  // (2026-12-15) a new page's picture taken of another app build (the Rost Martin RM1C's record naming 1.0.3's app, 7fb0f056, whose
+  // store tree opened the stand-in)
+  oldapp: { red: ['picture'], line: /^FAIL picture: guides\/rost-martin-rm1c\/index\.html: its picture is new since 1168f2f and was taken of app 7677669f/m,
+    go: () => { const c = JSON.parse(read('guidegen/guide-capture.json')); c.rows.rostmartinrm1c.appCommit = '7fb0f0561b509f44b10f81ff9cc52b6938f73846'; overlay.set('guidegen/guide-capture.json', JSON.stringify(c, null, 1) + '\n'); } },
+  // (2026-12-15) a live page's picture record changed (the Glock 19's picture hash): a live row keeps what it had at 1168f2f
+  liverec: { red: ['picture'], line: /^FAIL picture: guides\/glock-19\/index\.html: its row's picture record is the one it had at 1168f2f/m,
+    go: () => { const c = JSON.parse(read('guidegen/guide-capture.json')); c.rows.g19.rawSha256 = '0'.repeat(64); overlay.set('guidegen/guide-capture.json', JSON.stringify(c, null, 1) + '\n'); } },
   // the index over its weight: 310 KB more of it
   idxheavy: { red: ['render'], line: /^FAIL render: guides\/index\.html: the file is \d+\.\d KB/m,
     go: () => edit('guides/index.html', '</main>', '<!-- ' + 'x'.repeat(310 * 1024) + ' -->\n</main>') },
@@ -201,9 +216,17 @@ const APPC = idxSrc.app, LIBC = idxSrc.lib;
 const CAT = catalogAt(APPC), IDX = indexAt(LIBC), LROW = new Map(IDX.rows.map(r => [r.id, r]));
 const pub = c => { const r = LROW.get(c.i); return !!(r && r.guide === true && r.guideId); };
 note(`sources: app ${APPC.slice(0, 8)}, library ${LIBC.slice(0, 8)} (shelf v${IDX.version}), capture of app ${String(capture.appCommit).slice(0, 8)}`);
-ok('source', capture.appCommit === APPC && capture.libCommit === LIBC, 'the capture was taken of the same app and shelf the pages were built from');
+ok('source', capture.appCommit === APPC && capture.libCommit === LIBC, 'the latest capture run was of the same app and shelf the pages were built from');
+// (2026-12-15, fixed-gun-pages section 3) each picture names the app, store tree and library it was taken of, on its own row. A
+// row some page live at LIVE_AT showed keeps the record it had there, byte for byte (the three per-row fields aside, which must
+// then be LIVE_AT's run-wide record); every other shown row was taken of the app the pages are built from (7677669f for this
+// order), of the same library, and carries guide-shots' proof that the screen walked the row's own published guide.
+const capAtLive = JSON.parse(git(SITE, ['show', LIVE_AT + ':guidegen/guide-capture.json']));
+const liveShown = new Set(git(SITE, ['grep', '-h', '-o', 'name="fieldstrip-source" content="[^"]*"', LIVE_AT, '--', 'guides/*/index.html']).split(/\r?\n/).filter(Boolean)
+  .map(l => srcOf('<meta ' + l + '>')).filter(s => s && s.row).map(s => s.row));
+note(`rows shown by the pages live at ${LIVE_AT}: ${liveShown.size}`);
 // expected set, derived here independently from the order's words (guide-pages-all-2026-12-12 section 2), not with the
-// generator's code: the gun pages live at 6b07512 stay; then every row with a published guide by the house ranking, no cap
+// generator's code: the gun pages live at LIVE_AT (1168f2f since 2026-12-15) stay; then every row with a published guide by the house ranking, no cap
 // per family, maker or kind, skipping a row whose three shown step bodies are word for word a chosen page's (an exact twin), a
 // row whose picture was refused twice, and a row whose guide the pages cannot draw (a phase other than Clear, Strip, Clean,
 // Inspect, Reassemble; a non-field-strip step among the first three; markup in its text); in stages (section 1): the first
@@ -216,7 +239,10 @@ const SIX = Object.keys(FAM);
 const slug = s => String(s).toLowerCase().replace(/\s*\([^)]*\)/g, '').replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const NAMES = ['M4', 'M4A1', 'M4 Carbine', 'M16', 'M16A2', 'M16A4', 'M7', 'XM7', 'M9', 'M1014', 'M110', 'Mk 16', 'Mk 17', 'M17', 'M18', 'M14', 'M590A1', 'M107', 'M45', 'M27', 'M27 IAR', 'M24', 'M40', 'Mk 25', 'MK25', 'M249', 'M240', 'M250', 'M11'];
 const pairs = nm => { const n = sq(nm); const a = CAT.filter(c => String(c.al || '').split(' / ').some(x => sq(x) === n)); return a.length ? a : CAT.filter(c => sq(c.md) === n); };
-const LIVE_AT = '6b07512';
+// (2026-12-15, Darren's order fixed-gun-pages-2026-12-15) the gun pages kept first are those live at 1168f2f (the 1,042 the
+// guide-pages-all order put live); a row that comes back is judged against all of them. 6b07512 is still checked below: no page
+// live there is gone.
+const LIVE_AT = '1168f2f', LIVE_250 = '6b07512';
 const KIND_N = { Pistols: 0, Rifles: 0, Shotguns: 0, Revolvers: 0, Suppressors: 0, Muzzleloaders: 0 };   // the kinds, in the index's order
 const STAGE = (idxSrc && idxSrc.stage) || {};
 const LIMIT = STAGE.stage === 'all' ? Infinity : Number(STAGE.newGunPages);
@@ -239,7 +265,7 @@ const gunSlug = new Map();   // row -> its page's address
 const fullSlug = s => String(s).toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const shortCount = {}; for (const c of CAT) if (pub(c)) shortCount[slug(c.mk + ' ' + c.md)] = (shortCount[slug(c.mk + ' ' + c.md)] || 0) + 1;
 const takeGun = (c, s) => { expGuns.push(c); have.kind[c.gp] = (have.kind[c.gp] || 0) + 1; have.fam[famKey(c)] = (have.fam[famKey(c)] || 0) + 1; have.mk[c.mk] = (have.mk[c.mk] || 0) + 1; words.add(bodyWords(guideOf(c))); taken.add(s); gunSlug.set(c.i, s); };
-for (const l of liveRows) { const c = CAT.find(x => x.i === l.s.row); ok('set', c && pub(c) && slug(c.mk + ' ' + c.md) === l.n, `live gun page /guides/${l.n}/ (row ${l.s.row}) keeps its address with a published guide`); if (c) takeGun(c, l.n); }
+for (const l of liveRows) { const c = CAT.find(x => x.i === l.s.row); ok('set', c && pub(c) && (slug(c.mk + ' ' + c.md) === l.n || fullSlug(c.mk + ' ' + c.md) === l.n), `live gun page /guides/${l.n}/ (row ${l.s.row}) keeps its address with a published guide`); if (c) takeGun(c, l.n); }
 const keep = new Set(expGuns.map(c => c.i)), reservedSlugs = new Set([...SIX, ...NAMES.map(slug)]);
 const liveTaken = new Set(taken);
 const newSlug = c => { const s = slug(c.mk + ' ' + c.md); return shortCount[s] > 1 || reservedSlugs.has(s) || liveTaken.has(s) ? fullSlug(c.mk + ' ' + c.md) : s; };
@@ -252,11 +278,11 @@ for (const c of CAT.filter(x => pub(x) && !keep.has(x.i)).sort(rank)) {
   takeGun(c, s); added++;
 }
 note(`gun pages the order's rules give at stage ${STAGE.stage}: ${expGuns.length} (${Object.keys(KIND_N).map(k => k + ' ' + (have.kind[k] || 0)).join(', ')}); live kept ${liveRows.length}; new ${added}; twins skipped ${twinsSkipped}; refused twice ${refusedTwice.size}; rows after the stage ${leftOver}`);
-// (2026-12-12) nothing live is removed or renamed: every page live now (origin/main) and every page live at 6b07512 is on disk
+// (2026-12-12) nothing live is removed or renamed: every page live now (origin/main) and every page live at 6b07512 or 1168f2f is on disk
 {
   const dirsAt = ref => git(SITE, ['ls-tree', '-d', '--name-only', ref + ':guides']).split(/\r?\n/).filter(Boolean);
   const onDisk = new Set(listGuides());
-  for (const ref of [LIVE_AT, 'origin/main']) { const ds = dirsAt(ref); const gone = ds.filter(d => !onDisk.has(d)); ok('set', !gone.length, `every one of the ${ds.length} pages at ${ref} is still there at its address (${gone.join(', ') || 'none gone'})`); }
+  for (const ref of [LIVE_250, LIVE_AT, 'origin/main']) { const ds = dirsAt(ref); const gone = ds.filter(d => !onDisk.has(d)); ok('set', !gone.length, `every one of the ${ds.length} pages at ${ref} is still there at its address (${gone.join(', ') || 'none gone'})`); }
 }
 // family pages: the six, and (2026-12-11) any other catalog family code with 4+ gun pages outside the six whose code is itself a
 // word the catalog (a row's maker, model or category) or the shown guide's text uses for those guns; its name is that code
@@ -308,6 +334,19 @@ const kinds = {}; for (const e of expect.values()) kinds[e.kind] = (kinds[e.kind
     ok('picture', rec && rec.picture === want && rec.guideId === s.guide && !overlay.has(want) && createHash('sha256').update(readFileSync(join(SITE, want))).digest('hex') === rec.pictureSha256,
       `${p.path}: its picture is the one guide-shots.mjs took of guide ${s.guide} (sha256 as recorded)`);
     ok('picture', !(capture.refused || {})[s.row], `${p.path}: its row is not recorded as refused`);
+    if (!rec) continue;
+    if (liveShown.has(s.row)) {
+      const strip = r => { const { appCommit, storeTreeIndexSha256, libCommit, ...rest } = r || {}; return JSON.stringify(rest); };
+      const was = (capAtLive.rows || {})[s.row];
+      ok('picture', was && strip(was) === strip(rec) && rec.appCommit === capAtLive.appCommit && rec.storeTreeIndexSha256 === capAtLive.storeTreeIndexSha256 && rec.libCommit === capAtLive.libCommit,
+        `${p.path}: its row's picture record is the one it had at ${LIVE_AT} (taken of app ${String(capAtLive.appCommit).slice(0, 8)}), unchanged`);
+    } else {
+      ok('picture', rec.appCommit === APPC && rec.libCommit === LIBC && /^[0-9a-f]{64}$/.test(rec.storeTreeIndexSha256 || ''),
+        `${p.path}: its picture is new since ${LIVE_AT} and was taken of app ${APPC.slice(0, 8)} and library ${LIBC.slice(0, 8)} (record: app ${String(rec.appCommit).slice(0, 8)}, library ${String(rec.libCommit).slice(0, 8)})`);
+      const g = guideAt(LIBC, s.guide), k = g.steps.filter(x => FS.includes(x.phase)).length;
+      ok('picture', rec.proof && rec.proof.ok === true && rec.proof.fieldStripSteps === k && JSON.stringify(rec.proof.walked) === JSON.stringify(g.steps.slice(0, k).map(x => ws1(x.title))),
+        `${p.path}: its picture carries the proof that the screen walked the row's own published guide (${k} field-strip step titles, in order, as the shelf guide has them)`);
+    }
   }
 }
 

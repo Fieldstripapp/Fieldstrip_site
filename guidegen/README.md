@@ -21,12 +21,16 @@ node checks/guide-pages.mjs
 node checks/guide-pages.mjs --prove
 ```
 
-`--stage n` (steps 2 and 3 alike) takes the 250 gun pages live at 6b07512 plus the first n x 300 new ones by rank; `--stage all`
+`--stage n` (steps 2 and 3 alike) takes the gun pages live at 1168f2f (since 2026-12-15; the 250 of 6b07512 before) plus the first n x 300 new ones by rank; `--stage all`
 takes every row. The index's hidden stamp names the stage, and the check derives the same set from it. Since 2026-12-12 the
 capture is saved every 20 pictures, so a stopped picture run keeps what it took; run it again to go on.
 
 Since 2026-12-11 step 2 shoots only the rows with no current picture (`--all` shoots every row again, and is required
-when the store tree, app or library differs from the one the pictures were taken of). A refused shot is tried twice; a row
+when the library differs from the one the pictures were taken of). Since 2026-12-15 (order fixed-gun-pages-2026-12-15) each
+picture records the app, store tree and library it was taken of on its own row, so new rows can be shot from a newer app while
+the live pictures keep their record; and a picture is kept only after the walk proves the screen shows the row's own published
+guide (every field-strip step's number, phase and title as the shelf guide has them, no Best Practices or pattern label).
+Rows on the `refused` list since 2026-12-15: only `gewehr88`, held off the public site with its reason written beside it. A refused shot is tried twice; a row
 refused both times is recorded in `guide-capture.json` under `refused` and gets no page, so run steps 2 and 3 again until
 step 2 says "NOTHING TO SHOOT": the next-ranked row takes the refused row's place and needs its own picture.
 
@@ -36,7 +40,8 @@ check refuses pages built from different commits than the capture.
 
 ## Files
 
-- `guide-set.mjs` — which pages exist: the gun pages live at 6b07512 stay; the rest by the house ranking (tier, then
+- `guide-set.mjs` — which pages exist: the gun pages live at 1168f2f stay (6b07512 before 2026-12-15; the home page's
+  Popular guides stay pinned to the pages live at 6b07512); the rest by the house ranking (tier, then
   maker and model A–Z) under the 2026-12-12 rules (`chooseGuns`): no caps, no exact twin (three step bodies word for word a
   chosen page's), no row refused twice, no guide the pages cannot draw; up to the stage's limit. Where two published rows
   share a short address, a new row keeps its bracket words in its address. (The 2026-12-11 caps and kind numbers are gone.) The six families, plus any other catalog family code with 4+ gun pages whose code is the catalog's

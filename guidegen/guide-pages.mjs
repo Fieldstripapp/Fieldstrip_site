@@ -203,7 +203,7 @@ export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE
   const src = readSources({ app, appRef, lib, libRef });
   const cap = JSON.parse(readFileSync(join(SITE, 'guidegen', 'guide-capture.json'), 'utf8'));
   // (2026-12-12, Darren's order guide-pages-all-2026-12-12 section 1) the pages go live in stages: --stage n builds the gun pages
-  // live at 6b07512 plus the first n x STAGE_SIZE new ones by rank; --stage all builds every row. The index's hidden stamp names
+  // live at LIVE_BASE (1168f2f since 2026-12-15) plus the first n x STAGE_SIZE new ones by rank; --stage all builds every row. The index's hidden stamp names
   // the stage, so the check derives the same set
   const limit = stageLimit(stage);
   const S = buildSet(src, { site: SITE, refused: refusedRows(cap), limit });
@@ -254,6 +254,9 @@ export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE
     const c = p.show, g = src.guide(p.guideId), shot = cap.rows[c.i];
     if (!shot) throw new Error(`no picture or gate captured for ${c.i}: run guidegen/guide-shots.mjs first`);
     if (shot.guideId !== p.guideId) throw new Error(`capture for ${c.i} was taken of guide ${shot.guideId}, the shelf now routes ${p.guideId}: re-shoot`);
+    // (2026-12-15, fixed-gun-pages section 3) a row no page live at LIVE_BASE showed must carry guide-shots' proof that the
+    // screen walked the row's own published guide, not a stand-in
+    if (!S.sel.liveShown.has(c.i) && !(shot.proof && shot.proof.ok === true)) throw new Error(`capture for ${c.i} carries no proof that the screen showed its own published guide: re-shoot`);
     const pic = join(SITE, shot.picture); if (!existsSync(pic)) throw new Error('picture missing: ' + shot.picture);
     const [pw, ph] = webpSize(pic);
     for (const t of [g.cleanIntro, ...g.steps.flatMap(s => [s.title, s.action, s.prose, s.caution, s.aside, s.quote, s.warn, s.no && s.no.q])])
@@ -487,8 +490,9 @@ export const POPULAR = [
 export function popularPicks(S) {
   // (2026-12-12, Darren's order guide-pages-all-2026-12-12 section 3: "The Popular guides list on the home page does not
   // change") worked out over the gun pages live at LIVE_BASE (6b07512, where the twelve went live), so a new page that ranks
-  // higher than a pick (the caps are off) cannot move it
-  const guns = S.pages.filter(p => p.kind === 'gun' && S.sel.liveIds.has(p.row.i));   // in the house ranking already
+  // higher than a pick (the caps are off) cannot move it. (2026-12-15) The live base moved to 1168f2f; the twelve stay worked out
+  // over the gun pages live at POPULAR_BASE (6b07512), the set they were picked from
+  const guns = S.pages.filter(p => p.kind === 'gun' && S.sel.popularIds.has(p.row.i));   // in the house ranking already
   const bare = md => String(md).replace(/\s*\([^)]*\)/g, '').trim();
   const out = [];
   for (const w of POPULAR) {

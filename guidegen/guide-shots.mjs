@@ -16,6 +16,10 @@
 // Writes assets/guides/<row>.webp (480 px wide, from the 780x1688 raw PNG) and guidegen/guide-capture.json. Exit 1 if any shot
 // failed its screen check (nothing is written for that row); exit 2 on a bad argument.
 // PLANT=wrongstep  starts the walk one step on, so the title check must refuse (shown in the order's report).
+// PLANT=bplabel    (2026-12-15) puts a stand-in's label ("FIELDSTRIP BEST PRACTICES") on the player screen: the proof must refuse.
+// PLANT=skipnext   (2026-12-15) steps twice at step 2, so the walk the screen shows is not the guide's: the proof must refuse.
+// PLANT=control    nothing planted; writes nothing (a control run, e.g. on an older store tree whose stand-ins must be refused).
+// A planted run writes nothing (no picture, no capture).
 import { launch } from './lib/cdp.mjs';
 import { serve, shim } from './lib/demo.mjs';
 import { readSources, buildSet, refusedRows, stageLimit } from './guide-set.mjs';
@@ -47,8 +51,14 @@ if (!rows.length) { console.log('NOTHING TO SHOOT: every page has a current pict
 
 const sha = b => createHash('sha256').update(b).digest('hex');
 const treeSha = sha(readFileSync(join(TREE, 'index.html')));
-if (!ALL && Object.keys(cap.rows).length && (cap.storeTreeIndexSha256 !== treeSha || cap.appCommit !== src.appCommit || cap.libCommit !== src.libCommit)) {
-  console.log('REFUSED: the pictures already taken are of store tree ' + String(cap.storeTreeIndexSha256).slice(0, 12) + ' (app ' + String(cap.appCommit).slice(0, 8) + ', library ' + String(cap.libCommit).slice(0, 8) + '); this run is of ' + treeSha.slice(0, 12) + ' (app ' + src.appCommit.slice(0, 8) + ', library ' + src.libCommit.slice(0, 8) + '). Shoot them all again with --all.');
+// (2026-12-15, Darren's order fixed-gun-pages-2026-12-15 section 3: "One picture per new gun page ... from app master 7677669f")
+// each picture now records the store tree, app and library it was taken of, on its own row. A row taken before this carries
+// the capture's run-wide record of that time (every row then was of one tree), copied onto it here once; the run-wide fields
+// then name the latest run. The library must still be the one the pictures already taken were of (the page text and gate
+// come from it), unless every row is shot again (--all).
+for (const r of Object.values(cap.rows)) if (!r.appCommit) Object.assign(r, { appCommit: cap.appCommit, storeTreeIndexSha256: cap.storeTreeIndexSha256, libCommit: cap.libCommit });
+if (!ALL && Object.keys(cap.rows).length && Object.values(cap.rows).some(r => r.libCommit !== src.libCommit)) {
+  console.log('REFUSED: some pictures already taken are of library ' + Object.values(cap.rows).find(r => r.libCommit !== src.libCommit).libCommit.slice(0, 8) + '; this run is of library ' + src.libCommit.slice(0, 8) + '. Shoot them all again with --all.');
   process.exit(2);
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -96,6 +106,46 @@ const ROUTE = (firstTitle) => `${V}
   const active=document.querySelector('.screen.active').id;
   return {ok: active==='scr-player' && title===${JSON.stringify(firstTitle)} && gate.length>0 && gate.every(g=>g.t.trim()) && !!head.trim(),
     why: active+' | '+num+' | '+phase+' | '+title, head, gate, goText, title, num, phase, note};`;
+// (2026-12-15, fixed-gun-pages section 3) before a picture is kept, the screen must prove it shows the row's OWN published
+// guide and not a Best Practices or pattern stand-in: from the first step (where the picture is taken) the walk is stepped on
+// with NEXT through every field-strip step the guide has, and at each step the eyebrow's number and phase and the step title
+// are read off the screen; they must be, in order, the shelf guide's own steps (its first K steps, K = its Clear and Strip
+// steps), numbered 1 to K of the same total, and no screen on the way may carry a stand-in's label ("BEST PRACTICES",
+// "PATTERN GUIDE"). Read only: the page is the store build as shipped, nothing is added to it.
+const PROOF = k => `${V}
+  const T=e=>e?e.textContent.replace(/\\s+/g,' ').trim():'';
+  const act=()=>document.querySelector('.screen.active');
+  const label=/BEST PRACTICES|PATTERN GUIDE/i;
+  let labelled=label.test(act().innerText||'') ? (act().innerText.match(label)||[''])[0] : '';
+  const seen=[];
+  ${process.env.PLANT === 'bplabel' ? `{ const d=document.createElement('div'); d.textContent='FIELDSTRIP BEST PRACTICES'; act().appendChild(d); }` : ''}
+  for(let i=0;i<${k};i++){
+    if(i>0){ $('nextBtn').click(); await S(900); ${process.env.PLANT === 'skipnext' ? `if(i===1){ $('nextBtn').click(); await S(900); }` : ''} }
+    if(act().id!=='scr-player') return {seen, labelled, left: act().id};
+    seen.push({num:T($('stepNum')), phase:T($('stepPhase')), title:T($('stepTitle'))});
+    if(!labelled && label.test(act().innerText||'')) labelled=(act().innerText.match(label)||[''])[0];
+  }
+  return {seen, labelled, left: ''};`;
+const ws1 = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+function judgeProof(g, pr) {
+  const k = g.steps.filter(s => s.phase === 'Clear' || s.phase === 'Strip').length, want = g.steps.slice(0, k);
+  const total = pr && pr.seen[0] ? (pr.seen[0].num.match(/^STEP 1 \/ (\d+)$/) || [])[1] : null;
+  const fails = [];
+  if (!pr) fails.push('no answer');
+  else {
+    if (pr.left) fails.push('the walk left the player for ' + pr.left);
+    if (pr.labelled) fails.push('a screen carries the stand-in label "' + pr.labelled + '"');
+    if (pr.seen.length !== k) fails.push(`walked ${pr.seen.length} of ${k} field-strip steps`);
+    if (!total) fails.push('the first eyebrow is not "STEP 1 / N"');
+    pr.seen.forEach((s, i) => {
+      const w = want[i]; if (!w) return;
+      if (s.title !== ws1(w.title)) fails.push(`step ${i + 1} title "${s.title}" is not the guide's "${ws1(w.title)}"`);
+      if (s.phase !== w.phase) fails.push(`step ${i + 1} phase "${s.phase}" is not the guide's "${w.phase}"`);
+      if (s.num !== `STEP ${i + 1} / ${total}`) fails.push(`step ${i + 1} eyebrow "${s.num}"`);
+    });
+  }
+  return { ok: !fails.length, k, total: total ? +total : null, fails, walked: pr ? pr.seen.map(s => s.title) : [] };
+}
 const SETTLE = `(async()=>{ await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode?i.decode().catch(()=>{}):0));
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); return 1; })()`;
 const STATE = `({errs:(window.__errs||[]).filter(e=>!/^alert/.test(e)).slice(-3), alerts:(window.__errs||[]).filter(e=>/^alert/.test(e)).slice(-3), net:(window.__net||[]).slice(-3)})`;
@@ -111,7 +161,7 @@ const refusedNow = [], passedOnSecond = [];
 const SAVE_EVERY = 20;
 const saveCap = () => {
   if (process.env.PLANT) return;
-  Object.assign(cap, { _doc: 'Written by guidegen/guide-shots.mjs: what the built app page showed for each guide page row (gate heading and lines, the first step on screen) and the picture taken of it. The pages copy the gate from here; checks/guide-pages.mjs holds them to it.',
+  Object.assign(cap, { _doc: 'Written by guidegen/guide-shots.mjs: what the built app page showed for each guide page row (gate heading and lines, the first step on screen) and the picture taken of it. The pages copy the gate from here; checks/guide-pages.mjs holds them to it. Each row names the app, store tree and library its picture was taken of (2026-12-15); the run-wide fields name the latest run.',
     appCommit: src.appCommit, storeTreeIndexSha256: treeSha, libCommit: src.libCommit, shelf: src.shelf, at: new Date().toISOString() });
   writeFileSync(capFile + '.tmp', JSON.stringify(cap, null, 1) + '\n'); renameSync(capFile + '.tmp', capFile);
 };
@@ -128,9 +178,9 @@ try {
     const g = src.guide(S.lrow.get(c.i).guideId);
     // (2026-12-11) a refused shot is tried a second time, from a fresh seed; a row refused both times is recorded in the
     // capture's "refused" and gets no page in this batch (Darren's order guide-pages-250-2026-12-11, section 5)
-    let built, res, ok = false, tries = 0, lastWhy = '';
+    let built, res, ok = false, tries = 0, lastWhy = '', png = null, proof = null;
     while (!ok && tries < 2) {
-      tries++;
+      tries++; png = null; proof = null;
       // first as the app ships (the guide built in); only when the gun page has no FIELD STRIP, or the guide reads "Nothing published", does the page get the shelf
       // copy the way it holds a downloaded guide, and the shot records which of the two it was
       built = true;
@@ -143,20 +193,31 @@ try {
       }
       const st = await p.eval(STATE);
       ok = !!(res && res.ok) && !st.errs.length && !st.net.length;
-      const line = { row: c.i, try: tries, ok, builtIn: built, why: res && res.why, gateLines: res && res.gate ? res.gate.length : 0, note: res && res.note, errs: st.errs, net: st.net };
+      // (2026-12-15) the picture is taken here, on the first step, and kept only if the walk then proves the guide is the row's own
+      if (ok) {
+        png = await p.screenshot();
+        const pr = await run(PROOF(g.steps.filter(s => s.phase === 'Clear' || s.phase === 'Strip').length));
+        const st2 = await p.eval(STATE);
+        proof = judgeProof(g, pr);
+        if (st2.errs.length || st2.net.length) { proof.ok = false; proof.fails.push('errors or network during the walk: ' + [...st2.errs, ...st2.net].join(' / ')); }
+        ok = proof.ok;
+      }
+      const line = { row: c.i, try: tries, ok, builtIn: built, why: res && res.why, gateLines: res && res.gate ? res.gate.length : 0, note: res && res.note, errs: st.errs, net: st.net, proof: proof && { ok: proof.ok, k: proof.k, total: proof.total, fails: proof.fails } };
       console.log(JSON.stringify(line));
-      if (!ok) lastWhy = (res && res.why || 'no answer') + (st.errs.length ? ' | errors: ' + st.errs.join(' / ') : '') + (st.net.length ? ' | network: ' + st.net.join(' ') : '');
+      if (!ok) lastWhy = (res && res.why || 'no answer') + (st.errs.length ? ' | errors: ' + st.errs.join(' / ') : '') + (st.net.length ? ' | network: ' + st.net.join(' ') : '') + (proof && !proof.ok ? ' | proof: ' + proof.fails.join('; ') : '');
     }
     if (!ok) { bad++; refusedNow.push(c.i); cap.refused[c.i] = { times: (cap.refused[c.i] ? cap.refused[c.i].times : 0) + 2, why: lastWhy, at: new Date().toISOString() }; saveCap(); continue; }
+    if (process.env.PLANT) { console.log('PLANT ' + process.env.PLANT + ': ' + c.i + ' passed (nothing written)'); continue; }
     if (cap.refused[c.i]) delete cap.refused[c.i];
     if (tries > 1) passedOnSecond.push(c.i);
-    const png = await p.screenshot();
     const rawPng = join(RAW, c.i + '.png'); writeFileSync(rawPng, png);
     const webp = join(SITE, 'assets', 'guides', c.i + '.webp');
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', rawPng, '-vf', 'scale=480:-1:flags=lanczos', '-c:v', 'libwebp', '-quality', '78', '-compression_level', '6', webp]);
     cap.rows[c.i] = { guideId: S.lrow.get(c.i).guideId, builtIn: built, gateHead: res.head, gate: res.gate, gateGo: res.goText,
       step1: { num: res.num, phase: res.phase, title: res.title }, modelNote: res.note || '', picture: 'assets/guides/' + c.i + '.webp',
-      pictureSha256: sha(readFileSync(webp)), rawSha256: sha(png) };
+      pictureSha256: sha(readFileSync(webp)), rawSha256: sha(png),
+      appCommit: src.appCommit, storeTreeIndexSha256: treeSha, libCommit: src.libCommit,
+      proof: { ok: true, how: 'the walk read off the screen: eyebrow, phase and title of each of the guide\'s field-strip steps, in order, and no stand-in label', fieldStripSteps: proof.k, walkTotal: proof.total, walked: proof.walked } };
     if (++done % SAVE_EVERY === 0) { saveCap(); console.log('saved the capture after ' + done + ' pictures'); }
   }
   p.close();
