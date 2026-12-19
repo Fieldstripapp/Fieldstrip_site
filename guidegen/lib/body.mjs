@@ -44,8 +44,30 @@ export function stepParts(g, st, H) {
     else if (st.box === 'bilingual') out.push(['quote', st.quote, H.citeShow(st.cite) + ' \u00b7 ' + st.quoteLang], ['trans', st.quoteEnglish]);
     else if (st.box !== 'none') throw new Error(`guide ${g.row}: step box "${st.box}" is not one this generator draws`);
   }
-  if (st.warn) out.push(['warn', st.warnSrc === 'maker' ? '\u201c' + st.warn + '\u201d' : st.warn]);
+  // (2026-12-19, Darren's order site-legal-fixes-2026-12-19 section 1b) a maker's warning carries its source line where the
+  // guide's own data holds one: a cited quote in the same guide that contains the warning word for word (warnCite). The app
+  // draws a maker warning in quotation marks with no source line, and the shelf JSON carries no source field for a warning, so
+  // a warning no cited quote contains stays as it is and is listed in the order's report.
+  if (st.warn) {
+    if (st.warnSrc === 'maker') { const c = warnCite(g, st.warn); out.push(['warn', '\u201c' + st.warn + '\u201d', c ? H.citeShow(c) : undefined]); }
+    else out.push(['warn', st.warn]);
+  }
   return out;
+}
+// every cited quote in the guide (step, cleaning, reassembly or deep: the quote and its cite, a "Do not" line and its source)
+export function citedQuotes(g) {
+  const out = [];
+  const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') {
+    if (typeof o.quote === 'string' && typeof o.cite === 'string' && o.cite) out.push([o.quote, o.cite]);
+    if (o.no && typeof o.no.q === 'string' && typeof o.no.src === 'string' && o.no.src) out.push([o.no.q, o.no.src]);
+    for (const k of Object.keys(o)) walk(o[k]); } };
+  walk(g);
+  return out;
+}
+// the one cite of the cited quotes that contain the warning word for word; null when none does, or when two cites differ
+export function warnCite(g, w) {
+  const cs = [...new Set(citedQuotes(g).filter(([q]) => q.includes(w)).map(([, c]) => c))];
+  return cs.length === 1 ? cs[0] : null;
 }
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const partHtml = ([k, t, c]) => {
@@ -53,13 +75,13 @@ export const partHtml = ([k, t, c]) => {
   if (k === 'p') return `<p>${esc(t)}</p>`;
   if (k === 'caution') return `<p class="caution">${esc(t)}</p>`;
   if (k === 'aside') return `<p class="aside">${esc(t)}</p>`;
-  if (k === 'warn') return `<p class="warn">${esc(t)}</p>`;
+  if (k === 'warn') return `<p class="warn">${esc(t)}${c ? `<cite>${esc(c)}</cite>` : ''}</p>`;
   if (k === 'trans') return `<p class="trans"><b>Our translation:</b> ${esc(t)}</p>`;
   if (k === 'quote') return `<blockquote class="src"><p>\u201c${esc(t)}\u201d</p><cite>${esc(c)}</cite></blockquote>`;
   if (k === 'no') return `<blockquote class="src no"><span class="noh">Do not</span><p>\u201c${esc(t)}\u201d</p><cite>${esc(c)}</cite></blockquote>`;
   throw new Error('part ' + k);
 };
-export const partText = ([k, t, c]) => k === 'quote' ? '\u201c' + t + '\u201d ' + c : k === 'no' ? 'Do not \u201c' + t + '\u201d ' + c : k === 'trans' ? 'Our translation: ' + t : t;
+export const partText = ([k, t, c]) => k === 'quote' ? '\u201c' + t + '\u201d ' + c : k === 'no' ? 'Do not \u201c' + t + '\u201d ' + c : k === 'trans' ? 'Our translation: ' + t : k === 'warn' && c ? t + ' ' + c : t;
 
 // the guide's own phases decide field strip against cleaning: Clear and Strip steps are the field strip, Clean-phase steps are
 // cleaning; a page shows the first three field-strip steps

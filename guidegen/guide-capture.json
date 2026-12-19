@@ -27829,6 +27829,49 @@
      "Field strip complete — bolt and magazine out"
     ]
    }
+  },
+  "gewehr88": {
+   "guideId": "gewehr88",
+   "builtIn": true,
+   "gateHead": "Unload the Various (surplus) Gewehr 88 (Commission Rifle) first.",
+   "gate": [
+    {
+     "t": "Open the bolt and leave it open. Look into the chamber, then put a finger in it. Do it again.",
+     "s": "Point it in a safe direction the whole time. No live ammunition on your bench."
+    },
+    {
+     "t": "Open the floorplate or remove the magazine — then check the chamber AND the magazine well.",
+     "s": ""
+    }
+   ],
+   "gateGo": "It's clear — continue",
+   "step1": {
+    "num": "STEP 1 / 13",
+    "phase": "Clear",
+    "title": "Muzzle safe — and the S stamp before any ammunition"
+   },
+   "modelNote": "",
+   "picture": "assets/guides/gewehr88.webp",
+   "pictureSha256": "bf6c609cd247324a26bd118fb89ac9862b836d9dfedfa833b067ecf6ee55d3de",
+   "rawSha256": "44138fcd82e182f50e740e2c32ce7fc395b35eac2c0ef18aef104b1138b963a7",
+   "appCommit": "7677669f4504277261dd27073bc0aec42469b47b",
+   "storeTreeIndexSha256": "d169bbedebb33fd040ecd9efb52079472f87a20fbbf7bf87636714650fa9f6f8",
+   "libCommit": "73108d06094a6b9fd2d427ee977723e6a261ea3a",
+   "proof": {
+    "ok": true,
+    "how": "the walk read off the screen: eyebrow, phase and title of each of the guide's field-strip steps, in order, and no stand-in label",
+    "fieldStripSteps": 7,
+    "walkTotal": 13,
+    "walked": [
+     "Muzzle safe — and the S stamp before any ammunition",
+     "Open the bolt: handle up to the left, then back",
+     "Clip out: thumb on the clip latch button",
+     "Look and feel: chamber and magazine empty",
+     "Four things come off — and nothing else",
+     "Bolt out: press the bolt stop out of the way",
+     "Field strip complete"
+    ]
+   }
   }
  },
  "_doc": "Written by guidegen/guide-shots.mjs: what the built app page showed for each guide page row (gate heading and lines, the first step on screen) and the picture taken of it. The pages copy the gate from here; checks/guide-pages.mjs holds them to it. Each row names the app, store tree and library its picture was taken of (2026-12-15); the run-wide fields name the latest run.",
@@ -27836,16 +27879,6 @@
  "storeTreeIndexSha256": "d169bbedebb33fd040ecd9efb52079472f87a20fbbf7bf87636714650fa9f6f8",
  "libCommit": "73108d06094a6b9fd2d427ee977723e6a261ea3a",
  "shelf": 83,
- "at": "2026-12-15T21:05:40.635Z",
- "refused": {
-  "gewehr88": {
-   "times": 2,
-   "why": "held off the public site (Darren's order fixed-gun-pages-2026-12-15, the planner's call): the wrong-guide report said its guide quotes a military manual, and Darren's rule is makers' own civilian manuals only; it stays off until he rules on that guide",
-   "at": "2026-12-15",
-   "pictureRefused": {
-    "why": "scr-player | STEP 1 / 9 | Clear | Ammunition out of the room, muzzle somewhere safe",
-    "at": "2026-12-11T16:46:29.565Z"
-   }
-  }
- }
+ "at": "2026-12-19T17:13:25.473Z",
+ "refused": {}
 }

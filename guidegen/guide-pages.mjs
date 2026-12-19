@@ -37,6 +37,8 @@ export const FIXED = {
   // the order's own words, its plain apostrophes included
   notice: "Fieldstrip is a maintenance aid. It is not a substitute for your firearm's owner's manual or for professional gunsmithing. Always verify your firearm is unloaded before beginning any procedure. Intended for lawful owners aged 18 and over.",
   indexTop: 'These pages are previews. All 1,300+ guides are free in the app.',
+  // (2026-12-19, Darren's order site-legal-fixes-2026-12-19 section 1c) the order's own words, the address a mail link
+  makers: ['Manufacturers: questions about how your manual is quoted? Write to ', 'contact@fieldstripllc.com', '.'],
   seeApp: 'See the app',
   rest: 'What the rest of the guide covers',
   quickHead: 'Quick answers',
@@ -105,6 +107,7 @@ ol.steps h3{font-size:20px;line-height:1.3;margin:4px 0 8px}
 .body .caution{border-left:3px solid var(--amber);padding-left:10px}
 .body .aside{color:var(--muted);font-size:15px}
 .body .warn{color:var(--red)}
+.body .warn cite{display:block;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px}
 .body .src{border-left:3px solid var(--line);padding:2px 0 2px 12px;color:var(--bone)}
 .body .src p{margin:0;font-style:italic}
 .body .src cite{display:block;font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:4px}
@@ -159,7 +162,15 @@ const FOOTER = `<footer>
     <a href="/support.html">SUPPORT</a>
   </div>
   <div class="plate"><p class="tmline">iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Android and Google Play are trademarks of Google LLC.</p></div>
+  <div class="plate"><p class="tmline">__AFFIL__</p></div>
 </footer>`;
+// (2026-12-19, Darren's order site-legal-fixes-2026-12-19 section 1a) under the trademark line, the app's own not-affiliated
+// sentence from its gun picker (<div class="catnote">), copied out of the committed app page at build time, its HTML kept
+export function affilOf(page) {
+  const m = page.match(/<div class="catnote">(Manufacturer and model names identify[^<]*)<\/div>/g);
+  if (!m || m.length !== 1) throw new Error('the app page does not carry the not-affiliated sentence exactly once');
+  return m[0].replace(/^<div class="catnote">/, '').replace(/<\/div>$/, '');
+}
 const STORES = (cls = '') => `<div class="stores${cls}">
     <a class="storebtn" href="${APPLE}" aria-label="Fieldstrip on the App Store"><span class="storename">App Store</span><span class="storefor">iPhone and iPad</span></a>
     <a class="storebtn" href="${GOOGLE}" aria-label="Fieldstrip on Google Play"><span class="storename">Google Play</span><span class="storefor">Android</span></a>
@@ -209,6 +220,7 @@ export function build({ app, appRef = 'master', lib, libRef = 'main', out = SITE
   const S = buildSet(src, { site: SITE, refused: refusedRows(cap), limit });
   const page = execGitShow(app, src.appCommit, 'www/index.html');
   const H = appHelpers(page);
+  const AFFIL = affilOf(page);
   const url = slug => `${ORIGIN}/guides/${slug}/`;
   const bySlug = new Map(S.pages.map(p => [p.slug, p]));
   const gunPageOf = new Map(S.pages.filter(p => p.kind === 'gun').map(p => [p.row.i, p]));
@@ -413,6 +425,9 @@ ${S.pages.filter(p => p.kind === 'family').map(li).join('\n')}
 ${S.pages.filter(p => p.kind === 'soldier').map(li).join('\n')}
     </ul>
   </section>
+  <section>
+    <p>${esc(FIXED.makers[0])}<a href="mailto:${FIXED.makers[1]}">${FIXED.makers[1]}</a>${esc(FIXED.makers[2])}</p>
+  </section>
 ${tail}`;
   written.push({ path: 'guides/index.html', html: ih, page: null });
 
@@ -428,6 +443,8 @@ ${tail}`;
   const stampless = s => lf(s).replace(/<meta name="fieldstrip-source" content="[^"]*">/, '');
   const lastCommitDay = path => (siteGit(['log', '-1', '--format=%cs', 'HEAD', '--', path]) || '').trim();
   for (const w of written) {
+    if (w.html.split('__AFFIL__').length !== 2) throw new Error(w.path + ': the footer\'s not-affiliated mark is not there exactly once');
+    w.html = w.html.replace('__AFFIL__', () => AFFIL);
     if (w.html.split('__BUILT__').length !== 2) throw new Error(w.path + ': the stamp\'s date mark is not there exactly once');
     const prev = siteGit(['show', 'HEAD:' + w.path]);
     let built = today;

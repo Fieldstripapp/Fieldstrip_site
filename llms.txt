@@ -354,6 +354,7 @@
 - [How to field strip and clean the Stag Arms Stag-15](https://fieldstripapp.com/guides/stag-arms-stag-15/)
 - [How to field strip and clean the Tikka T3x Lite](https://fieldstripapp.com/guides/tikka-t3x-lite/)
 - [How to field strip and clean the Tikka T3x TAC A1](https://fieldstripapp.com/guides/tikka-t3x-tac-a1/)
+- [How to field strip and clean the Various (surplus) Gewehr 88 (Commission Rifle)](https://fieldstripapp.com/guides/various-gewehr-88/)
 - [How to field strip and clean the Various (surplus) SKS](https://fieldstripapp.com/guides/various-sks/)
 - [How to field strip and clean the Vudoo Gun Works V-22 Priest](https://fieldstripapp.com/guides/vudoo-gun-works-v-22-priest/)
 - [How to field strip and clean the Winchester Model 70](https://fieldstripapp.com/guides/winchester-model-70/)
