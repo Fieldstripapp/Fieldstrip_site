@@ -30,6 +30,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
+import { forward, effectiveOf } from './lib/legal-20261219.mjs';
 
 const BEFORE = '76b8ee6';   // main as it stood when the 2026-12-08 rework began
 const REWORK = 'c1a521f';   // main after the rework, live 2026-12-09 10:33: the page this order changes
@@ -89,10 +90,15 @@ const nowLF = LF(html);
 // same. Byte for byte as at BEFORE and at REWORK. Git hands back the committed bytes; the files on disk may carry CRLF from a
 // checkout, so both sides are compared with line endings as committed (LF) and the count of differing bytes is reported.
 const lf = b => Buffer.from(b.toString('latin1').replace(/\r\n/g, '\n'), 'latin1');
+// Brought in line 2026-12-19 (Darren's order site-legal-fixes-2026-12-19): these four pages take that order's edits (the
+// footer's not-affiliated line on all four; privacy's, terms' and support's ordered sentences), so the old bytes are carried
+// forward through exactly those edits (checks/lib/legal-20261219.mjs, typed from the order) before they must match. The
+// privacy page's new effective date is read off the page and must be a day on or after 2026-12-19.
+const eff = effectiveOf(LF(files['privacy.html'].toString('utf8')));
 for (const f of SAME_FILES) {
-  const sw = b => Buffer.from(fontSwap(b.toString('latin1')) ?? '\u0000', 'latin1');
+  const sw = b => Buffer.from(forward(f, fontSwap(LF(b.toString('utf8'))) ?? '\u0000', eff && eff.text), 'utf8');
   const was = sw(at(BEFORE, f)), then = sw(at(REWORK, f)), now = lf(files[f]);
-  ok(was.equals(now) && then.equals(now), `same. ${f} is byte for byte as at ${BEFORE} and ${REWORK}, but for the font lines now on the site`, `${now.length} bytes${was.equals(now) && then.equals(now) ? '' : `, was ${was.length} / ${then.length}`}`);
+  ok(was.equals(now) && then.equals(now), `same. ${f} is byte for byte as at ${BEFORE} and ${REWORK}, but for the font lines now on the site and the site-legal-fixes edits`, `${now.length} bytes${was.equals(now) && then.equals(now) ? '' : `, was ${was.length} / ${then.length}`}`);
 }
 const reqBlock = h => { const a = h.indexOf('<form id="reqform"'), b = h.indexOf('</details>', a); const fine = (h.match(/<p class="fine">In the app, requests are free[\s\S]*?<\/p>/) || [''])[0]; return a < 0 || b < 0 ? null : h.slice(a, b + 10) + '\n' + fine; };
 const reqScript = h => { const a = h.indexOf('/* Request form'); return a < 0 ? null : h.slice(a, h.indexOf('</script>', a)); };
@@ -116,7 +122,8 @@ ok(reqScript(beforeHtml) && reqScript(beforeHtml) === reqScript(nowLF) && reqScr
 {
   const cut = (h, a, b) => { const i = h.indexOf(a), j = i < 0 ? -1 : h.indexOf(b, i); return i < 0 || j < 0 ? null : h.slice(0, i) + h.slice(j); };
   const noStyle = h => h && h.replace(/<style>[\s\S]*?<\/style>/, '<style></style>');
-  let was = fontSwap(reworkHtml);
+  // (2026-12-19) carried forward through the site-legal-fixes edits too: the footer's not-affiliated line, the RECALL NOTICES card, the placeholder rule
+  let was = forward('index.html', fontSwap(reworkHtml), null);
   for (const [a, b] of [['  <div class="covered" id="covered">', '  <ul class="shots"'], ['  <figure class="clip">', '  <div class="proof">'],
     ['    <p class="walklink">', '  </section>'], ['<script src="assets/covered-list.js"></script>', '</body>']]) was = was && cut(was, a, b);
   // the video's box alone, exactly: anything slipped in beside it stays in the comparison
@@ -130,7 +137,7 @@ ok(reqScript(beforeHtml) && reqScript(beforeHtml) === reqScript(nowLF) && reqScr
   ok(!!A && !!B && A === B, `unchanged. outside the styles, the page is ${REWORK}'s byte for byte, less the checker, the clip and the walkthrough link, plus the video's box, the Guides link, the font line and the Popular guides section`,
     !A || !B ? `a cut marker is missing (${!A ? REWORK : 'now'})` : d >= 0 ? `first difference at character ${d}: now "${B.slice(d, d + 60)}", was "${A.slice(d, d + 60)}"` : `${B.length} characters`);
   const rules = (h, drop) => ((h.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1]).replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map(s => s.trim()).filter(s => s && !drop.test(s));
-  const r0 = rules(reworkHtml, /^(?:@media\(min-width:760px\)\{)?\.(?:covered|covh|covlab|covrow|covout|covhit|covlist|covmore|covnone|clip|walklink)\b/);
+  const r0 = rules(forward('index.html', reworkHtml, null), /^(?:@media\(min-width:760px\)\{)?\.(?:covered|covh|covlab|covrow|covout|covhit|covlist|covmore|covnone|clip|walklink)\b/);
   const r1 = rules(nowLF, /^\.(?:reel|poplist|popall)\b/), added = rules(nowLF, /^(?!\.reel\b)/), addedPop = rules(nowLF, /^(?!\.(?:poplist|popall)\b)/);
   const missing = r0.filter(x => !r1.includes(x)), extra = r1.filter(x => !r0.includes(x));
   ok(!missing.length && !extra.length && r0.join('\n') === r1.join('\n') && added.length === 2 && addedPop.length === 3, `unchanged. the styles are ${REWORK}'s, less the checker's, the clip's and the link's, plus the video box's two rules and the Popular guides' three`,

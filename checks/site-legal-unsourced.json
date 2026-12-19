@@ -1,0 +1,1643 @@
+{
+ "note": "Maker warnings on the guide pages that show no source line: the guide data holds no cited quote that contains them word for word (Darren's order site-legal-fixes-2026-12-19 section 1b, \"A quote whose data has no source is listed in the report and left as it is\"). Written from the built pages 2026-12-19; checks/site-legal.mjs holds every uncited maker warning to this list and every entry to its page.",
+ "count": 409,
+ "pages": 333,
+ "rows": [
+  {
+   "page": "guides/2011/index.html",
+   "warn": "“Remove any live ammunition and unload all magazines from the area before disassembling your Staccato 2011 HD pistol to minimize the risk of a negligent discharge.”"
+  },
+  {
+   "page": "guides/aac-jaeger-30/index.html",
+   "warn": "“Never handle a hot silencer without heat-resistant gloves, as this may lead to skin burns and/or personal injury.”"
+  },
+  {
+   "page": "guides/aac-jaeger-30/index.html",
+   "warn": "“Never install or remove a silencer on or from a host firearm that you have not verified to be completely empty and rendered safe.”"
+  },
+  {
+   "page": "guides/aac-ranger-5/index.html",
+   "warn": "“Never handle a hot silencer without heat-resistant gloves, as this may lead to skin burns and/or personal injury.”"
+  },
+  {
+   "page": "guides/aac-ranger-5/index.html",
+   "warn": "“Never install or remove a silencer on or from a host firearm that you have not verified to be completely empty and rendered safe.”"
+  },
+  {
+   "page": "guides/aac-ranger-7/index.html",
+   "warn": "“Never handle a hot silencer without heat-resistant gloves, as this may lead to skin burns and/or personal injury.”"
+  },
+  {
+   "page": "guides/aac-ranger-7/index.html",
+   "warn": "“Never install or remove a silencer on or from a host firearm that you have not verified to be completely empty and rendered safe.”"
+  },
+  {
+   "page": "guides/aac-ti-rant-45m/index.html",
+   "warn": "“Never handle a hot silencer without heat-resistant gloves, as this may lead to skin burns and/or personal injury.”"
+  },
+  {
+   "page": "guides/aac-ti-rant-45m/index.html",
+   "warn": "“Never install or remove a silencer on or from a host firearm that you have not verified to be completely empty and rendered safe.”"
+  },
+  {
+   "page": "guides/aac-ti-rant-45m/index.html",
+   "warn": "“Only perform disassembly, cleaning, and maintenance procedures on silencers that are not mounted to a firearm.”"
+  },
+  {
+   "page": "guides/aero-precision-m5/index.html",
+   "warn": "“Make sure that the magazine is removed and the firearm is unloaded so it cannot be fired.”"
+  },
+  {
+   "page": "guides/ak/index.html",
+   "warn": "“WARNING! The pistol will fire if the magazine is removed and if the trigger is pulled when a cartridge is in the chamber.”"
+  },
+  {
+   "page": "guides/american-tactical-fx45/index.html",
+   "warn": "“Point muzzle away from face and rotate barrel bushing clockwise.”"
+  },
+  {
+   "page": "guides/anderson-kiger-9c/index.html",
+   "warn": "“Always visually check to be sure the chamber is empty and that no magazine is in the magazine well. Do not rely on the Loaded Chamber Indicator. Never take someone else's word that a firearm is unloaded. Check for yourself.”"
+  },
+  {
+   "page": "guides/angstadt-arms-reticent-360l/index.html",
+   "warn": "“Never touch a suppressor immediately after firing without protective equipment.”"
+  },
+  {
+   "page": "guides/ashbury-precision-ordnance-saber-m700/index.html",
+   "warn": "“NEVER try to remove an object from the barrel by loading another cartridge and firing.”"
+  },
+  {
+   "page": "guides/banish-banish-410/index.html",
+   "warn": "“If you are at all unsure as to the proper procedures to ensure that your firearm is unloaded, please consult your firearm user’s manual/instructions and/or contact a properly licensed dealer or the manufacturer of your firearm.”"
+  },
+  {
+   "page": "guides/banish-banish-comp-6-5/index.html",
+   "warn": "“If you are at all unsure as to the proper procedures to ensure that your firearm is unloaded, please consult your firearm user’s manual/instructions and/or contact a properly licensed dealer or the manufacturer of your firearm.”"
+  },
+  {
+   "page": "guides/banish-banish-hd-762-inc/index.html",
+   "warn": "“If you are at all unsure as to the proper procedures to ensure that your firearm is unloaded, please consult your firearm user’s manual/instructions and/or contact a properly licensed dealer or the manufacturer of your firearm.”"
+  },
+  {
+   "page": "guides/browning-a-bolt/index.html",
+   "warn": "“Remember, merely removing the magazine does not mean the chamber is unloaded.”"
+  },
+  {
+   "page": "guides/browning-a-bolt/index.html",
+   "warn": "“WARNING: DO NOT DEPEND ON THE RED COLOR ALONE TO INDICATE YOUR FIREARM’S SAFETY STATUS.”"
+  },
+  {
+   "page": "guides/browning-auto-5-magnum/index.html",
+   "warn": "“DO NOT DEPEND ON THE RED COLOR ALONE TO INDICATE YOUR GUN'S SAFETY STATUS.”"
+  },
+  {
+   "page": "guides/browning-blr/index.html",
+   "warn": "“ALWAYS INSPECT THE CHAMBER, BARREL AND MAGAZINE CAREFULLY AFTER UNLOADING TO BE SURE ALL LIVE CARTRIDGES ARE CLEARED FROM THE FIREARM.”"
+  },
+  {
+   "page": "guides/browning-blr/index.html",
+   "warn": "“REMOVING THE MAGAZINE FROM THE RIFLE DOES NOT PREVENT THE RIFLE FROM BEING FIRED.”"
+  },
+  {
+   "page": "guides/browning-blr/index.html",
+   "warn": "“WHEN UNLOADING YOUR RIFLE, ALWAYS KEEP YOUR FINGERS AWAY FROM THE TRIGGER.”"
+  },
+  {
+   "page": "guides/browning-superposed/index.html",
+   "warn": "“BE CERTAIN YOUR GUN'S CHAMBERS ARE UNLOADED.”"
+  },
+  {
+   "page": "guides/browning-superposed/index.html",
+   "warn": "“NEVER RELY TOTALLY ON YOUR SHOTGUN'S &quot;SAFETY&quot; DEVICE.”"
+  },
+  {
+   "page": "guides/browning-t-bolt/index.html",
+   "warn": "“DO NOT DEPEND ON THE RED COLOR ALONE TO INDICATE YOUR FIREARM’S SAFETY STATUS.”"
+  },
+  {
+   "page": "guides/browning-t-bolt/index.html",
+   "warn": "“REMOVING THE MAGAZINE FROM THE RIFLE DOES NOT PREVENT THE RIFLE FROM BEING FIRED.”"
+  },
+  {
+   "page": "guides/browning-x-bolt-2/index.html",
+   "warn": "“DO NOT DEPEND ON THE RED COLOR ALONE TO INDICATE YOUR FIREARM’S SAFETY STATUS.”"
+  },
+  {
+   "page": "guides/browning-x-bolt-2/index.html",
+   "warn": "“REMOVING THE MAGAZINE FROM THE RIFLE DOES NOT PREVENT THE RIFLE FROM BEING FIRED.”"
+  },
+  {
+   "page": "guides/bt-apc9-pro/index.html",
+   "warn": "“DO NOT OPERATE THE TRIGGER WHEN THE \nWEAPON IS DISASSEMBLED.”"
+  },
+  {
+   "page": "guides/bul-armory-axe-cleaver/index.html",
+   "warn": "“Your AXE pistol does not have a conventional manual safety and it will fire if the trigger is pulled when there is a cartridge loaded in the chamber.”"
+  },
+  {
+   "page": "guides/bul-armory-sas-ii-ultralight/index.html",
+   "warn": "“Always make sure the pistol is completely unloaded before disassembly. Wear safety glasses in case you lose control of a spring-loaded component, which could injure your eyes.”"
+  },
+  {
+   "page": "guides/bushmaster-xm-15/index.html",
+   "warn": "“Wear safety glasses when field stripping the firearm.”"
+  },
+  {
+   "page": "guides/canik-mete-sft/index.html",
+   "warn": "“WARNING! Before beginning this disassembly process, check to ensure the pistol is not loaded.”"
+  },
+  {
+   "page": "guides/canik-tp9sfx/index.html",
+   "warn": "“WARNING! The pistol will fire if the magazine is removed and if the trigger is pulled when a cartridge is in the chamber.”"
+  },
+  {
+   "page": "guides/canik-void-762/index.html",
+   "warn": "“Touching a hot suppressor with bare skin may result in injury.”"
+  },
+  {
+   "page": "guides/century-arms-centurion-11/index.html",
+   "warn": "“Never assume a gun is unloaded - even if you were the last person to use it.”"
+  },
+  {
+   "page": "guides/century-arms-draco/index.html",
+   "warn": "“WARNING! The pistol will fire if the magazine is removed and if the trigger is pulled when a cartridge is in the chamber.”"
+  },
+  {
+   "page": "guides/century-arms-vska/index.html",
+   "warn": "“Confirm the ammunition you load into your firearm and magazines matches exactly with the caliber designation on your firearm.”"
+  },
+  {
+   "page": "guides/century-arms-vska/index.html",
+   "warn": "“The rifle will fire if the magazine is removed and if the trigger is pulled when a cartridge is in the chamber.”"
+  },
+  {
+   "page": "guides/century-arms-vska/index.html",
+   "warn": "“WARNING! Always unload your rifle immediately after use and prior to cleaning and storage to minimize the risk of an accidental discharge.”"
+  },
+  {
+   "page": "guides/century-arms-wasr-10/index.html",
+   "warn": "“WARNING! The rifle will fire if the magazine is removed and if the trigger is pulled when a cartridge is in the chamber.”"
+  },
+  {
+   "page": "guides/charter-arms-bulldog/index.html",
+   "warn": "“The above sequence must be done carefully. If your thumb slips while the trigger is pulled to the rear, the hammer will fly forward and the gun will fire.”"
+  },
+  {
+   "page": "guides/chiappa-rhino-200ds/index.html",
+   "warn": "“Make sure that the flag is back into the frame and not jutting out.”"
+  },
+  {
+   "page": "guides/christensen-arms-ca-15/index.html",
+   "warn": "“THE MAGAZINE WILL FALL FREE WHEN THE MAGAZINE RELEASE IS PRESSED. DON'T ALLOW THE MAGAZINE TO FALL ONTO A HARD SURFACE. DOING SO MAY DAMAGE THE MAGAZINE.”"
+  },
+  {
+   "page": "guides/cimarron-evil-roy/index.html",
+   "warn": "“ALWAYS KEEP AN EMPTY CHAMBER BELOW THE HAMMER DURING TRANSPORTATION OR STORAGE.”"
+  },
+  {
+   "page": "guides/cimarron-evil-roy/index.html",
+   "warn": "“Move the hammer rearward to the half cock (loading) position and open the loading gate fully.”"
+  },
+  {
+   "page": "guides/cimarron-model-p/index.html",
+   "warn": "“ALWAYS KEEP AN EMPTY CHAMBER BELOW THE HAMMER DURING TRANSPORTATION OR STORAGE.”"
+  },
+  {
+   "page": "guides/cimarron-model-p/index.html",
+   "warn": "“Move the hammer rearward to the half cock (loading) position and open the loading gate fully.”"
+  },
+  {
+   "page": "guides/colt-1911-government/index.html",
+   "warn": "“ALWAYS UNLOAD YOUR PISTOL IMMEDIATELY AFTER USE AND BEFORE CLEANING AND STORAGE to minimize the risk of accidental”"
+  },
+  {
+   "page": "guides/colt-detective-special/index.html",
+   "warn": "“ENSURE THAT THE REVOLVER ts NOT LOADED BEFORE CLEANING, SO THAT IT WILL NOT FIRE.”"
+  },
+  {
+   "page": "guides/colt-le6920/index.html",
+   "warn": "“KEEP YOUR FIREARM POINTING IN A SAFE DIRECTION. DO NOT TOUCH TRIGGER AND KEEP HANDS AWAY FROM EJECTION PORT.”"
+  },
+  {
+   "page": "guides/cva-cascade/index.html",
+   "warn": "“ALWAYS use eye protection when loading, shooting, or cleaning a firearm.”"
+  },
+  {
+   "page": "guides/cva-scout-scout-xp/index.html",
+   "warn": "“Always wear eye protection. Flying debris from the breech area and muzzle are common with any firearm.”"
+  },
+  {
+   "page": "guides/cva-scout-td/index.html",
+   "warn": "“Always wear eye protection. Flying debris from the breech area and muzzle are common with any firearm.”"
+  },
+  {
+   "page": "guides/cva-scout-xp-pistol/index.html",
+   "warn": "“Always wear eye protection. Flying debris from the breech area and muzzle are common with any firearm.”"
+  },
+  {
+   "page": "guides/cva-scout-xp-pistol/index.html",
+   "warn": "“Never rely upon a mechanical safety! Mechanical features can and do fail.”"
+  },
+  {
+   "page": "guides/cva-spur/index.html",
+   "warn": "“Always wear eye protection. Flying debris from the breech area and muzzle are common with any firearm.”"
+  },
+  {
+   "page": "guides/cz-75-legend/index.html",
+   "warn": "“ALWAYS MAKE SURE THE PISTOL IS POINTED IN A SAFE DIRECTION!”"
+  },
+  {
+   "page": "guides/cz-bren-2ms-pistol/index.html",
+   "warn": "“POINT THE FIREARM IN A SAFE DIRECTION!”"
+  },
+  {
+   "page": "guides/cz-bren-2ms/index.html",
+   "warn": "“POINT THE FIREARM IN A SAFE DIRECTION!”"
+  },
+  {
+   "page": "guides/cz-p-10-s/index.html",
+   "warn": "“2. MAKE SURE THAT THERE IS NO CARTRIDGE IN THE CHAMBER!”"
+  },
+  {
+   "page": "guides/cz-scorpion-3/index.html",
+   "warn": "“Removing the magazine does not unload the pistol, and does not prevent the pistol from firing!”"
+  },
+  {
+   "page": "guides/cz-scorpion-3/index.html",
+   "warn": "“Unload your pistol properly, including checking the chamber both visually and physically.”"
+  },
+  {
+   "page": "guides/cz-scorpion-3/index.html",
+   "warn": "“Wear shooting glasses or goggles to protect your eyes from flying parts such as springs, which may be released during disassembly.”"
+  },
+  {
+   "page": "guides/dan-wesson-specialist/index.html",
+   "warn": "“Contact DAN WESSON FIREARMS for further clarification or instructions should any of the parts or assemblies shown in the disassembly process of this manual appear different from those found on your DAN WESSON FIREARMS model.”"
+  },
+  {
+   "page": "guides/daniel-defense-mk18/index.html",
+   "warn": "“ALWAYS UNLOAD YOUR FIREARM IMMEDIATELY AFTER USE AND PRIOR TO CLEANING AND STORAGE TO MINIMIZE THE RISK OF ACCIDENTAL DISCHARGE.”"
+  },
+  {
+   "page": "guides/daniel-defense-mk18/index.html",
+   "warn": "“THIS FIREARM CAN ALSO BE FIRED WITHOUT A MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/dead-air-ct5p/index.html",
+   "warn": "“DO NOT INSTALL YOUR NEW SUPPRESSOR ON A FIREARM WITH A CLOSED ACTION!”"
+  },
+  {
+   "page": "guides/dead-air-ct5p/index.html",
+   "warn": "“THE SUPPRESSOR MAY BECOME EXTREMELY HOT AFTER USE. NEVER TOUCH A HOT SUPPRESSOR AS IT CAN RESULT IN BURNS AND INJURY.”"
+  },
+  {
+   "page": "guides/dead-air-mask-hd/index.html",
+   "warn": "“DO NOT FIRE HIGH PRESSURE CENTERFIRE CARTRIDGES THROUGH YOUR .22 SUPPRESSOR.”"
+  },
+  {
+   "page": "guides/dead-air-nomad-lti-xc/index.html",
+   "warn": "“YOU MAY NEED TO HEAT THE SUPPRESSOR UP TO LOOSEN THE THREADS. PAY SPECIAL ATTENTION TO THE HEATED SURFACES TO AVOID BURNS!”"
+  },
+  {
+   "page": "guides/dead-air-nomad-ti/index.html",
+   "warn": "“DO NOT INSTALL YOUR NEW SUPPRESSOR ON A FIREARM WITH A CLOSED ACTION!”"
+  },
+  {
+   "page": "guides/dead-air-nomax-33/index.html",
+   "warn": "“THE SUPPRESSOR MAY BECOME EXTREMELY HOT AFTER USE. NEVER GRAB A HOT SUPPRESSOR AS IT CAN RESULT IN BURNS AND INJURY.”"
+  },
+  {
+   "page": "guides/dead-air-rxd22ti/index.html",
+   "warn": "“DO NOT INSTALL YOUR NEW SUPPRESSOR ON A FIREARM WITH A CLOSED ACTION!”"
+  },
+  {
+   "page": "guides/dead-air-rxd22ti/index.html",
+   "warn": "“THE SUPPRESSOR MAY BECOME EXTREMELY HOT AFTER USE. NEVER GRAB A HOT SUPPRESSOR AS IT CAN RESULT IN BURNS AND INJURY.”"
+  },
+  {
+   "page": "guides/dead-air-rxd30ti/index.html",
+   "warn": "“DO NOT INSTALL YOUR SUPPRESSOR ON A FIREARM WITH A CLOSED ACTION!”"
+  },
+  {
+   "page": "guides/dead-air-rxd30ti/index.html",
+   "warn": "“THE SUPPRESSOR MAY BECOME EXTREMELY HOT AFTER USE. NEVER GRAB A HOT SUPPRESSOR AS IT CAN RESULT IN BURNS AND INJURY.”"
+  },
+  {
+   "page": "guides/dead-air-rxd910ti/index.html",
+   "warn": "“THE SUPPRESSOR MAY BECOME EXTREMELY HOT AFTER USE. NEVER GRAB A HOT SUPPRESSOR AS IT CAN RESULT IN BURNS AND INJURY.”"
+  },
+  {
+   "page": "guides/dead-air-sandman-l/index.html",
+   "warn": "“WHEN REMOVING THE SUPPRESSOR FROM YOUR FIREARM BE EXTREMELY CAUTIOUS AS THE TEMPERATURE OF THE SUPPRESSOR COULD CAUSE BURNS AND OR PERSONAL INJURY TO THE USER. MAKE SURE TO EITHER USE PROTECTIVE GLOVES OR WAIT UNTIL THE SUPPRESSOR COOLS BEFORE ATTEMPTING REMOVAL.”"
+  },
+  {
+   "page": "guides/dead-air-wolverine-pbs-1/index.html",
+   "warn": "“BE CAREFUL NOT TO PINCH YOURSELF ON A LOCK RING THAT HAS NOT BEEN THREADED FULLY FORWARD!”"
+  },
+  {
+   "page": "guides/dead-air-wolverine-pbs-1/index.html",
+   "warn": "“DO NOT INSTALL YOUR NEW SUPPRESSOR ON A FIREARM WITH A CLOSED ACTION!”"
+  },
+  {
+   "page": "guides/derya-arms-tm22/index.html",
+   "warn": "“DO ALL PROCEDURES (DISASSEMBLY, CLEANING AND OTHER MAINTENANCE) ONLY WHEN THE FIREARM IS UNLOADED.”"
+  },
+  {
+   "page": "guides/diamondback-db10/index.html",
+   "warn": "“PROJECTILE LODGED IN BORE WARNING: If an audible “POP” or reduced recoil is experienced during firing, IMMEDIATELY cease fire, remove the magazine and lock the bolt to the rear.”"
+  },
+  {
+   "page": "guides/diamondback-db15/index.html",
+   "warn": "“PROJECTILE LODGED IN BORE WARNING: If an audible “POP” or reduced recoil is experienced during firing, IMMEDIATELY cease fire, remove the magazine and lock the bolt to the rear.”"
+  },
+  {
+   "page": "guides/diamondback-db9/index.html",
+   "warn": "“DISCLAIMER: Crimson Trace Corporation © DB .380 specific laser mount is not designed for the DB9. Use of the CTC laser mount on the DB9 will void the manufacturers warranty.”"
+  },
+  {
+   "page": "guides/diamondback-sdr/index.html",
+   "warn": "“NEVER attempt to cock the DAO hammer manually.”"
+  },
+  {
+   "page": "guides/eaa-balikli-blk/index.html",
+   "warn": "“At this stage in the unloading process, the rifle may still have a live round in the chamber, which can be fired even though the box magazine has been removed.”"
+  },
+  {
+   "page": "guides/eaa-windicator/index.html",
+   "warn": "“Keep your fingers out of the trigger guard and off the trigger.”"
+  },
+  {
+   "page": "guides/ed-brown-special-forces/index.html",
+   "warn": "“Repeatedly allowing the slide to slam closed on a empty chamber will cause premature wear and could damage the finely stoned surfaces of the sear which may ruin the trigger pull or cause an unsafe condition.”"
+  },
+  {
+   "page": "guides/eotech-dcbl-556/index.html",
+   "warn": "“The suppressor system can reach extremely hot temperatures. Use caution before handling after use. Avoid contact with skin or clothing when hot.”"
+  },
+  {
+   "page": "guides/eotech-dcbl-762/index.html",
+   "warn": "“The suppressor system can reach extremely hot temperatures. Use caution before handling after use. Avoid contact with skin or clothing when hot.”"
+  },
+  {
+   "page": "guides/eotech-dcbl-9pcc/index.html",
+   "warn": "“The suppressor system can reach extremely hot temperatures. Use caution before handling after use. Avoid contact with skin or clothing when hot.”"
+  },
+  {
+   "page": "guides/fabarm-l4s-sporting/index.html",
+   "warn": "“Never take someone’s word that the gun is unloaded, but always check it yourself with your fingers off the trigger and the gun pointed in a safe direction.”"
+  },
+  {
+   "page": "guides/faxon-firearms-fx-19-patriot/index.html",
+   "warn": "“FAXON FIREARMS PISTOLS WILL FIRE WITH THE MAGAZINE REMOVED.”"
+  },
+  {
+   "page": "guides/faxon-firearms-fx22/index.html",
+   "warn": "“Simply removing the magazine does NOT unload the rifle.”"
+  },
+  {
+   "page": "guides/fn-309-mrd/index.html",
+   "warn": "“DO NOT USE +P+ AMMUNITION IN THE FN 309 AS IT COULD RESULT IN SERIOUS INJURY OR DEATH.”"
+  },
+  {
+   "page": "guides/fn-309-mrd/index.html",
+   "warn": "“NOTICE! THE SAFETY OF THE FN 309 CANNOT BE ENGAGED WHEN THE TRIGGER IS IN THE FIRED (REARWARD) POSITION.”"
+  },
+  {
+   "page": "guides/fn-502/index.html",
+   "warn": "“THE FN 502 IS DESIGNED TO SAFELY AND RELIABLY FUNCTION WITH .22 LR STANDARD VELOCITY AND HIGH SPEED/HIGH VELOCITY AMMUNITION.”"
+  },
+  {
+   "page": "guides/fn-fn-15/index.html",
+   "warn": "“Even with the bolt open after shooting, do not assume the rifle is unloaded. Always inspect the chamber, barrel, feed mechanism and magazine to be certain the rifle is completely unloaded.”"
+  },
+  {
+   "page": "guides/fn-high-power/index.html",
+   "warn": "“If you are unsure what type or model of pistol you own, please call FN Customer Service at 1-800-635-1321 before proceeding further.”"
+  },
+  {
+   "page": "guides/fn-ps90/index.html",
+   "warn": "“Always assume that your carbine can be fired at any time, even with all safety mechanisms engaged.”"
+  },
+  {
+   "page": "guides/fn-ps90/index.html",
+   "warn": "“The magazine must therefore always be removed and the chamber cleared in order to ensure that the carbine is empty !”"
+  },
+  {
+   "page": "guides/fn-scar-16s/index.html",
+   "warn": "“The FN SCAR 16S, 17S and 20S magazines are unique for the rifles and should not be used in other rifles. No other magazine type should be used in your rifles.”"
+  },
+  {
+   "page": "guides/fn-scar-17s/index.html",
+   "warn": "“The FN SCAR 16S, 17S and 20S magazines are unique for the rifles and should not be used in other rifles. No other magazine type should be used in your rifles.”"
+  },
+  {
+   "page": "guides/foldar-5-56/index.html",
+   "warn": "“Regardless of accomplishing the above unloading procedure, always treat the firearm as if it were loaded and never point in the direction of anyone, no matter how near or far.”"
+  },
+  {
+   "page": "guides/franchi-affinity-3/index.html",
+   "warn": "“Do not use cartridges with a case longer than the chamber!”"
+  },
+  {
+   "page": "guides/gemtech-abyss-5-56/index.html",
+   "warn": "“WARNING: DO NOT USE NON JACKETED BULLETS SUCH AS 22LR WITH THE ABYSS™ SUPPRESSOR.”"
+  },
+  {
+   "page": "guides/gemtech-abyss-7-62/index.html",
+   "warn": "“WARNING: DO NOT USE NON JACKETED BULLETS SUCH AS 22LR WITH THE ABYSS™ 7.62 SUPPRESSOR.”"
+  },
+  {
+   "page": "guides/gemtech-integra-15-22/index.html",
+   "warn": "“WARNING: Do not use 60 gr. Subsonic 22LR ammunition in GEMTECH INTEGRA 15-22 Suppressed UPPER.”"
+  },
+  {
+   "page": "guides/gemtech-lunar-9/index.html",
+   "warn": "“ALWAYS CONSULT WITH AND FOLLOW THE WARNINGS AND INSTRUCTIONS IN THE OWNER’S MANUAL FOR YOUR SPECIFIC FIREARM.”"
+  },
+  {
+   "page": "guides/gemtech-lunar-9/index.html",
+   "warn": "“DIFFERENT MODELS HAVE VARYING REQUIREMENTS THAT ARE DETAILED ELSEWHERE IN THIS MANUAL.”"
+  },
+  {
+   "page": "guides/gemtech-nebula-5-7/index.html",
+   "warn": "“WARNING: NEVER FIRE “TRACER” AMMUNITION THROUGH YOUR SUPPRESSOR.”"
+  },
+  {
+   "page": "guides/gemtech-neutrino/index.html",
+   "warn": "“WARNING: NEVER FIRE “TRACER” AMMUNITION THROUGH YOUR SUPPRESSOR.”"
+  },
+  {
+   "page": "guides/gemtech-neutron-7-62/index.html",
+   "warn": "“WARNING: DO NOT USE NON JACKETED BULLETS SUCH AS 22LR WITH THE NEUTRON™ SUPPRESSOR.”"
+  },
+  {
+   "page": "guides/glock-17/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/glock-19/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/glock-26/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/glock-43/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/glock-43x-mos/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/glock-43x/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/glock-44/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/glock-48/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/glock/index.html",
+   "warn": "“Always wear safety glasses when disassembling your GLOCK pistol to protect your eyes from serious injury that could be caused by components that are under pressure, such as springs.”"
+  },
+  {
+   "page": "guides/griffin-armament-dual-lok-5-am/index.html",
+   "warn": "“Material temperatures can reach in excess of 1000°F under normal use.”"
+  },
+  {
+   "page": "guides/heckler-koch-sp5/index.html",
+   "warn": "“ALL NFA RULES APPLY.”"
+  },
+  {
+   "page": "guides/heckler-koch-vp9/index.html",
+   "warn": "“The firearm is not empty or unloaded until the magazine is removed and the chamber is clear.”"
+  },
+  {
+   "page": "guides/heckler-koch-vp9cc/index.html",
+   "warn": "“To unload and clear your pistol, you MUST proceed in this order.”"
+  },
+  {
+   "page": "guides/heckler-koch-vp9sk/index.html",
+   "warn": "“The firearm is not empty or unloaded until the magazine is removed and the chamber is clear.”"
+  },
+  {
+   "page": "guides/henry-classic-lever-h001/index.html",
+   "warn": "“KEEP ALL AMMUNITION AWAY FROM THE CLEANING AREA.”"
+  },
+  {
+   "page": "guides/henry-golden-boy/index.html",
+   "warn": "“NEVER TEST THE MECHANICAL FUNCTION OF YOUR RIFLE WITH LIVE AMMUNITION.”"
+  },
+  {
+   "page": "guides/henry-homesteader/index.html",
+   "warn": "“ALWAYS ASSUME THE CHAMBER IS LOADED, EVEN AFTER REMOVING THE MAGAZINE FROM THE RECEIVER.”"
+  },
+  {
+   "page": "guides/heritage-barkeep/index.html",
+   "warn": "“NEVER ATTEMPT TO DISASSEMBLE OR CLEAN A LOADED FIREARM. DOING SO CAN RESULT IN SERIOUS BODILY INJURY OR DEATH.”"
+  },
+  {
+   "page": "guides/heritage-roscoe/index.html",
+   "warn": "“DO NOT ATTEMPT TO CLOSE THE CYLINDER WITH THE HAMMER COCKED. DO NOT SWING OR SLAM THE CYLINDER FORCIBLY INTO PLACE WITH THE HAMMER COCKED. DOING ANY OF THESE ACTIONS COULD DAMAGE THE REVOLVER MECHANISM.”"
+  },
+  {
+   "page": "guides/heritage-rough-rider-big-bore/index.html",
+   "warn": "“Do not eject unfired cartridges onto any surface where the cartridge primer might strike a solid object. This can cause the cartridge to discharge.”"
+  },
+  {
+   "page": "guides/heritage-rough-rider-big-bore/index.html",
+   "warn": "“Make certain that your revolver is pointed in a safe direction and slowly lower the hammer to the resting position. Take your Rough Rider to a competent gunsmith.”"
+  },
+  {
+   "page": "guides/heritage-rough-rider/index.html",
+   "warn": "“NEVER ATTEMPT TO DISASSEMBLE OR CLEAN A LOADED FIREARM. DOING SO CAN RESULT IN SERIOUS BODILY INJURY OR DEATH.”"
+  },
+  {
+   "page": "guides/hi-point-995ts-carbine/index.html",
+   "warn": "“Your Hi-Point carbine does not have a magazine disconnect and will still fire with the magazine removed.”"
+  },
+  {
+   "page": "guides/hi-point-c9/index.html",
+   "warn": "“Although your Hi-Point pistol has a magazine disconnect, it is a mechanical device, which could fail. Never rely on a magazine disconnect and always retract the slide by grasping it at the serrated area at the rear of the slide and pulling it fully to the rear, and then visually and physically (with your finger) check to make sure there is not a cartridge in the chamber.”"
+  },
+  {
+   "page": "guides/hi-point-hp-15/index.html",
+   "warn": "“Your Hi-Point HP-15 does not have a magazine disconnect and will still fire with the magazine removed.”"
+  },
+  {
+   "page": "guides/hi-point-jhp-45/index.html",
+   "warn": "“Although your Hi-Point pistol has a chamber observation port, you should never rely solely on the chamber observation port or your memory to determine whether your Hi-Point pistol is loaded or unloaded. Always remove the magazine, fully retract and lock open the slide and then visually and physically (with your finger) check to make sure there is not a cartridge in the chamber.”"
+  },
+  {
+   "page": "guides/howa-1500/index.html",
+   "warn": "“2. It is recommended that you always empty the magazine by the method described above. Do not empty the magazine by cycling the bolt, since this process involves feeding cartridges into the chamber, and introduces an additional risk of an accidental firing.”"
+  },
+  {
+   "page": "guides/iwi-masada/index.html",
+   "warn": "“It may be difficult to see into the chamber area because of poor lighting or carbon buildup in the gun.”"
+  },
+  {
+   "page": "guides/iwi-tavor-sar/index.html",
+   "warn": "“You must not “think” the chamber is empty, you must KNOW it is empty, because if you are wrong, death or serious injury may result.”"
+  },
+  {
+   "page": "guides/kel-tec-p11/index.html",
+   "warn": "“Do not trust the extractor to clear the chamber, look and feel.”"
+  },
+  {
+   "page": "guides/kel-tec-p11/index.html",
+   "warn": "“Never touch the trigger when working the slide.”"
+  },
+  {
+   "page": "guides/kel-tec-p32/index.html",
+   "warn": "“Do not trust the extractor to clear the chamber, look and feel.”"
+  },
+  {
+   "page": "guides/kel-tec-pf9/index.html",
+   "warn": "“Never touch the trigger when working the slide.”"
+  },
+  {
+   "page": "guides/kel-tec-pmr-30/index.html",
+   "warn": "“Do not trust the extractor to clear the chamber, always look and feel.”"
+  },
+  {
+   "page": "guides/kel-tec-pmr-30/index.html",
+   "warn": "“NEVER DROP THE HAMMER WITH THE SLIDE ASSEMBLY REMOVED FROM THE GRIP ASSEMBLY. This can damage the receiver.”"
+  },
+  {
+   "page": "guides/knights-armament-sr-15/index.html",
+   "warn": "“Never open or separate the upper receiver from the lower if a round is in the chamber or the rifle is loaded, as serious injury or death may occur as in the case of a hang-fire or cook-off with the receivers open or separated.”"
+  },
+  {
+   "page": "guides/knights-armament-sr-25/index.html",
+   "warn": "“Never open or separate the upper receiver from the lower if a round is in the chamber or the rifle is loaded, as serious injury or death may occur as in the case of a hang-fire or cook-off with the receivers open or separated.”"
+  },
+  {
+   "page": "guides/langdon-tactical-ltt-impact/index.html",
+   "warn": "“Keep your finger AWAY FROM THE TRIGGER and point the barrel in a SAFE direction.”"
+  },
+  {
+   "page": "guides/lone-wolf-dusk/index.html",
+   "warn": "“PISTOL IS CAPABLE OF FIRING WITHOUT A MAGAZINE.”"
+  },
+  {
+   "page": "guides/lone-wolf-elimin8r-45/index.html",
+   "warn": "“Be cautious! The suppressor will have become extremely hot after use and could cause burns or injury.”"
+  },
+  {
+   "page": "guides/lone-wolf-eliminator-22/index.html",
+   "warn": "“Be cautious! The suppressor will have become extremely hot after use and could cause burns or injury.”"
+  },
+  {
+   "page": "guides/lone-wolf-timberwolf/index.html",
+   "warn": "“WARNING: PISTOL IS CAPABLE OF FIRING WITHOUT A MAGAZINE.”"
+  },
+  {
+   "page": "guides/lone-wolf-timberwolf/index.html",
+   "warn": "“WHEN USING YOUR LITTLE FINGER TO CHECK THE CHAMBER, BE CERTAIN THAT THE SLIDE IS LOCKED IN THE OPEN POSITION.”"
+  },
+  {
+   "page": "guides/m110/index.html",
+   "warn": "“Never open or separate the upper receiver from the lower if a round is in the chamber or the rifle is loaded, as serious injury or death may occur as in the case of a hang-fire or cook-off with the receivers open or separated.”"
+  },
+  {
+   "page": "guides/m16/index.html",
+   "warn": "“Even with the bolt open after shooting, do not assume the rifle is unloaded. Always inspect the chamber, barrel, feed mechanism and magazine to be certain the rifle is completely unloaded.”"
+  },
+  {
+   "page": "guides/m16a2/index.html",
+   "warn": "“Even with the bolt open after shooting, do not assume the rifle is unloaded. Always inspect the chamber, barrel, feed mechanism and magazine to be certain the rifle is completely unloaded.”"
+  },
+  {
+   "page": "guides/m16a4/index.html",
+   "warn": "“Even with the bolt open after shooting, do not assume the rifle is unloaded. Always inspect the chamber, barrel, feed mechanism and magazine to be certain the rifle is completely unloaded.”"
+  },
+  {
+   "page": "guides/m4-carbine/index.html",
+   "warn": "“KEEP YOUR FIREARM POINTING IN A SAFE DIRECTION. DO NOT TOUCH TRIGGER AND KEEP HANDS AWAY FROM EJECTION PORT.”"
+  },
+  {
+   "page": "guides/m4/index.html",
+   "warn": "“KEEP YOUR FIREARM POINTING IN A SAFE DIRECTION. DO NOT TOUCH TRIGGER AND KEEP HANDS AWAY FROM EJECTION PORT.”"
+  },
+  {
+   "page": "guides/m4a1/index.html",
+   "warn": "“KEEP YOUR FIREARM POINTING IN A SAFE DIRECTION. DO NOT TOUCH TRIGGER AND KEEP HANDS AWAY FROM EJECTION PORT.”"
+  },
+  {
+   "page": "guides/magnum-research-bfr/index.html",
+   "warn": "“NEVER ATTEMPT TO REMOVE OR REPLACE A LOADED CYLINDER.”"
+  },
+  {
+   "page": "guides/magnum-research-bfr/index.html",
+   "warn": "“USE EXTREME CARE WHEN ATTEMPTING TO DECOCK THE REVOLVER AS THE THUMB SLIPPING DURING THIS PROCESS MAY RESULT IN AN ACCIDENTAL DISCHARGE IF THE TRIGGER IS HELD TO THE REAR.”"
+  },
+  {
+   "page": "guides/marlin-model-60/index.html",
+   "warn": "“Before cleaning your rifle, be certain it is completely unloaded, and the bolt has been removed.”"
+  },
+  {
+   "page": "guides/marlin-model-795/index.html",
+   "warn": "“Never attempt to wipe down or clean a loaded firearm. Follow instructions under “How to Unload” before cleaning.”"
+  },
+  {
+   "page": "guides/mk-16/index.html",
+   "warn": "“The FN SCAR 16S, 17S and 20S magazines are unique for the rifles and should not be used in other rifles. No other magazine type should be used in your rifles.”"
+  },
+  {
+   "page": "guides/mk-17/index.html",
+   "warn": "“The FN SCAR 16S, 17S and 20S magazines are unique for the rifles and should not be used in other rifles. No other magazine type should be used in your rifles.”"
+  },
+  {
+   "page": "guides/mossberg-590-shockwave/index.html",
+   "warn": "“Upon firing, recoil force will cause the firearm to move rearward and upward. Never hold the firearm at eye level and attempt to sight down the barrel.”"
+  },
+  {
+   "page": "guides/mossberg-maverick-sa/index.html",
+   "warn": "“During unloading, never allow your fingers or any other object to contact the trigger.”"
+  },
+  {
+   "page": "guides/nighthawk-custom-1911/index.html",
+   "warn": "“Until you pull the Slide back and check for a remaining round in the Chamber, the handgun is still LOADED and capable of firing a round.”"
+  },
+  {
+   "page": "guides/nighthawk-custom-1911/index.html",
+   "warn": "“WEAR SAFETY GLASSES AT ALL TIMES. Some parts are under spring tension.”"
+  },
+  {
+   "page": "guides/north-american-arms-black-widow/index.html",
+   "warn": "“The traditional half-cock (first hammer stop) position is not intended to serve as a safety”"
+  },
+  {
+   "page": "guides/north-american-arms-mini-revolver/index.html",
+   "warn": "“The traditional half-cock (first hammer stop) position is not intended to serve as a safety”"
+  },
+  {
+   "page": "guides/pedersoli-side-by-side-percussion-shotgun/index.html",
+   "warn": "“CAUTION: NEVER RELOAD A FIRED BARREL WITHOUT REMOVING CAP FROM THE OTHER.”"
+  },
+  {
+   "page": "guides/pietta-great-western-ii/index.html",
+   "warn": "“DO NOT EJECT UNFIRED CARTRIDGES ONTO ANY SURFACES WHERE THE CARTRIDGE PRIMER MIGHT STRIKE A SOLID OBJECT AND DISCHARGE THE CARTRIDGE.”"
+  },
+  {
+   "page": "guides/pietta-lemat/index.html",
+   "warn": "“ALWAYS MAKE SURE THE REVOLVER IS COMPLETELY UNLOADED BEFORE CLEANING.”"
+  },
+  {
+   "page": "guides/pietta-starr-da-1858/index.html",
+   "warn": "“THE STARR REVOLVER IS UNABLE TO BE MANUALLY COCKED BY THE HAMMER.”"
+  },
+  {
+   "page": "guides/primary-weapons-systems-bde22-ti/index.html",
+   "warn": "“TREAT ALL FIREARMS AS LOADED AT ALL TIMES.”"
+  },
+  {
+   "page": "guides/primary-weapons-systems-bde36-ti/index.html",
+   "warn": "“TREAT ALL FIREARMS AS LOADED AT ALL TIMES.”"
+  },
+  {
+   "page": "guides/primary-weapons-systems-bde45-ti/index.html",
+   "warn": "“TREAT ALL FIREARMS AS LOADED AT ALL TIMES.”"
+  },
+  {
+   "page": "guides/primary-weapons-systems-bde556-ti/index.html",
+   "warn": "“TREAT ALL FIREARMS AS LOADED AT ALL TIMES.”"
+  },
+  {
+   "page": "guides/primary-weapons-systems-bde556k-ti/index.html",
+   "warn": "“TREAT ALL FIREARMS AS LOADED AT ALL TIMES.”"
+  },
+  {
+   "page": "guides/q-jumbo-shrimp/index.html",
+   "warn": "“AS WITH ALL FIREARMS CLEANING AND MAINTENANCE, ALWAYS WEAR PROPER PERSONAL PROTECTIVE EQUIPMENT SUCH AS GLOVES AND SAFETY GLASSES.”"
+  },
+  {
+   "page": "guides/q-jumbo-shrimp/index.html",
+   "warn": "“ONLY USE FACTORY CERTIFIED SAAMI / C.I.P. AMMUNITION WITH THIS SILENCER.”"
+  },
+  {
+   "page": "guides/q-porq-chop/index.html",
+   "warn": "“AS WITH ALL FIREARMS CLEANING AND MAINTENANCE, ALWAYS WEAR PROPER PERSONAL PROTECTIVE EQUIPMENT SUCH AS GLOVES AND SAFETY GLASSES.”"
+  },
+  {
+   "page": "guides/q-porq-chop/index.html",
+   "warn": "“ONLY USE FACTORY CERTIFIED SAAMI / C.I.P. AMMUNITION WITH THIS SILENCER.”"
+  },
+  {
+   "page": "guides/q-short-chop/index.html",
+   "warn": "“AS WITH ALL FIREARMS CLEANING AND MAINTENANCE, ALWAYS WEAR PROPER PERSONAL PROTECTIVE EQUIPMENT SUCH AS GLOVES AND SAFETY GLASSES.”"
+  },
+  {
+   "page": "guides/q-short-chop/index.html",
+   "warn": "“ONLY USE FACTORY CERTIFIED SAAMI / C.I.P. AMMUNITION WITH THIS SILENCER.”"
+  },
+  {
+   "page": "guides/radical-firearms-rf-22lr/index.html",
+   "warn": "“NEVER ASSUME A FIREARM IS COMPLETELY UNLOADED AND IS SAFE. THIS IS ESPECIALLY TRUE OF RIMFIRE RIFLES.”"
+  },
+  {
+   "page": "guides/remington-870-express/index.html",
+   "warn": "“Even when the safety mechanism is engaged, careless handling can cause the firearm to fire.”"
+  },
+  {
+   "page": "guides/remington-870-express/index.html",
+   "warn": "“Look into the ejection port. Check the chamber and magazine to make sure there are no shells in the firearm.”"
+  },
+  {
+   "page": "guides/remington-870-fieldmaster/index.html",
+   "warn": "“Even when the safety mechanism is engaged, careless handling can cause the firearm to fire.”"
+  },
+  {
+   "page": "guides/remington-870-fieldmaster/index.html",
+   "warn": "“Look into the ejection port. Check the chamber and magazine to make sure there are no shells in the firearm.”"
+  },
+  {
+   "page": "guides/remington-870-tactical/index.html",
+   "warn": "“Even when the safety mechanism is engaged, careless handling can cause the firearm to fire.”"
+  },
+  {
+   "page": "guides/remington-870-tactical/index.html",
+   "warn": "“Look into the ejection port. Check the chamber and magazine to make sure there are no shells in the firearm.”"
+  },
+  {
+   "page": "guides/remington-870-wingmaster/index.html",
+   "warn": "“Even when the safety mechanism is engaged, careless handling can cause the firearm to fire.”"
+  },
+  {
+   "page": "guides/remington-870-wingmaster/index.html",
+   "warn": "“Look into the ejection port. Check the chamber and magazine to make sure there are no shells in the firearm.”"
+  },
+  {
+   "page": "guides/remington-model-597/index.html",
+   "warn": "“Even when the safety mechanism is engaged, careless handling can cause the firearm to fire.”"
+  },
+  {
+   "page": "guides/remington-model-597/index.html",
+   "warn": "“Removing the magazine from the rifle does not prevent the rifle from being fired.”"
+  },
+  {
+   "page": "guides/remington-model-7400/index.html",
+   "warn": "“Even when the safety mechanism is engaged, careless handling can cause the firearm to fire.”"
+  },
+  {
+   "page": "guides/retay-ace/index.html",
+   "warn": "“You should also wear eye protection when disassembling and cleaning your firearm to ensure that cleaning solvents and parts under tension do not come into contact with your eyes.”"
+  },
+  {
+   "page": "guides/revolver/index.html",
+   "warn": "“NEVER ATTEMPT TO DISASSEMBLE OR CLEAN A LOADED FIREARM. DOING SO CAN RESULT IN SERIOUS BODILY INJURY OR DEATH.”"
+  },
+  {
+   "page": "guides/rock-island-armory-1911-gi-standard/index.html",
+   "warn": "“NOTE: For bull-barreled pistols, proceed to number 4.”"
+  },
+  {
+   "page": "guides/rock-island-armory-1911-gi-standard/index.html",
+   "warn": "“NOTE: For bull-barreled pistols, proceed to number 4.”"
+  },
+  {
+   "page": "guides/rock-island-armory-1911-tactical-ii-fs/index.html",
+   "warn": "“NOTE: For bull-barreled pistols, proceed to number 4.”"
+  },
+  {
+   "page": "guides/rock-island-armory-1911-tactical-ii-fs/index.html",
+   "warn": "“NOTE: For bull-barreled pistols, proceed to number 4.”"
+  },
+  {
+   "page": "guides/rock-island-armory-rock-stainless-standard-fs-10mm/index.html",
+   "warn": "“NOTE: For bull-barreled pistols, proceed to number 4.”"
+  },
+  {
+   "page": "guides/rock-island-armory-rock-standard-stainless-cs-9mm/index.html",
+   "warn": "“NOTE: For bull-barreled pistols, proceed to number 4.”"
+  },
+  {
+   "page": "guides/rock-island-armory-rock-ultra/index.html",
+   "warn": "“NOTE: For bull-barreled pistols, proceed to number 4.”"
+  },
+  {
+   "page": "guides/rock-island-armory-rock-ultra/index.html",
+   "warn": "“NOTE: For bull-barreled pistols, proceed to number 4.”"
+  },
+  {
+   "page": "guides/rossi-gallery/index.html",
+   "warn": "“Always make sure the breech bolt will open in a safe direction and that the unfired cartridges will fall on a safe place. Cartridges ejecting from the chamber can cause injury.”"
+  },
+  {
+   "page": "guides/rossi-rio-bravo/index.html",
+   "warn": "“Always make sure the breech bolt will open in a safe direction and that the unfired cartridges will fall on a safe place. Cartridges ejecting from the chamber can cause injury.”"
+  },
+  {
+   "page": "guides/ruger-10-22-carbine/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-10-22-takedown/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-77-22/index.html",
+   "warn": "“Do not use a loaded cartridge as a “tool” to strip cartridges from the magazine.”"
+  },
+  {
+   "page": "guides/ruger-77-22/index.html",
+   "warn": "“Removing the magazine does not prevent the rifle from being fired!”"
+  },
+  {
+   "page": "guides/ruger-american-pistol/index.html",
+   "warn": "“This sequence must be followed exactly as outlined. Failure to do so can result in the chamber being unintentionally loaded with a live cartridge!”"
+  },
+  {
+   "page": "guides/ruger-ar-556/index.html",
+   "warn": "“The upper receiver will move forward once the pin is disengaged and could pinch your fingers if you are holding the magazine well.”"
+  },
+  {
+   "page": "guides/ruger-blackhawk/index.html",
+   "warn": "“Never remove, replace or carry a loaded cylinder that is not installed in a revolver. The cartridges can fire if their primers are struck.”"
+  },
+  {
+   "page": "guides/ruger-ec9s/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-hawkeye-african/index.html",
+   "warn": "“CAUTION: The firing pin assembly is intended to be a permanent assembly and should not be disassembled. The parts are under great spring pressure and if disassembled could fly apart with sufficient force to cause serious injury.”"
+  },
+  {
+   "page": "guides/ruger-hawkeye-alaskan/index.html",
+   "warn": "“CAUTION: The firing pin assembly is intended to be a permanent assembly and should not be disassembled. The parts are under great spring pressure and if disassembled could fly apart with sufficient force to cause serious injury.”"
+  },
+  {
+   "page": "guides/ruger-lc-carbine/index.html",
+   "warn": "“Always remove the grip frame prior to removing or swapping butt stock assemblies.”"
+  },
+  {
+   "page": "guides/ruger-lcp-ii/index.html",
+   "warn": "“This sequence must be followed exactly as outlined. Failure to do so can result in the chamber being unintentionally loaded with a live cartridge!”"
+  },
+  {
+   "page": "guides/ruger-lcp-max/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-lcp/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-lcr-357/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly. Never remove or install a loaded cylinder - it can fire if dropped or struck.”"
+  },
+  {
+   "page": "guides/ruger-lcr-38/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly. Never remove or install a loaded cylinder - it can fire if dropped or struck.”"
+  },
+  {
+   "page": "guides/ruger-lcrx/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly. Never remove or install a loaded cylinder - it can fire if dropped or struck.”"
+  },
+  {
+   "page": "guides/ruger-mark-ii/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly.”"
+  },
+  {
+   "page": "guides/ruger-mark-iii/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly.”"
+  },
+  {
+   "page": "guides/ruger-mark-iv/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-max-9/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-p89/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly.”"
+  },
+  {
+   "page": "guides/ruger-p95dao/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly.”"
+  },
+  {
+   "page": "guides/ruger-p95dpr/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly.”"
+  },
+  {
+   "page": "guides/ruger-p95pr/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly.”"
+  },
+  {
+   "page": "guides/ruger-pc-carbine/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly or assembly.”"
+  },
+  {
+   "page": "guides/ruger-pc-charger/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-precision-rifle/index.html",
+   "warn": "“Note that this manual applies only to certain serial numbers, which are listed on the cover of this manual.”"
+  },
+  {
+   "page": "guides/ruger-red-label-iii/index.html",
+   "warn": "“APPLICATION OF EXCESSIVE FORCE AT THIS POINT CAN RESULT IN BREAKAGE!”"
+  },
+  {
+   "page": "guides/ruger-red-label-iii/index.html",
+   "warn": "“The selective ejector mechanism only ejects fired shells. It does not eject live ammunition.”"
+  },
+  {
+   "page": "guides/ruger-red-label/index.html",
+   "warn": "“APPLICATION OF EXCESSIVE FORCE AT THIS POINT CAN RESULT IN BREAKAGE.”"
+  },
+  {
+   "page": "guides/ruger-red-label/index.html",
+   "warn": "“The selective ejector mechanism only ejects fired shells. It does not eject live ammunition.”"
+  },
+  {
+   "page": "guides/ruger-ruger-57/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-rxm/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-scout-rifle/index.html",
+   "warn": "“3. CHECK TO BE CERTAIN THAT THE CHAMBER IS EMPTY.”"
+  },
+  {
+   "page": "guides/ruger-security-380/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-security-9/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-security-six/index.html",
+   "warn": "“Do not eject live cartridges onto any surface where a primer might strike a solid object and discharge the cartridge”"
+  },
+  {
+   "page": "guides/ruger-security-six/index.html",
+   "warn": "“NEVER CLOSE OR OPEN THE CYLINDER WHILE THE HAMMER IS COCKED.”"
+  },
+  {
+   "page": "guides/ruger-sfar/index.html",
+   "warn": "“The upper receiver will pivot downwards once the pin is disengaged and could pinch your fingers if you are holding the magazine well.”"
+  },
+  {
+   "page": "guides/ruger-silent-sr/index.html",
+   "warn": "“Once fired, suppressors contain a great deal of lead residue.”"
+  },
+  {
+   "page": "guides/ruger-single-six/index.html",
+   "warn": "“Never remove, replace or carry a loaded cylinder that is not installed in a revolver. The cartridges can fire if their primers are struck.”"
+  },
+  {
+   "page": "guides/ruger-sr1911/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/ruger-sr1911/index.html",
+   "warn": "“Be sure you are following the correct instructions for your firearm.”"
+  },
+  {
+   "page": "guides/ruger-vaquero/index.html",
+   "warn": "“USE EXTREME CARE WHEN ATTEMPTING TO DECOCK THE REVOLVER, AS THE THUMB SLIPPING DURING THIS PROCESS CAN RESULT IN AN ACCIDENTAL DISCHARGE IF THE TRIGGER IS HELD TO THE REAR.”"
+  },
+  {
+   "page": "guides/ruger-wrangler/index.html",
+   "warn": "“Never remove, replace, or carry a loaded cylinder that is not installed in a revolver. The cartridges can fire if their primers are struck.”"
+  },
+  {
+   "page": "guides/rugged-suppressors-axial/index.html",
+   "warn": "“Always wear proper protective equipment while performing service/maintenance. Failure to do so could result in personal injury or death.”"
+  },
+  {
+   "page": "guides/rugged-suppressors-axial/index.html",
+   "warn": "“Never attempt to remove a hot suppressor without the proper protective gear. Allow the suppressor to cool before removal. Failure to do so could result in personal injury or death.”"
+  },
+  {
+   "page": "guides/rugged-surgex/index.html",
+   "warn": "“Failure to do so could result in serious personal injury or death.”"
+  },
+  {
+   "page": "guides/sako-90/index.html",
+   "warn": "“The firing pin can be decocked only when the bolt is in the closed position.”"
+  },
+  {
+   "page": "guides/sar-usa-sar9/index.html",
+   "warn": "“Past experiences have shown that accidents mostly happen at the time of cleaning the firearm.”"
+  },
+  {
+   "page": "guides/savage-64f/index.html",
+   "warn": "“KEEP YOUR FINGERS AWAY FROM THE TRIGGER.”"
+  },
+  {
+   "page": "guides/savage-64f/index.html",
+   "warn": "“LOOK AND FEEL! BE SURE THE CHAMBER AND MAGAZINE ARE COMPLETELY EMPTY – DO NOT ASSUME!”"
+  },
+  {
+   "page": "guides/savage-b22/index.html",
+   "warn": "“LOOK AND FEEL! BE SURE THE CHAMBER AND MAGAZINE ARE COMPLETELY EMPTY DO NOT ASSUME!”"
+  },
+  {
+   "page": "guides/sig-sauer-516g3/index.html",
+   "warn": "“REMOVING THE MAGAZINE FROM THE FIREARM DOES NOT PREVENT A CHAMBERED ROUND FROM BEING FIRED.”"
+  },
+  {
+   "page": "guides/sig-sauer-716-g2-dmr/index.html",
+   "warn": "“IF THE 716 DMR IS DROPPED WITH THE BOLT ASSEMBLY LOCKED TO THE REAR AND A LOADED MAGAZINE INSTALLED, IT COULD CHAMBER A ROUND.”"
+  },
+  {
+   "page": "guides/sig-sauer-hexium-300/index.html",
+   "warn": "“Never touch the suppressor when hot. Failure to comply may result in severe burns to unprotected skin.”"
+  },
+  {
+   "page": "guides/sig-sauer-hexium-556-inc/index.html",
+   "warn": "“Never touch the suppressor when hot. Failure to comply may result in severe burns to unprotected skin.”"
+  },
+  {
+   "page": "guides/sig-sauer-mcx-rattler/index.html",
+   "warn": "“IF THE WEAPON IS DROPPED WITH THE BOLT ASSEMBLY LOCKED TO THE REAR AND A LOADED MAGAZINE INSTALLED IT COULD CHAMBER A ROUND.”"
+  },
+  {
+   "page": "guides/sig-sauer-mcx-virtus/index.html",
+   "warn": "“THE BOLT CARRIER ASSEMBLY IS UNDER SPRING TENSION AND WILL SPRING FORWARD IF THE BOLT CATCH IS PRESSED, POSSIBLY CAUSING INJURY. DO NOT ALLOW THE BOLT CATCH TO BE PRESSED.”"
+  },
+  {
+   "page": "guides/sig-sauer-mcx/index.html",
+   "warn": "“IF THE WEAPON IS DROPPED WITH THE BOLT ASSEMBLY LOCKED TO THE REAR AND A LOADED MAGAZINE INSTALLED IT COULD CHAMBER A ROUND.”"
+  },
+  {
+   "page": "guides/sig-sauer-p211-gto/index.html",
+   "warn": "“PRIOR TO PERFORMING ANY MAINTENANCE ON THE FIREARM, READ AND UNDERSTAND THE OPERATOR’S MANUAL. ENSURE THAT THE FIREARM IS UNLOADED, CLEARED, AND THE MAGAZINE IS REMOVED. SAFETY GLASSES SHOULD BE WORN WHENEVER DISASSEMBLING, CLEANING, INSPECTING, OR ASSEMBLING A FIREARM.”"
+  },
+  {
+   "page": "guides/sig-sauer-p385/index.html",
+   "warn": "“REMOVING THE MAGAZINE FROM THE FIREARM DOES NOT PREVENT A CHAMBERED ROUND FROM BEING FIRED UNLESS THE FIREARM IS EQUIPPED WITH A MAGAZINE DISCONNECT MECHANISM.”"
+  },
+  {
+   "page": "guides/silencer-central-banish-22/index.html",
+   "warn": "“Visually and physically inspect the chamber to ensure the firearm is empty and unloaded. Engage the safety.”"
+  },
+  {
+   "page": "guides/silencer-central-banish-556/index.html",
+   "warn": "“If you are at all unsure as to the proper procedures to ensure that your firearm is unloaded, please consult your firearm user’s manual/instructions and/or contact a properly licensed dealer or the manufacturer of your firearm.”"
+  },
+  {
+   "page": "guides/silencer-central-banish-hnt-30/index.html",
+   "warn": "“If you are at all unsure as to the proper procedures to ensure that your firearm is unloaded, please consult your firearm user’s manual/instructions and/or contact a properly licensed dealer or the manufacturer of your firearm.”"
+  },
+  {
+   "page": "guides/silencerco-maxim-9/index.html",
+   "warn": "“Do not obstruct the ejection port while unloading; doing so can interfere with ejecting the cartridge.”"
+  },
+  {
+   "page": "guides/silencerco-maxim-9/index.html",
+   "warn": "“WARNING: THE MAXIM 9 CAN BE FIRED WITHOUT A MAGAZINE INSERTED.”"
+  },
+  {
+   "page": "guides/smith-wesson-5906/index.html",
+   "warn": "“ALWAYS ENSURE THAT THE FIREARM IS UNLOADED BEFORE INSPECTING, DISASSEMBLING OR ASSEMBLING.”"
+  },
+  {
+   "page": "guides/smith-wesson-csx/index.html",
+   "warn": "“ALWAYS ENSURE THAT THE FIREARM IS UNLOADED BEFORE INSPECTING, DISASSEMBLING OR ASSEMBLING.”"
+  },
+  {
+   "page": "guides/smith-wesson-csx/index.html",
+   "warn": "“WEAR SAFETY GLASSES EVERY TIME YOU ASSEMBLE OR DISASSEMBLE YOUR FIREARM.”"
+  },
+  {
+   "page": "guides/smith-wesson-model-1854/index.html",
+   "warn": "“NEVER CARRY, HANDLE OR TRANSPORT THE MODEL 1854 RIFLE WITH A CARTRIDGE IN THE CHAMBER AND THE HAMMER RESTING ON THE REAR OF THE BOLT WHERE THE FIRING PIN IS LOCATED.”"
+  },
+  {
+   "page": "guides/smith-wesson-model-1854/index.html",
+   "warn": "“REMOVING THE MAGAZINE TUBE FROM THE “SHORT-ACTION” MODEL 1854 RIFLES DOES NOT UNLOAD THE CHAMBER OR RECEIVER.”"
+  },
+  {
+   "page": "guides/smith-wesson-model-1917-classic/index.html",
+   "warn": "“You must always control the hammer with your thumbs when decocking the handgun.”"
+  },
+  {
+   "page": "guides/smith-wesson-model-22-classic/index.html",
+   "warn": "“NEVER ATTEMPT TO DETERMINE WHETHER A REVOLVER IS LOCKED OR UNLOCKED BY PULLING THE TRIGGER.”"
+  },
+  {
+   "page": "guides/smith-wesson-model-22-classic/index.html",
+   "warn": "“You must always control the hammer with your thumbs when decocking the handgun.”"
+  },
+  {
+   "page": "guides/smith-wesson-model-41/index.html",
+   "warn": "“NEVER PLACE YOUR FINGER ON THE TRIGGER OR IN THE TRIGGER GUARD WHILE YOU REMOVE THE MAGAZINE. DOING SO COULD CAUSE THE HANDGUN TO FIRE.”"
+  },
+  {
+   "page": "guides/smith-wesson-model-41/index.html",
+   "warn": "“WARNING: DO NOT DRY FIRE THE MODEL 41 PISTOL, AS DAMAGE TO THE PISTOL MAY RESULT.”"
+  },
+  {
+   "page": "guides/smith-wesson-mp15-sport-ii/index.html",
+   "warn": "“REMOVING THE MAGAZINE FROM A SMITH &amp; WESSON® M&amp;P® RIFLE DOES NOT UNLOAD THE CHAMBER.”"
+  },
+  {
+   "page": "guides/smith-wesson-mp15-sport-iii/index.html",
+   "warn": "“REMOVING THE MAGAZINE FROM A SMITH &amp; WESSON® M&amp;P® RIFLE DOES NOT UNLOAD THE CHAMBER.”"
+  },
+  {
+   "page": "guides/smith-wesson-mp22-compact/index.html",
+   "warn": "“Never use a cartridge not specifically designated for use in your firearm. The wrong type of ammunition may exceed the capability of your firearm and may damage or even rupture your firearm.”"
+  },
+  {
+   "page": "guides/smith-wesson-mp22-magnum/index.html",
+   "warn": "“NEVER USE CARTRIDGES OTHER THAN THOSE DESIGNATED BY THE MARKING ON THE FIREARM.”"
+  },
+  {
+   "page": "guides/smith-wesson-mp22-magnum/index.html",
+   "warn": "“THE M&amp;P® 22 MAGNUM PISTOL CAN BE FIRED WHEN THE MAGAZINE IS REMOVED FROM THE PISTOL.”"
+  },
+  {
+   "page": "guides/smith-wesson-mp9-shield/index.html",
+   "warn": "“NEVER USE AMMUNITION OF THE INCORRECT GAUGE OR CALIBER. USING AMMUNITION OF THE INCORRECT GAUGE OR CALIBER MAY CAUSE DAMAGE TO YOUR FIREARM AND POSSIBLE SERIOUS INJURY TO YOU AND TO OTHERS.”"
+  },
+  {
+   "page": "guides/smith-wesson-sw1911/index.html",
+   "warn": "“The recoil spring is under pressure. You must control the spring and plunger to prevent it from flying out and causing injury.”"
+  },
+  {
+   "page": "guides/springfield-armory-1911-garrison/index.html",
+   "warn": "“Before performing any cleaning or maintenance, make sure the firearm is completely unloaded (this includes the magazine and chamber). Wear eye protection.”"
+  },
+  {
+   "page": "guides/springfield-armory-1911-garrison/index.html",
+   "warn": "“Never allow live ammunition in the area while you are maintaining your firearm.”"
+  },
+  {
+   "page": "guides/springfield-armory-911/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-echelon/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-emp/index.html",
+   "warn": "“BE SAFE! Be sure pistol is unloaded before beginning disassembly! Wear eye protection, gun contains spring-loaded parts.”"
+  },
+  {
+   "page": "guides/springfield-armory-hellcat/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-hellion/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-kuna/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-boundary/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-boundary/index.html",
+   "warn": "“POINT GUN IN SAFE DIRECTION WHILE KEEPING FINGER OFF THE TRIGGER.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-heatseeker/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-heatseeker/index.html",
+   "warn": "“POINT GUN IN SAFE DIRECTION WHILE KEEPING FINGER OFF THE TRIGGER.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-krg/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-krg/index.html",
+   "warn": "“POINT GUN IN SAFE DIRECTION WHILE KEEPING FINGER OFF THE TRIGGER.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-redline/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-redline/index.html",
+   "warn": "“POINT GUN IN SAFE DIRECTION WHILE KEEPING FINGER OFF THE TRIGGER.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-rimfire/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-model-2020-rimfire/index.html",
+   "warn": "“CAUTION: Never allow live ammunition in the area while you are maintaining your firearms.”"
+  },
+  {
+   "page": "guides/springfield-armory-range-officer/index.html",
+   "warn": "“Before performing any cleaning or maintenance, make sure the firearm is completely unloaded (this includes the magazine and chamber). Wear eye protection.”"
+  },
+  {
+   "page": "guides/springfield-armory-range-officer/index.html",
+   "warn": "“Never allow live ammunition in the area while you are maintaining your firearm.”"
+  },
+  {
+   "page": "guides/springfield-armory-ronin-1911/index.html",
+   "warn": "“Before performing any cleaning or maintenance, make sure the firearm is completely unloaded (this includes the magazine and chamber). Wear eye protection.”"
+  },
+  {
+   "page": "guides/springfield-armory-ronin-1911/index.html",
+   "warn": "“Never allow live ammunition in the area while you are maintaining your firearm.”"
+  },
+  {
+   "page": "guides/springfield-armory-sa-16a2/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-sa-35/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-saint/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-xd-9-4in/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/springfield-armory-xd-e/index.html",
+   "warn": "“ALWAYS REMEMBER THE FIREARM IS ABLE TO FIRE WITH OR WITHOUT THE MAGAZINE IN PLACE.”"
+  },
+  {
+   "page": "guides/staccato-compact-hd-c3-6/index.html",
+   "warn": "“Remove any live ammunition and unload all magazines from the area before disassembling your Staccato 2011 HD pistol to minimize the risk of a negligent discharge.”"
+  },
+  {
+   "page": "guides/staccato-hd-c4x/index.html",
+   "warn": "“Remove any live ammunition and unload all magazines from the area before disassembling your Staccato 2011 HD pistol to minimize the risk of a negligent discharge.”"
+  },
+  {
+   "page": "guides/staccato-hd-p4-5/index.html",
+   "warn": "“Remove any live ammunition and unload all magazines from the area before disassembling your Staccato 2011 HD pistol to minimize the risk of a negligent discharge.”"
+  },
+  {
+   "page": "guides/staccato-hd-p4/index.html",
+   "warn": "“Remove any live ammunition and unload all magazines from the area before disassembling your Staccato 2011 HD pistol to minimize the risk of a negligent discharge.”"
+  },
+  {
+   "page": "guides/staccato-hd-p4x/index.html",
+   "warn": "“Remove any live ammunition and unload all magazines from the area before disassembling your Staccato 2011 HD pistol to minimize the risk of a negligent discharge.”"
+  },
+  {
+   "page": "guides/stag-arms-stag-15/index.html",
+   "warn": "“WARNING: NEVER ASSUME THAT THE CHAMBER IS EMPTY UNTIL YOU HAVE VISUALLY EXAMINED IT AND SEE THAT IT IS EMPTY.”"
+  },
+  {
+   "page": "guides/stag-arms-stag-15/index.html",
+   "warn": "“WARNING: THE STEPS IN UNLOADING YOUR FIREARM MUST BE FOLLOWED IN THE EXACT ORDER GIVEN. THE MAGAZINE MUST BE REMOVED BEFORE THE CHAMBER IS INSPECTED. IF YOU CLEAR THE CHAMBER BEFORE REMOVING THE MAGAZINE, YOU MAY REMOVE ONE CARTRIDGE FROM THE CHAMBER AND THEN, UPON CLOSING THE BOLT, CHAMBER ANOTHER CARTRIDGE FROM THE MAGAZINE. THE FIREARM WILL STILL BE LOADED. REMEMBER THAT A CARTRIDGE IN THE CHAMBER CAN STILL BE FIRED EVEN AFTER THE MAGAZINE IS REMOVED.”"
+  },
+  {
+   "page": "guides/stevens-320/index.html",
+   "warn": "“ALTHOUGH CYCLING THE ACTION LOADS AND EJECTS SHELLS IN THE MAGAZINE AND CHAMBER, IT IS NOT A SUBSTITUTE FOR ACTUALLY LOOKING AND FEELING WITH YOUR FINGERS THAT THE SHOTGUN IS INDEED EMPTY!”"
+  },
+  {
+   "page": "guides/stevens-320/index.html",
+   "warn": "“IF A ‘CLICK’ IS NOT HEARD AND THE SAFETY BUTTON DOES NOT POSITIVELY ‘SNAP’ INTO PLACE, DO NOT USE THE SHOTGUN.”"
+  },
+  {
+   "page": "guides/stevens-555/index.html",
+   "warn": "“NEVER PUT YOUR FACE IN CLOSE PROXIMITY (OR IN LINE) WITH THE CHAMBERS WHEN OPENING THE ACTION.”"
+  },
+  {
+   "page": "guides/stevens-555/index.html",
+   "warn": "“THE SAFETY ON YOUR SHOTGUN IS MANUAL AND NOT AUTOMATIC.”"
+  },
+  {
+   "page": "guides/steyr-arms-ssg-08/index.html",
+   "warn": "“Before cleaning unload the weapon and conduct safety check.”"
+  },
+  {
+   "page": "guides/stoeger-coach-gun/index.html",
+   "warn": "“DO NOT SHOOT STEEL SHOT THROUGH A FULL CHOKED BARREL”"
+  },
+  {
+   "page": "guides/stoeger-condor/index.html",
+   "warn": "“DO NOT SHOOT STEEL SHOT THROUGH A FULL CHOKED BARREL”"
+  },
+  {
+   "page": "guides/stoeger-m3000/index.html",
+   "warn": "“PUT THE MANUAL SAFETY IN THE &quot;ON&quot; OR &quot;SAFE&quot; POSITION.”"
+  },
+  {
+   "page": "guides/stoeger-m3500/index.html",
+   "warn": "“PUT THE MANUAL SAFETY IN THE &quot;ON&quot; OR &quot;SAFE&quot; POSITION.”"
+  },
+  {
+   "page": "guides/stoeger-m3k-3-gun/index.html",
+   "warn": "“PUT THE MANUAL SAFETY IN THE &quot;ON&quot; OR &quot;SAFE&quot; POSITION.”"
+  },
+  {
+   "page": "guides/stoeger-str-9/index.html",
+   "warn": "“WARNING: This pistol can fire whenever a live round is in the chamber, even if the magazine is empty or has been removed.”"
+  },
+  {
+   "page": "guides/syren-l4s-sporting/index.html",
+   "warn": "“Never take someone’s word that the gun is unloaded, but always check it yourself with your fingers off the trigger and the gun pointed in a safe direction.”"
+  },
+  {
+   "page": "guides/tactical-solutions-axiom/index.html",
+   "warn": "“NEVER CLEAN, LUBRICATE, DISASSEMBLE, REASSEMBLE OR WORK ON ANY FIREARM WHILE IT IS LOADED.”"
+  },
+  {
+   "page": "guides/taurus-605/index.html",
+   "warn": "“Spent cases will be hot and may have sharp edges. Exercise caution when removing the cases or injury may occur.”"
+  },
+  {
+   "page": "guides/taurus-692/index.html",
+   "warn": "“Spent cases will be hot and may have sharp edges. Exercise caution when removing the cases or injury may occur.”"
+  },
+  {
+   "page": "guides/taurus-85/index.html",
+   "warn": "“Spent cases will be hot and may have sharp edges. Exercise caution when removing the cases or injury may occur.”"
+  },
+  {
+   "page": "guides/taurus-856-defender/index.html",
+   "warn": "“Spent cases will be hot and may have sharp edges. Exercise caution when removing the cases or injury may occur.”"
+  },
+  {
+   "page": "guides/taurus-856/index.html",
+   "warn": "“Spent cases will be hot and may have sharp edges. Exercise caution when removing the cases or injury may occur.”"
+  },
+  {
+   "page": "guides/taurus-92/index.html",
+   "warn": "“After removing the magazine, always check the chamber and make sure it is empty.”"
+  },
+  {
+   "page": "guides/taurus-942/index.html",
+   "warn": "“Spent cases will be hot and may have sharp edges. Exercise caution when removing the cases or injury may occur.”"
+  },
+  {
+   "page": "guides/taurus-g3/index.html",
+   "warn": "“After removing the magazine, always check the chamber and make sure it is empty.”"
+  },
+  {
+   "page": "guides/taurus-g3c/index.html",
+   "warn": "“After removing the magazine, always check the chamber and make sure it is empty.”"
+  },
+  {
+   "page": "guides/taurus-pt1911/index.html",
+   "warn": "“After removing the magazine, always check the chamber and make sure it is empty.”"
+  },
+  {
+   "page": "guides/taurus-raging-hunter/index.html",
+   "warn": "“Spent cases will be hot and may have sharp edges. Exercise caution when removing the cases or injury may occur.”"
+  },
+  {
+   "page": "guides/taurus-rpc/index.html",
+   "warn": "“NEVER ATTEMPT TO DISASSEMBLE OR CLEAN A LOADED FIREARM. DOING SO CAN RESULT IN SERIOUS BODILY INJURY OR DEATH.”"
+  },
+  {
+   "page": "guides/taurus-th9/index.html",
+   "warn": "“After removing the magazine, always check the chamber and make sure it is empty.”"
+  },
+  {
+   "page": "guides/taurus-ttx22/index.html",
+   "warn": "“Do not install the suppressor on a firearm with a closed action.”"
+  },
+  {
+   "page": "guides/taurus-ttx22/index.html",
+   "warn": "“Use outside these specifications could result in bodily injury, death and property damage.”"
+  },
+  {
+   "page": "guides/taurus-ttx30/index.html",
+   "warn": "“Do not install the suppressor on a firearm with a closed action.”"
+  },
+  {
+   "page": "guides/taurus-ttx30/index.html",
+   "warn": "“Use outside of these specifications could result in bodily injury, death and property damage.”"
+  },
+  {
+   "page": "guides/taurus-ttx9c/index.html",
+   "warn": "“Do not install the suppressor on a firearm with a closed action.”"
+  },
+  {
+   "page": "guides/taurus-ttx9c/index.html",
+   "warn": "“Use outside of these specifications could result in bodily injury, death and property damage.”"
+  },
+  {
+   "page": "guides/taurus-tx22/index.html",
+   "warn": "“After removing the magazine, always check the chamber and make sure it is empty.”"
+  },
+  {
+   "page": "guides/taylors-co-1873-cattleman/index.html",
+   "warn": "“THE CYLINDER BASE PIN SAFETY IS A MANUAL SAFETY. The cylinder base pin safety device will only work if the user properly engages it by carefully following these instructions. This revolver does not have an “automatic” safety; therefore, the safety is not always on and must be engaged by the user.”"
+  },
+  {
+   "page": "guides/taylors-co-1873-cattleman/index.html",
+   "warn": "“To do this, move the hammer rearward to the half cock (loading) position and open the loading gate. Then, slowly rotate the cylinder one complete revolution, take care to ensure each of the six chambers is empty.”"
+  },
+  {
+   "page": "guides/taylors-co-colt-1862-pocket-navy/index.html",
+   "warn": "“Treat a misfire or failure to fire as though the revolver can fire at any time.”"
+  },
+  {
+   "page": "guides/taylors-co-tc73/index.html",
+   "warn": "“WHEN UNLOADING YOUR RIFLE, ALWAYS KEEP THE MUZZLE POINTED IN A SAFE DIRECTION AND YOUR FINGERS AWAY FROM THE TRIGGER.”"
+  },
+  {
+   "page": "guides/thompson-center-encore-rifle-shotgun/index.html",
+   "warn": "“ANY TIME THAT YOU HANDLE AN ENCORE®, OPEN THE ACTION AND ENSURE THAT IT IS UNLOADED.”"
+  },
+  {
+   "page": "guides/thompson-center-g2-contender/index.html",
+   "warn": "“ANY TIME THAT YOU HANDLE A G2 CONTENDER®, OPEN THE ACTION AND ENSURE THAT IT IS UNLOADED.”"
+  },
+  {
+   "page": "guides/thompson-center-hawken/index.html",
+   "warn": "“Never attempt to clean or disassemble a charged or primed muzzleloading firearm.”"
+  },
+  {
+   "page": "guides/tikka-t1x/index.html",
+   "warn": "“Keep your finger AWAY FROM THE TRIGGER and point the barrel in a SAFE direction.”"
+  },
+  {
+   "page": "guides/tikka-t3x-lite/index.html",
+   "warn": "“Keep your finger AWAY FROM THE TRIGGER and point the barrel in a SAFE direction.”"
+  },
+  {
+   "page": "guides/traditions-1873-frontier/index.html",
+   "warn": "“ALWAYS KEEP AN EMPTY CHAMBER BELOW THE HAMMER DURING TRANSPORTATION OR STORAGE.”"
+  },
+  {
+   "page": "guides/traditions-1873-frontier/index.html",
+   "warn": "“Move the hammer rearward to the half cock (loading) position and open the loading gate fully.”"
+  },
+  {
+   "page": "guides/tristar-viper-g2/index.html",
+   "warn": "“Wear eye protection during disassembly and cleaning.”"
+  },
+  {
+   "page": "guides/uberti-1847-walker/index.html",
+   "warn": "“Treat a misfire or failure to fire as though the revolver can fire at any time.”"
+  },
+  {
+   "page": "guides/uberti-1851-navy/index.html",
+   "warn": "“Treat a misfire or failure to fire as though the revolver can fire at any time.”"
+  },
+  {
+   "page": "guides/uberti-1858-new-army/index.html",
+   "warn": "“Treat a misfire or failure to fire as though the revolver can fire at any time.”"
+  },
+  {
+   "page": "guides/uberti-1860-army/index.html",
+   "warn": "“Treat a misfire or failure to fire as though the revolver can fire at any time.”"
+  },
+  {
+   "page": "guides/uberti-1873-cattleman/index.html",
+   "warn": "“Every model has a safety (first cock position) machined into the hammer. This is a voluntary safety and not an automatic safety;”"
+  },
+  {
+   "page": "guides/uberti-stallion/index.html",
+   "warn": "“Make certain you have the exact caliber cartridges matching the exact caliber of your revolver.”"
+  },
+  {
+   "page": "guides/us-palm-eos-ak/index.html",
+   "warn": "“If suppressor must be removed or installed when hot, protective gloves should be worn.”"
+  },
+  {
+   "page": "guides/us-palm-storm-cat4/index.html",
+   "warn": "“THIS FIREARM WILL FIRE WITH THE MAGAZINE REMOVED IF THERE IS A CARTRIDGE IN THE CHAMBER AND THE TRIGGER IS PULLED.”"
+  },
+  {
+   "page": "guides/volquartsen-mamba-tf/index.html",
+   "warn": "“Always unload a firearm before cleaning, lubrication, disassembly, or assembly.”"
+  },
+  {
+   "page": "guides/vudoo-gun-works-v-22-apparition/index.html",
+   "warn": "“ALWAYS MAKE SURE THE RIFLE IS POINTED IN A SAFE DIRECTION WHEN UNLOADING!”"
+  },
+  {
+   "page": "guides/vudoo-gun-works-v-22-apparition/index.html",
+   "warn": "“If the safety is &quot;off&quot; and the trigger is pulled, the rifle will fire.”"
+  },
+  {
+   "page": "guides/vudoo-gun-works-v-22-priest/index.html",
+   "warn": "“ALWAYS MAKE SURE THE RIFLE IS POINTED IN A SAFE DIRECTION WHEN UNLOADING!”"
+  },
+  {
+   "page": "guides/vudoo-gun-works-v-22-priest/index.html",
+   "warn": "“If the safety is &quot;off&quot; and the trigger is pulled, the rifle will fire.”"
+  },
+  {
+   "page": "guides/vudoo-gun-works-v-22-three-60/index.html",
+   "warn": "“ALWAYS MAKE SURE THE RIFLE IS POINTED IN A SAFE DIRECTION WHEN UNLOADING!”"
+  },
+  {
+   "page": "guides/vudoo-gun-works-v-22-three-60/index.html",
+   "warn": "“If the safety is &quot;off&quot; and the trigger is pulled, the rifle will fire.”"
+  },
+  {
+   "page": "guides/walther-ccp-m2/index.html",
+   "warn": "“ANY TIME YOU RELEASE THE SLIDE WHILE A MAGAZINE CONTAINING CARTRIDGES IS IN THE PISTOL, YOU WILL HAVE CHAMBERED A NEW ROUND IN THE PISTOL. THE PISTOL WILL BE READY TO FIRE.”"
+  },
+  {
+   "page": "guides/walther-ccp-m2/index.html",
+   "warn": "“NEVER DO ANYTHING BEYOND WHAT YOU ARE SPECIFICALLY”"
+  },
+  {
+   "page": "guides/walther-p38/index.html",
+   "warn": "“Remove the magazine. Make visual check that chamber is clear!”"
+  },
+  {
+   "page": "guides/walther-q5-match-steel-frame/index.html",
+   "warn": "“THE Q5 MATCH SF IS NOT EQUIPPED WITH A MAGAZINE DISCONNECT FEATURE.”"
+  },
+  {
+   "page": "guides/wilson-combat-bulwark/index.html",
+   "warn": "“Ensure there is no loaded ammunition in the work area.”"
+  },
+  {
+   "page": "guides/wilson-combat-cqb-elite-full-size/index.html",
+   "warn": "“Wear adequate eye protection when disassembling this or any handgun.”"
+  },
+  {
+   "page": "guides/wilson-combat-silent-bandit/index.html",
+   "warn": "“The Suppressor may become extremely hot after use. Never touch a hot suppressor as it can result in injury.”"
+  },
+  {
+   "page": "guides/wilson-combat-supergrade-commander-special/index.html",
+   "warn": "“Wear adequate eye protection when disassembling this or any handgun.”"
+  },
+  {
+   "page": "guides/wilson-combat-tactical-supergrade-full-size/index.html",
+   "warn": "“Wear adequate eye protection when disassembling this or any handgun.”"
+  },
+  {
+   "page": "guides/yhm-resonator-r2/index.html",
+   "warn": "“THE SUPPRESSOR CAN CAUSE SEVERE BURNS AND IGNITE FLAMMABLE MATERIALS.”"
+  },
+  {
+   "page": "guides/yhm-victra-20-modular/index.html",
+   "warn": "“Caution! The sound suppressor can become extremely hot after discharging your firearm!”"
+  },
+  {
+   "page": "guides/zastava-zpap92/index.html",
+   "warn": "“POINT MUZZLE IN SAFE DIRECTION!”"
+  }
+ ]
+}

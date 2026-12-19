@@ -40,6 +40,10 @@ import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSy
 import { tmpdir } from 'node:os';
 import { join, extname, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { forward, effectiveOf } from './lib/legal-20261219.mjs';
+// (2026-12-19, Darren's order site-legal-fixes-2026-12-19) the hand-made pages take that order's edits; every older page this check
+// holds a page to is carried forward through exactly those edits (checks/lib/legal-20261219.mjs, typed from the order) first
+const legalEff = () => { const e = effectiveOf(read('privacy.html')); return e && e.text; };
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -156,7 +160,7 @@ const css = read('assets/fonts/fonts.css') || '';
 {
   for (const f of FIXED) {
     const was = atBefore(f), now = read(f);
-    const want = was && was.split(FONT_OLD).length === 2 ? was.replace(FONT_OLD, () => FONT_NEW) : null;
+    const want = was && was.split(FONT_OLD).length === 2 ? forward(f, was.replace(FONT_OLD, () => FONT_NEW), legalEff()) : null;
     let d = -1; if (want && now && want !== now) { d = 0; while (want[d] === now[d]) d++; }
     ok('fixed', want != null && now === want, `${f} is ${BEFORE}'s bytes with only the font lines changed${d >= 0 ? ` (first difference at character ${d}: "${now.slice(d, d + 50)}")` : ''}`);
   }
@@ -229,8 +233,8 @@ let top12 = [];
   }
   note(`Popular guides (app ${appSrc.app.slice(0, 8)}, library ${appSrc.lib.slice(0, 8)}, ${guns.length} gun pages): ${top12.map(x => x.name).join(' | ')}`);
   const h = read('index.html');
-  const atLive = LF(git(SITE, ['show', LIVE_AT + ':index.html']).toString('utf8'));
-  ok('popular', h === atLive, `the home page is ${LIVE_AT}'s byte for byte (line endings set aside): its Popular guides and everything else unchanged`);
+  const atLive = forward('index.html', LF(git(SITE, ['show', LIVE_AT + ':index.html']).toString('utf8')), null);
+  ok('popular', h === atLive, `the home page is ${LIVE_AT}'s byte for byte (line endings set aside) but for the site-legal-fixes edits: its Popular guides and everything else unchanged`);
   const secs = h.match(/<section id="popular">/g) || [];
   if (ok('popular', secs.length === 1 && (h.match(/Popular guides/g) || []).length === 1, `the home page has one Popular guides section (${secs.length})`)) {
     const sec = popSection();
@@ -263,7 +267,7 @@ ok('hosts', addrs.length > 80, `the sitemap names the pages (${addrs.length})`);
 const touched = [...overlay.keys()].filter(p => /\.html$/.test(p)).map(p => '/' + p.replace(/index\.html$/, ''));
 const visits = PLANT ? [...new Set(['/', '/guides/', '/guides/glock-19/', '/guides/ar-15/', '/support.html', '/privacy.html', '/terms.html', ...touched].filter(a => addrs.includes(a))), '/get.html?stay=1'] : [...addrs, '/get.html?stay=1'];
 const T = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
-const wasLocal = new Map(FIXED.map(f => [f, (atBefore(f) || '').replace(FONT_OLD, () => FONT_NEW)]));
+const wasLocal = new Map(FIXED.map(f => [f, forward(f, (atBefore(f) || '').replace(FONT_OLD, () => FONT_NEW), legalEff())]));
 const server = createServer((req, res) => {
   const [rawPath, q = ''] = req.url.split('?');
   let p = decodeURIComponent(rawPath).replace(/^\/+/, ''); if (p === '' || p.endsWith('/')) p += 'index.html';

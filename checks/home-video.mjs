@@ -29,6 +29,8 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
+import { forward } from './lib/legal-20261219.mjs';
+const forwardLegal = (file, s) => forward(file, s, null);
 
 const BEFORE = '76b8ee6';    // main before the 2026-12-08 rework: the page whose video started by itself, muted
 const REWORK = 'c1a521f';    // main after the rework: the page that carried the 28-second clip
@@ -94,7 +96,11 @@ const FONT_NEW = '<link href="assets/fonts/fonts.css" rel="stylesheet">\n';
 const fontSwap = s => s.split(FONT_OLD).length === 2 ? s.replace(FONT_OLD, () => FONT_NEW) : '(the font lines are not there exactly once)';
 const POPULAR = / {2}<section id="popular">\n {4}<h2>Popular guides<\/h2>\n {4}<div class="rule"><\/div>\n {4}<ul class="poplist">\n(?: {6}<li><a href="guides\/[a-z0-9-]+\/">[^<\n]+<\/a><\/li>\n){12} {4}<\/ul>\n {4}<p class="popall"><a href="guides\/">All guides<\/a><\/p>\n {2}<\/section>\n\n/g;
 const POPULAR_CSS = '/* popular guides (2026-12-11): links to twelve guide pages, written by guidegen/guide-pages.mjs */\n.poplist{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 30px;max-width:900px}\n.poplist a{font-family:var(--mono);font-size:14px;letter-spacing:.03em}\n.popall{margin-top:24px;font-family:var(--mono);font-size:14px}\n';
-const prevLocal = fontSwap(lf(prevHtml));
+// Brought in line 2026-12-19 (Darren's order site-legal-fixes-2026-12-19, sections 1a and 5): the footer's not-affiliated line,
+// the RECALL NOTICES card and the request form's example-text colour. PREV's page is carried forward through exactly those
+// edits (checks/lib/legal-20261219.mjs, typed from the order) before it must remain, and it is the reference served for
+// "nothing moved", so the two pages compared differ by autoplay, the Guides link and the Popular guides section only.
+const prevLocal = forwardLegal('index.html', fontSwap(lf(prevHtml)));
 const popular = lf(html).match(POPULAR) || [];
 const minusAuto = popular.length === 1 && lf(html).split(POPULAR_CSS).length === 2 ? lf(html).replace(POPULAR_CSS, () => '').split('<video autoplay muted').join('<video muted').split(GUIDES_LINK).join('').replace(popular[0], () => '') : '(the Popular guides section or its three style rules are not there exactly once)';
 ok(lf(html) !== prevLocal && minusAuto === prevLocal, `nothing else on the page changed: byte for byte ${PREV}'s page (its fonts on the site) with only autoplay, the footer's Guides link and the Popular guides section and its style rules added`, minusAuto === prevLocal ? (lf(html) === prevLocal ? `identical to ${PREV}: autoplay was not added` : '') : 'the page differs from ' + PREV + ' beyond autoplay');

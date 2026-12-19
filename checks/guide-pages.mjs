@@ -152,12 +152,18 @@ const PLANTS = {
     go: () => overlay.set('guides/glock-20/index.html', read('guides/glock-17/index.html').replace(/&quot;guide&quot;:&quot;glock17&quot;,&quot;row&quot;:&quot;glock17&quot;/, '&quot;guide&quot;:&quot;glock20&quot;,&quot;row&quot;:&quot;glock20&quot;')) },
   // (2026-12-12) the family-cap plant (overcap) and the maker cap are retired with their rule: guide-pages-all takes the caps off.
   // A refused row getting a page. (2026-12-15, Darren's order fixed-gun-pages-2026-12-15 section 4: "The plant 'a refused row getting
-  // a page' now uses Gewehr 88") It was the Taurus GX2, which that order gives a page; now the Gewehr 88, the one row left on the
-  // refused list (held off the public site: its guide quotes a military manual). Its page is made from the Glock 19's with its own
-  // row, guide and picture address, the picture file standing in
-  refusedpage: { red: ['set', 'picture'], line: /^FAIL picture: guides\/various-gewehr-88\/index\.html: its row is not recorded as refused/m,
-    go: () => { const gid = LROW_PLANT().get('gewehr88').guideId; overlay.set('assets/guides/gewehr88.webp', readFileSync(join(SITE, 'assets/guides/g19.webp')));
-      overlay.set('guides/various-gewehr-88/index.html', read('guides/glock-19/index.html').replace(/&quot;guide&quot;:&quot;[^&]*&quot;,&quot;row&quot;:&quot;g19&quot;/, `&quot;guide&quot;:&quot;${gid}&quot;,&quot;row&quot;:&quot;gewehr88&quot;`).replace('<img src="/assets/guides/g19.webp"', '<img src="/assets/guides/gewehr88.webp"')); } },
+  // a page' now uses Gewehr 88") It was the Taurus GX2, then the Gewehr 88. (2026-12-19, Darren's order site-legal-fixes-2026-12-19
+  // section 6: the Gewehr 88 gets its page and comes off the refused list; "move the 'refused row' plant to a made-up row id") The
+  // row is now a made-up id no shelf carries, recorded as refused twice in the capture file the check reads; its page is made from
+  // the Glock 19's with that row and its picture address, the Glock 19's picture file standing in
+  // (2026-12-19, site-legal-fixes section 1b) a maker warning whose guide data holds its source, drawn without its source line
+  warncite: { red: ['words'], line: /^FAIL words: guides\/armalite-ar-10\/index\.html: step \d+ body is the guide's own, field by field/m,
+    go: () => { const p = 'guides/armalite-ar-10/index.html', t = read(p), m = t.match(/(<p class="warn">\u201c[^<]*\u201d)<cite>[^<]*<\/cite>(<\/p>)/); overlay.set(p, t.replace(m[0], () => m[1] + m[2])); } },
+  refusedpage: { red: ['set', 'picture'], line: /^FAIL picture: guides\/planted-refused-row\/index\.html: its row is not recorded as refused/m,
+    go: () => { const c = JSON.parse(read('guidegen/guide-capture.json')); c.refused = { ...(c.refused || {}), plantedrefusedrow: { times: 2, why: 'a made-up row for the refusedpage plant', at: '2026-12-19' } };
+      overlay.set('guidegen/guide-capture.json', JSON.stringify(c, null, 1) + '\n');
+      overlay.set('assets/guides/plantedrefusedrow.webp', readFileSync(join(SITE, 'assets/guides/g19.webp')));
+      overlay.set('guides/planted-refused-row/index.html', read('guides/glock-19/index.html').replace(/(&quot;guide&quot;:&quot;[^&]*&quot;,&quot;row&quot;:&quot;)g19&quot;/, '$1plantedrefusedrow&quot;').replace('<img src="/assets/guides/g19.webp"', '<img src="/assets/guides/plantedrefusedrow.webp"')); } },
   // (2026-12-15, fixed-gun-pages section 3) a new page whose picture carries no proof that the screen showed the row's own published
   // guide (the proof taken off the Taurus GX2's capture record, as a picture of a stand-in would have none)
   standin: { red: ['picture'], line: /^FAIL picture: guides\/taurus-gx2\/index\.html: its picture carries the proof that the screen walked the row's own published guide/m,
@@ -473,7 +479,7 @@ const READ = `(()=>{ const T=e=>e?e.textContent.replace(/\\s+/g,' ').trim():null
   return { h1:T(q('h1')), twin:T(q('.twin')), answer:T(q('.answer')), free:qa('p.free').map(T), gateHead:T(q('.gate h3')),
     gate:qa('.gate li').map(li=>({t:T(li.querySelector('.t')), s:T(li.querySelector('.s'))||''})), intro:T(q('.intro')),
     steps:qa('ol.steps>li').map(li=>({k:T(li.querySelector('.k')), title:T(li.querySelector('h3')),
-      parts:[...(li.querySelector('.body')||{children:[]}).children].map(e=>({cls:e.className, text:T(e.matches('blockquote')?e.querySelector('p'):e), cite:T(e.querySelector('cite')), h:T(e.querySelector('.noh'))}))})),
+      parts:[...(li.querySelector('.body')||{children:[]}).children].map(e=>({cls:e.className, text:T(e.matches('blockquote')?e.querySelector('p'):(c=>{c.querySelectorAll('cite').forEach(n=>n.remove());return c;})(e.cloneNode(true))), cite:T(e.querySelector('cite')), h:T(e.querySelector('.noh'))}))})),
     bodies:qa('.body').length, rest:qa('section h2').map(T), restItems:qa('.rest').map(l=>({tag:l.tagName, start:l.getAttribute('start'), items:[...l.children].map(T)})),
     restKeys:qa('.restk').map(T), quick:qa('.quick p').map(T), see:qa('section .k').map(T), notice:T(q('.notice')),
     video:(v=>v&&{autoplay:v.hasAttribute('autoplay'), preload:v.getAttribute('preload'), controls:v.hasAttribute('controls'), src:v.getAttribute('src'), poster:v.getAttribute('poster')})(q('video')),
@@ -495,7 +501,21 @@ function expParts(g, s, H) {
     if (s.box === 'limit') out.push({ cls: H.fsProhibits(s.quote) ? 'src no' : 'src', text: '\u201c' + s.quote + '\u201d', cite: H.fsWhoShow(g.make) + ' \u00b7 ' + H.citeShow(s.cite) });
     if (s.box === 'bilingual') out.push({ cls: 'src', text: '\u201c' + s.quote + '\u201d', cite: H.citeShow(s.cite) + ' \u00b7 ' + s.quoteLang }, { cls: 'trans', text: 'Our translation: ' + s.quoteEnglish });
   }
-  if (s.warn) out.push({ cls: 'warn', text: s.warnSrc === 'maker' ? '\u201c' + s.warn + '\u201d' : s.warn });
+  // (2026-12-19, Darren's order site-legal-fixes-2026-12-19 section 1b) a maker warning shows a source line when the guide's own
+  // data holds one: the cites of every cited quote anywhere in the guide (a quote and its cite, a "Do not" line and its source)
+  // that contains the warning word for word; exactly one cite, drawn as the app draws a cite. Otherwise no source line.
+  if (s.warn) {
+    let cite;
+    if (s.warnSrc === 'maker') {
+      const cites = new Set(), walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return;
+        if (typeof o.quote === 'string' && o.quote.includes(s.warn) && typeof o.cite === 'string' && o.cite) cites.add(o.cite);
+        if (o.no && typeof o.no.q === 'string' && o.no.q.includes(s.warn) && typeof o.no.src === 'string' && o.no.src) cites.add(o.no.src);
+        Object.values(o).forEach(walk); };
+      walk(g);
+      if (cites.size === 1) cite = H.citeShow([...cites][0]);
+    }
+    out.push({ cls: 'warn', text: s.warnSrc === 'maker' ? '\u201c' + s.warn + '\u201d' : s.warn, cite });
+  }
   return out;
 }
 

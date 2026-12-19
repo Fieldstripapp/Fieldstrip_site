@@ -57,7 +57,8 @@ const ITEM5 = "5. Limits. The app is provided as is. As far as the law allows, F
 const BACKUP_OLD = 'It writes a backup file to your Downloads folder';
 const BACKUP_NEW = ['On Android it writes a backup file to your Downloads folder.', 'On iPhone and iPad it saves it in the Files app, under On My iPhone or On My iPad, in the Fieldstrip folder.', 'Keep a copy somewhere safe, and restore it on a new phone from the same screen.'];
 // Release day (TIDY-UP.md): the terms page's version line, dated the day the store links went live.
-const TERMS_VERSION = 'VERSION 2 · NOVEMBER 26, 2026 · APPLIES TO THE FIELDSTRIP APP';
+// (2026-12-19, Darren's order site-legal-fixes-2026-12-19 section 3) the terms page carries the app's own version line, Version 3
+const TERMS_VERSION = 'VERSION 3 · SEPTEMBER 29, 2026 · APPLIES TO THE FIELDSTRIP APP';
 const BACKUP = "Use the app's own Backup → Save to Device. " + BACKUP_NEW.join(' ') + ' Keep that backup current — deleting the app without a backup deletes the data, and we hold no copy on any server.';
 
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
@@ -138,13 +139,14 @@ for (const [old, re] of [[REFUNDS_OLD, /Refunds\s+follow\s+Google\s+Play(?:'|’
 }
 
 // Release day, 2026-11-26 (TIDY-UP.md), the line that begins "release-day.": the terms page reads Version 2, dated the
-// day the new terms were first shown, and no longer reads Version 1.
+// day the new terms were first shown, and no longer reads Version 1. Changed on purpose 2026-12-19 (site-legal-fixes, section 3):
+// the page now carries the app's own terms and version line, Version 3, and no longer reads Version 1 or Version 2.
 {
   const terms = words(src['/terms.html']);
   const seen = terms.split(TERMS_VERSION).length - 1;
-  const old = terms.match(/VERSION\s+1\b[^·]*/gi) || [];
-  ok(seen === 1 && !old.length, `release-day. the terms page reads "${TERMS_VERSION}" and no longer reads VERSION 1`,
-    old.length ? 'still reads: ' + old.map(s => s.trim()).join(' , ') : seen !== 1 ? `the Version 2 line is there ${seen} times` : '');
+  const old = terms.match(/VERSION\s+[12]\b[^·]*/gi) || [];
+  ok(seen === 1 && !old.length, `release-day. the terms page reads "${TERMS_VERSION}" and no longer reads VERSION 1 or VERSION 2`,
+    old.length ? 'still reads: ' + old.map(s => s.trim()).join(' , ') : seen !== 1 ? `the Version 3 line is there ${seen} times` : '');
 }
 
 // The two store addresses are spelled exactly, everywhere they are written; no app-only addresses.
@@ -263,7 +265,7 @@ async function lookAtFoot(words) {
   await document.fonts.ready;
   const footer = document.querySelector('footer'), row = footer && footer.querySelector('.footrow'), tm = footer && footer.querySelector('.tmline');
   const out = { sideways: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth, row: row ? row.textContent : null,
-    tm: tm ? tm.textContent : null, tms: document.querySelectorAll('.tmline').length, written: document.body.textContent.split(words).length - 1, lines: [] };
+    tm: tm ? tm.textContent : null, tms: [...document.querySelectorAll('.tmline')].filter(e => e.textContent === words).length,   /* 2026-12-19: the footer's second quiet line (the not-affiliated sentence) shares the class; count the trademark line itself */ written: document.body.textContent.split(words).length - 1, lines: [] };
   if (row && tm) {
     const r = row.getBoundingClientRect(), t = tm.getBoundingClientRect(), cs = getComputedStyle(tm), rs = getComputedStyle(row), px = n => Math.round(n * 10) / 10 + 'px';
     out.shown = t.width > 0 && t.height > 0 && cs.visibility === 'visible' && +cs.opacity > 0;

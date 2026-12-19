@@ -30,7 +30,7 @@ when the library differs from the one the pictures were taken of). Since 2026-12
 picture records the app, store tree and library it was taken of on its own row, so new rows can be shot from a newer app while
 the live pictures keep their record; and a picture is kept only after the walk proves the screen shows the row's own published
 guide (every field-strip step's number, phase and title as the shelf guide has them, no Best Practices or pattern label).
-Rows on the `refused` list since 2026-12-15: only `gewehr88`, held off the public site with its reason written beside it. A refused shot is tried twice; a row
+Rows on the `refused` list since 2026-12-19: none (`gewehr88`, held off from 2026-12-15, has its page by Darren's order site-legal-fixes-2026-12-19, section 6). A refused shot is tried twice; a row
 refused both times is recorded in `guide-capture.json` under `refused` and gets no page, so run steps 2 and 3 again until
 step 2 says "NOTHING TO SHOOT": the next-ranked row takes the refused row's place and needs its own picture.
 

@@ -74,7 +74,8 @@ export function pairsOf(name, catalog) {
 //   - its three shown step bodies are word for word those of a gun page already chosen, live or earlier in the ranking
 //     (an exact twin);
 //   - it is on guide-capture.json's "refused" list (its picture refused twice; since 2026-12-15 the rows the app 1.0.4 fixed are
-//     off it and only Gewehr 88 is on it, held off the public site with its reason written beside it), or this
+//     off it; Gewehr 88, held off from 2026-12-15, came off it 2026-12-19 by Darren's order site-legal-fixes-2026-12-19,
+//     section 6, so it is empty), or this
 //     generator cannot draw its guide (a Clean-phase step among its first three);
 //   - its address is already another page's.
 // Go live in stages (section 1): a stage is the first `limit` new gun pages in that order, so each stage is the one before it
@@ -267,5 +268,5 @@ export function buildSet(src, { site, refused = new Set(), limit = null } = {}) 
 
 // the rows whose picture guide-shots.mjs refused twice (guide-capture.json "refused": { row: { times, why, at } }); such a row
 // gets no page in this batch (Darren's order guide-pages-250-2026-12-11, section 5)
-// (2026-12-15) a Map row -> the reason written beside it (Gewehr 88: held off the public site, fixed-gun-pages-2026-12-15)
+// (2026-12-15) a Map row -> the reason written beside it (Gewehr 88 was held off the public site 2026-12-15 to 2026-12-19)
 export const refusedRows = cap => new Map(Object.entries(cap.refused || {}).filter(([, r]) => r.times >= 2).map(([id, r]) => [id, r.why]));
