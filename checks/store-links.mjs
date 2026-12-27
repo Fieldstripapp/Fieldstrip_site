@@ -40,7 +40,8 @@ const OWNERSHIP_FILE = 'google1da922187100eb8e.html'; // Google's ownership file
 const PAGES = ['/', '/get', '/privacy.html', '/support.html', '/terms.html'];
 const HOME_TITLE = 'Fieldstrip: Gun Cleaning and Field Strip Guides for 1,300+ Guns';
 const HEADLINE = 'Step-by-step cleaning guides for 1,300+ guns and growing.';
-const PRICE = 'Pro is a one-time purchase: $9.99 through New Year’s Day, then $14.99. No subscription. Pay once.';
+// since 2026-12-27 (Darren's order site-price-line-2026-12-27, "no dont change it"): Pro stays $9.99, with no end date and no later price
+const PRICE = 'Pro is a one-time purchase: $9.99. No subscription. Pay once.';
 const PAIRS = 7;
 const DESC = 'Fieldstrip is a firearm maintenance and record-keeping app with no cloud and no accounts: step-by-step guides, ammunition tracking, and a complete logbook for every firearm you own. Lake Havasu City, Arizona.';
 const CARD_TITLE = 'Fieldstrip: firearm maintenance guides';   // /get's link-preview title, as it was
@@ -157,7 +158,7 @@ for (const path of PAGES) {
   ok(!/market:\/\/|intent:\/\//i.test(src[path]), `${path}: no market:// or intent:// address`);
   if (path === '/') {
     const w = words(src[path]).replace(/&rsquo;/g, '’'), prices = w.match(/\$\s?\d+(?:[.,]\d+)*/g) || [];
-    ok(w.split(PRICE).length === 2 && prices.join(' ') === '$9.99 $14.99' && !/coming soon/i.test(w), 'rework. /: the one price is the ordered sentence, once, and no "coming soon"', prices.join(' ') || 'no price');
+    ok(w.split(PRICE).length === 2 && prices.join(' ') === '$9.99' && !/coming soon/i.test(w), 'rework. /: the one price is the ordered sentence, once, and no "coming soon"', prices.join(' ') || 'no price');
   } else ok(!/\$\s?\d|coming soon/i.test(words(src[path])), `${path}: no price and no "coming soon"`);
 }
 

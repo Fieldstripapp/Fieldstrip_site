@@ -29,7 +29,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
-import { forward } from './lib/legal-20261219.mjs';
+import { forward } from './lib/price-20261227.mjs';   // = legal-20261219.mjs's edits, then site-price-line-2026-12-27's
 const forwardLegal = (file, s) => forward(file, s, null);
 
 const BEFORE = '76b8ee6';    // main before the 2026-12-08 rework: the page whose video started by itself, muted

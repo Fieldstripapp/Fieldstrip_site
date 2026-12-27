@@ -30,7 +30,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
-import { forward, effectiveOf } from './lib/legal-20261219.mjs';
+import { forward, effectiveOf } from './lib/price-20261227.mjs';   // = legal-20261219.mjs's edits, then site-price-line-2026-12-27's
 
 const BEFORE = '76b8ee6';   // main as it stood when the 2026-12-08 rework began
 const REWORK = 'c1a521f';   // main after the rework, live 2026-12-09 10:33: the page this order changes

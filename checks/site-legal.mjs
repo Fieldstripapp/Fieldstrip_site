@@ -13,6 +13,9 @@
 //             website's refunds sentence naming both stores in the place the app splices its store in, under the app's version line
 //   contrast  every example text (placeholder) on every root page draws at 4.5:1 or better against its field, measured in Chrome
 //             at 390x844 and 1440x900
+//   price     (Darren's order site-price-line-2026-12-27: "no dont change it", Pro stays $9.99) no text file of the site carries
+//             "14.99" or "New Year" in any form, every dollar figure on the site is $9.99, and the home page's Free and Pro lead
+//             opens, once, with the ordered sentence "Pro is a one-time purchase: $9.99. No subscription. Pay once."
 // Exit 0 all green, 1 a red, 2 refused (not the site folder, or the app's page not readable).
 import { readFileSync, existsSync, readdirSync, statSync, mkdtempSync, rmSync } from 'node:fs';
 import { execFileSync, spawn } from 'node:child_process';
@@ -60,6 +63,10 @@ const PLANTS = {
   contrast: { red: ['contrast'], why: /^index\.html \d+x\d+: the example text of rf-/, go: () => edit('index.html', '.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:1}', '.field input::placeholder,.field textarea::placeholder{color:#4a5058;opacity:1}') },
   // (a control on the order's premise) the page as it was before the order, the browser's own example-text colour: below 4.5:1
   contrastbefore: { red: ['contrast'], why: /^index\.html \d+x\d+: the example text of rf-/, go: () => edit('index.html', '.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:1}\n', '') },
+  // (site-price-line-2026-12-27) the home page's price sentence as it was before the order: $9.99 through New Year's Day, then $14.99
+  price: { red: ['price'], why: /^index\.html: .*(14\.99|New Year)/, go: () => edit('index.html', 'Pro is a one-time purchase: $9.99. No subscription.', 'Pro is a one-time purchase: $9.99 through New Year&rsquo;s Day, then $14.99. No subscription.') },
+  // "through New Year" alone, on a guide page, with no other figure: the New Year half of the leg on its own
+  pricenewyear: { red: ['price'], why: /^guides\/glock-19\/index\.html: .*New Year/, go: () => edit('guides/glock-19/index.html', 'Pro is a one-time purchase, not a subscription.</p>', 'Pro is a one-time purchase, not a subscription, at its price through New Year&rsquo;s Day.</p>') },
 };
 if (PROVE) {
   let bad = 0;
@@ -139,6 +146,27 @@ const AFFIL_LINE = `<div class="plate"><p class="tmline">${AFFIL}</p></div>`;
   }
   ok('fonts', n > 1000, `the files looked at are the whole site (${n} text files)`);
   console.log(`fonts: ${n} text files read`);
+}
+
+// ---------------------------------------------------------------- price (site-price-line-2026-12-27)
+{
+  const TEXT = new Set(['.html', '.css', '.js', '.txt', '.xml', '.json', '.md', '.webmanifest']);
+  const NEW = 'Pro is a one-time purchase: $9.99. No subscription. Pay once.';
+  let n = 0; const figures = new Map();
+  for (const f of FILES.filter(f => TEXT.has(extname(f)))) {
+    n++;
+    const t = read(f);
+    const hits = [...new Set([...t.matchAll(/14\.99|new(?:\s|&nbsp;|&#160;)+year/gi)].map(m => m[0]))];
+    ok('price', !hits.length, `${f}: carries no "14.99" and no "New Year"${hits.length ? ` (it carries: ${hits.join(', ')})` : ''}`);
+    for (const m of t.matchAll(/\$\s?\d[\d,]*(?:\.\d+)?/g)) figures.set(m[0], (figures.get(m[0]) || []).concat(f));
+  }
+  for (const [fig, where] of figures) ok('price', fig === '$9.99', `${where[0]}: the dollar figure ${fig} is not $9.99 (${where.length} file(s))`);
+  const home = read('index.html');
+  const lead = home.match(/<p class="tierlead"><strong>([^<]*)<\/strong>/g) || [];
+  ok('price', home.split(NEW).length === 2 && lead.length === 1 && lead[0] === `<p class="tierlead"><strong>${NEW}</strong>`,
+    `index.html: the Free and Pro lead opens, once, with "${NEW}"${lead.length === 1 ? ` (it opens: ${SHOW(lead[0])})` : ` (${lead.length} leads)`}`);
+  ok('price', n > 1000, `the files looked at are the whole site (${n} text files)`);
+  console.log(`price: ${n} text files read; dollar figures on the site: ${[...figures].map(([k, v]) => `${k} x${v.length}`).join(', ') || 'none'}`);
 }
 
 // ---------------------------------------------------------------- terms
