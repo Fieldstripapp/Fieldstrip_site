@@ -79,6 +79,11 @@ nav a:hover{color:var(--amber);text-decoration:none}
 /* home reel: the three-minute widescreen promo (Darren 2026-11-21), back on the page 2026-12-10 directly under the headline's store buttons, above the screenshots. Same file and poster as before the rework; it plays only when tapped (no autoplay), sound off until the visitor turns it on. The 16:9 box is reserved before the file loads so nothing below it jumps. */
 .reel{margin:28px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:4px;overflow:hidden}
 .reel video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;background:var(--panel)}
+.reel video::cue{font-size:max(14px,1em)}
+.reel video::-webkit-media-text-track-container{transform:translateY(-72px)}
+.transcript{margin:14px 0 0}
+.transcript summary{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--amber);cursor:pointer;padding:8px 0}
+.transcript p{max-width:700px;color:var(--muted);margin-bottom:16px}
 /* proof (site rework 2026-12-08, item 6): the App Store rating and the one review, word for word, as the public listing shows them */
 .proof{display:grid;grid-template-columns:auto 1fr;gap:16px 30px;align-items:start;margin:34px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:20px 22px}
 .proofk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
@@ -230,8 +235,24 @@ footer{margin-top:78px;border-top:1px solid var(--line);padding:26px 0 40px}
   </div>
 
   <div class="reel">
-    <video autoplay muted playsinline controls preload="metadata" poster="assets/fieldstrip-home-poster.jpg" src="assets/fieldstrip-home-3min.mp4"></video>
+    <video autoplay muted playsinline controls preload="metadata" poster="assets/fieldstrip-home-poster.jpg" src="assets/fieldstrip-home-3min.mp4"><track kind="captions" srclang="en" label="English" src="assets/fieldstrip-home-3min.en.vtt" default></video>
   </div>
+
+  <details class="transcript">
+    <summary>Read the transcript</summary>
+    <p>[Upbeat music]</p>
+    <p>Every firearm is different. Different platforms, different components, different maintenance requirements. And when it's time to break one down, the last thing you need is to waste time digging through manuals, searching for videos, or second-guessing the process. There's a better way.</p>
+    <p>Introducing Fieldstrip, your all-in-one resource for firearm maintenance, inventory management, and gear organization. Built to put the information you need right where you need it. From step-by-step field strip guidance to detailed manufacturer-specified cleaning procedures. No more bouncing between manuals and videos, just the information you need to get to work when you need it.</p>
+    <p>From routine field stripping to advanced deep cleaning, Fieldstrip puts detailed maintenance information at your fingertips. Access manufacturer specifications for complex maintenance tasks, reference cleaning procedures, and keep track of the maintenance that matters to your specific setup.</p>
+    <p>And because no two collections are exactly alike, Fieldstrip gives you the flexibility to make it your own. Add your own photos, customize maintenance steps, track round counts, record ammunition performance. Your firearms, your setup, your information.</p>
+    <p>And that same attention to detail extends beyond the firearm itself. Suppressor maintenance comes with its own requirements and knowing when and how to clean matters. Fieldstrip provides dedicated suppressor maintenance guidance, including manufacturer-specified fouling weight guidelines to help you determine when service is needed. The right information for the right equipment when you need it.</p>
+    <p>But your setup doesn't stop there. Manage magazines, optics, accessories, and the gear that goes with them. Track round counts, schedule maintenance, and set reminders for battery replacements and other routine equipment checks. Because staying on top of your gear shouldn't require a stack of notebooks, spreadsheets, and scattered reminders.</p>
+    <p>And here's where Fieldstrip takes a different approach. Your data stays yours. Fieldstrip works fully offline. It only goes online when you ask it to, keeping your firearm records stored locally on your device. Your records never leave your device. No accounts, no cloud, no telemetry collecting your information. With layered authentication, user-controlled backups, and a burn PIN option for immediate data erasure, you're in control of your information.</p>
+    <p>One-time purchase, no subscriptions, yours forever.</p>
+    <p>Can't find your firearm in the library? Request it directly through Fieldstrip. No account creation, no email required. And while new firearm information is being added, you can start organizing your equipment right away.</p>
+    <p>Fieldstrip is built to adapt to your collection, not the other way around. Less searching, less guesswork, more time doing what matters. From the workbench to the field, keep your firearms and essential gear organized in one place.</p>
+    <p>Fieldstrip. Know your gear. Own your process.</p>
+  </details>
 
   <ul class="shots" aria-label="Screens from the app">
     <li><figure><img src="assets/shots/guide-step.webp" width="480" height="1039" loading="lazy" decoding="async" alt="A Fieldstrip guide step for the Glock 19: step 7 of 15, retract the slide about 1/8 inch, with Glock’s own words and page"><figcaption>A guide step, with the maker’s own words and page.</figcaption></figure></li>
