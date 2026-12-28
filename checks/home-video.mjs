@@ -29,8 +29,47 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
-import { forward } from './lib/price-20261227.mjs';   // = legal-20261219.mjs's edits, then site-price-line-2026-12-27's
+import { createHash } from 'node:crypto';
+// = legal-20261219.mjs's edits, then site-price-line-2026-12-27's, then site-film-captions-2026-12-28's (the captions track,
+// the transcript fold-out and their style lines)
+import { forward, block, paragraphs, TRACK, VTT, VTT_SHA256, VTT_CUES, FILM_SECONDS, LABEL } from './lib/captions-20261228.mjs';
 const forwardLegal = (file, s) => forward(file, s, null);
+// Taught 2026-12-28 (Darren's order site-film-captions-2026-12-28, section 4): the film's captions and its transcript.
+//   static   the video holds exactly one track, this one: kind captions, srclang en, label "English", default, from the site
+//            itself (no host); the .vtt in the folder is the file Darren read (sha256); the transcript fold-out is exactly the
+//            transcript file's twelve paragraphs (checks/lib/fieldstrip-home-3min.transcript.txt, pinned), closed (no open),
+//            directly under the film, and no script on the page touches it.
+//   served   the .vtt answers 200 from the address as text/vtt, parses as WebVTT, has 72 cues whose start times rise, each
+//            ending after it starts, the last inside the film's length; against an address its bytes are the pinned file's.
+//   browser  at both sizes: one text track, captions/en/English, showing on load; 72 cues loaded, rising, ending inside the
+//            film's duration; 10 s in, the cue on screen reads "Every firearm is different."; the track is from the page's own
+//            origin. The fold-out is closed on load; Tab from the top store buttons reaches its label; Enter opens it and Enter
+//            closes it; the accessibility tree names the label and reads every paragraph; opened, the twelve paragraphs are
+//            the file's word for word, the page below moves down by exactly the room it takes and nothing sits under it;
+//            the label and the text are at least 4.5 to 1 against what they are drawn on.
+const LFs = s => s.replace(/\r\n/g, '\n');
+const sha256 = b => createHash('sha256').update(b).digest('hex');
+const secs = t => { const p = t.split(':').map(Number); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; };
+// a WebVTT reader, strict enough to refuse what Chrome would not show: the WEBVTT line, then blocks; a NOTE or STYLE block is
+// skipped; every other block is a cue: an optional id line, one timing line, at least one line of text
+function parseVtt(s) {
+  const t = LFs(s).replace(/^\uFEFF/, '');
+  if (!/^WEBVTT(?:[ \t][^\n]*)?(?:\n|$)/.test(t)) return { err: 'the first line is not WEBVTT' };
+  const cues = [];
+  for (const b of t.split(/\n{2,}/).slice(1).map(x => x.replace(/^\n+|\n+$/g, '')).filter(Boolean)) {
+    if (/^(?:NOTE|STYLE)(?:[ \t\n]|$)/.test(b)) continue;
+    const lines = b.split('\n'), i = lines.findIndex(l => l.includes('-->'));
+    const m = i >= 0 && i <= 1 && lines[i].match(/^((?:\d+:)?\d{2}:\d{2}\.\d{3}) --> ((?:\d+:)?\d{2}:\d{2}\.\d{3})(?:[ \t].*)?$/);
+    if (!m) return { err: `a block with no good timing line: "${b.slice(0, 40)}"` };
+    const text = lines.slice(i + 1).join('\n');
+    if (!text) return { err: `a cue with no text at ${m[1]}` };
+    cues.push({ start: secs(m[1]), end: secs(m[2]), text });
+  }
+  return { cues };
+}
+const timesOk = cues => { const bad = []; cues.forEach((c, i) => { if (!(c.end > c.start)) bad.push(`cue ${i + 1} ends before it starts`); if (i && !(c.start > cues[i - 1].start)) bad.push(`cue ${i + 1} starts at ${c.start} s, not after cue ${i} (${cues[i - 1].start} s)`); }); return bad; };
+const VTT_FILE = (() => { try { return LFs(readFileSync(join(resolve('.'), VTT), 'latin1')); } catch { return ''; } })();   // the folder's copy (line endings as committed), as the plants change it below
+const vttEdit = (from, to) => { if (VTT_FILE.split(from).length !== 2) throw new Error('vtt plant anchor not once: ' + from); return Buffer.from(VTT_FILE.replace(from, () => to), 'latin1'); };
 
 const BEFORE = '76b8ee6';    // main before the 2026-12-08 rework: the page whose video started by itself, muted
 const REWORK = 'c1a521f';    // main after the rework: the page that carried the 28-second clip
@@ -44,11 +83,28 @@ const clipFigure = () => { const h = (at(REWORK, 'index.html') || Buffer.alloc(0
 const PLANTS = {   // each breaks exactly one promise; the check must go red on it, for that reason
   noauto: h => h.replace('<video autoplay muted', '<video muted'),                     // play-by-itself taken off
   unmuted: h => h.replace('<video autoplay muted playsinline', '<video autoplay playsinline'),   // would start with sound
-  embed: h => h.replace(/<video [^>]*><\/video>/, '<iframe src="https://www.youtube.com/embed/HC2XqY0Y1TY" title="Fieldstrip" allowfullscreen></iframe>'),
+  embed: h => h.replace(/<video [^>]*>(?:<track [^>]*>)?<\/video>/, '<iframe src="https://www.youtube.com/embed/HC2XqY0Y1TY" title="Fieldstrip" allowfullscreen></iframe>'),   // (2026-12-28: the video now holds its captions track)
   below: h => { const r = (h.match(/  <div class="reel">[\s\S]*?<\/div>\r?\n\r?\n/) || [''])[0]; return r ? h.replace(r, '').replace('  <div class="proof">', r + '  <div class="proof">') : h; },
   clip: h => { const c = clipFigure(); return c ? h.replace('  <div class="proof">', c + '  <div class="proof">') : h; },
   noposter: h => h.replace(' poster="assets/fieldstrip-home-poster.jpg"', ''),         // a refusing phone would show an empty box
+  // (2026-12-28) the captions and the transcript: the page plants
+  notrack: h => h.replace(TRACK, ''),                                                  // no captions
+  nodefault: h => h.replace(TRACK, TRACK.replace(' default>', '>')),                   // captions there but off until chosen
+  outsidetrack: h => h.replace(TRACK, TRACK.replace('src="assets/', 'src="https://media.example.net/assets/')),   // from another host
+  txword: h => h.replace('<p>Every firearm is different. Different platforms,', '<p>Every firearm is distinct. Different platforms,'),   // a wrong word
+  txopen: h => h.replace('<details class="transcript">', '<details class="transcript" open>'),   // open on load
+  txnokey: h => h.replace('<summary>' + LABEL + '</summary>', '<summary tabindex="-1">' + LABEL + '</summary>'),   // Tab never reaches it
+  txcover: h => h.replace('.transcript{margin:14px 0 0}', '.transcript{margin:14px 0 0;position:absolute;width:320px;z-index:2}'),   // opened, it sits on the page
+  txcontrast: h => h.replace('.transcript p{max-width:700px;color:var(--muted);', '.transcript p{max-width:700px;color:#3a4048;'),   // text too dim to read
 };
+// (2026-12-28) the captions file plants: the page is untouched, the .vtt served in its place is broken one way each
+const VTT_PLANTS = {
+  vttnotvtt: () => vttEdit('WEBVTT\n', 'VTT\n'),                                                     // not WebVTT at all
+  vttcount: () => vttEdit('\n\n72\n00:02:56.780 --> 00:03:06.300\nFieldstrip. Know your\ngear. Own your process.\n', '\n'),   // 71 cues
+  vttorder: () => vttEdit('10\n00:00:29.400 --> 00:00:32.220\n', '10\n00:00:20.000 --> 00:00:32.220\n'),   // cue 10 starts before cue 9
+  vttlong: () => vttEdit('00:02:56.780 --> 00:03:06.300', '00:02:56.780 --> 00:03:09.000'),           // runs past the film's end
+};
+for (const k of Object.keys(VTT_PLANTS)) PLANTS[k] = h => h;   // a known name; it changes the served .vtt, not the page
 const PLANT = process.env.FS_PLANT || '';
 const SHOTS = process.env.FS_SHOTS ? resolve(process.env.FS_SHOTS) : null;
 if (PLANT && !PLANTS[PLANT]) { console.error(`REFUSED: FS_PLANT=${PLANT} is not one of ${Object.keys(PLANTS).join(', ')}`); process.exit(2); }
@@ -59,10 +115,10 @@ const root = resolve('.');
 if (!existsSync(join(root, 'index.html')) || !at(BEFORE, 'index.html') || !at(PREV, 'index.html')) { console.error(`REFUSED: ${root} is not the site folder (no index.html, or ${BEFORE} / ${PREV} is not in its history)`); process.exit(2); }
 const onDisk = readFileSync(join(root, 'index.html'), 'utf8');
 const html = PLANT ? PLANTS[PLANT](onDisk) : onDisk;
-if (PLANT) { if (html === onDisk) { console.error(`REFUSED: FS_PLANT=${PLANT} changed nothing`); process.exit(2); } console.log(`PLANTED  ${PLANT}`); }
+if (PLANT) { if (html === onDisk && !VTT_PLANTS[PLANT]) { console.error(`REFUSED: FS_PLANT=${PLANT} changed nothing`); process.exit(2); } console.log(`PLANTED  ${PLANT}`); }
 const prevHtml = at(PREV, 'index.html').toString('utf8');
 // With the clip planted back, its two files are served too (from the rework commit), so the plant is the clip truly back.
-const extra = PLANT === 'clip' ? Object.fromEntries(CLIP_FILES.map(f => [join(root, f), at(REWORK, f)])) : {};
+const extra = PLANT === 'clip' ? Object.fromEntries(CLIP_FILES.map(f => [join(root, f), at(REWORK, f)])) : VTT_PLANTS[PLANT] ? { [join(root, VTT)]: VTT_PLANTS[PLANT]() } : {};
 let failed = 0;
 const ok = (cond, what, detail = '') => {
   console.log(`${cond ? 'PASS' : 'FAIL'}  ${what}${detail ? '  (' + detail + ')' : ''}`);
@@ -116,12 +172,33 @@ ok(!/<iframe|<embed|<object|youtube\.com\/embed|youtube-nocookie|player\.vimeo/i
 ok(!/fieldstrip-guide-glock19/.test(html) && !/<figure class="clip"/.test(html), 'the 28-second clip, its poster and its caption are not on the page');
 ok(!html.includes(WALK_TEXT) && !/youtu\.?be/i.test(html), `"${WALK_TEXT}" and its YouTube link are not on the page`);
 ok(CLIP_FILES.every(f => !existsSync(join(root, f))), "the clip's two files are not in the site folder", CLIP_FILES.filter(f => existsSync(join(root, f))).join(', '));
+// 1b. (2026-12-28) The captions track and the transcript, in the page and the folder.
+{
+  const video = (lf(html).match(/<video\b[^>]*>([\s\S]*?)<\/video>/) || [, null])[1];
+  const trs = lf(html).match(/<track\b[^>]*>/g) || [];
+  const inVideo = video != null ? video.match(/<track\b[^>]*>/g) || [] : [];
+  const tr = inVideo[0] || '';
+  const attr = n => (tr.match(new RegExp(`\\s${n}(?:="([^"]*)")?(?=[\\s>])`)) || [])[1];
+  ok(trs.length === 1 && inVideo.length === 1 && video === tr, 'captions: the video holds exactly one track, and nothing else', `${trs.length} track(s) on the page, ${inVideo.length} in the video`);
+  ok(attr('kind') === 'captions' && attr('srclang') === 'en' && attr('label') === 'English', 'captions: the track is kind captions, language en, label "English"', tr || 'no track');
+  ok(/\sdefault[\s>]/.test(tr), 'captions: the track is on by default (default)', tr || 'no track');
+  ok(attr('src') === VTT, `captions: the track is ${VTT}, from the site itself (no host)`, attr('src') || 'no src');
+  ok(tr === TRACK, 'captions: the track tag is the order\'s word for word', tr || 'no track');
+  ok(!!VTT_FILE && sha256(VTT_FILE) === VTT_SHA256, `captions: ${VTT} in the folder is the file Darren read (sha256 ${VTT_SHA256.slice(0, 12)}…, line endings as committed)`, VTT_FILE ? `${VTT_FILE.length} bytes, sha256 ${sha256(VTT_FILE).slice(0, 12)}…` : 'not in the folder');
+  const want = block(), dets = lf(html).match(/ {2}<details class="transcript"[\s\S]*?<\/details>\n/g) || [];
+  ok(!!want, 'transcript: checks/lib/fieldstrip-home-3min.transcript.txt is the pinned transcript (twelve paragraphs)');
+  ok(dets.length === 1 && dets[0] === want, 'transcript: the fold-out is the transcript file\'s twelve paragraphs word for word, under the one label', dets.length !== 1 ? `${dets.length} fold-outs` : (() => { const a = dets[0], b = want || ''; if (a === b) return `${a.length} characters`; let d = 0; while (d < a.length && a[d] === b[d]) d++; return `first difference at character ${d}: "${a.slice(d, d + 50)}"`; })());
+  ok(dets.length === 1 && /^ {2}<details class="transcript">\n/.test(dets[0]), 'transcript: the fold-out is closed on load (no open attribute)', dets[0] ? dets[0].split('\n')[0].trim() : 'no fold-out');
+  ok(dets.length === 1 && /  <div class="reel">\n {4}<video[^\n]*<\/video>\n {2}<\/div>\n\n$/.test(lf(html).split(dets[0])[0]), 'transcript: the fold-out sits directly under the film');
+  const scripts = [...lf(html).matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+  ok(!/transcript|<details|\bdetails\b|summary|toggle/i.test(scripts), 'transcript: no script on the page touches the fold-out (a plain HTML fold-out)');
+}
 
 // 2. Serve this folder (or use the given address): the video and poster load from the site; the clip's files do not.
 // The local server also answers /__prev.html with PREV's page, the reference for "nothing moved"; against an address that
 // reference page is served by a second local server whose other files come from the address itself.
 let base = process.argv[2];
-const types = { '.html': 'text/html', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.png': 'image/png', '.ico': 'image/x-icon', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.woff2': 'font/woff2', '.vtt': 'text/vtt' };
 const serve = (pageFor) => {
   const server = createServer((req, res) => {
     const path = decodeURIComponent(req.url.split('?')[0]);
@@ -164,6 +241,22 @@ for (const [what, path, type] of [['poster', poster, 'image/'], ['video file', s
 for (const f of CLIP_FILES) {
   const r = await fetch(`${base}/${f}?check=${Date.now()}`, { headers: { Range: 'bytes=0-15' } }).catch(e => ({ status: String(e) }));
   ok(r.status === 404, `the clip's ${f.split('/').pop()} is not served`, `HTTP ${r.status}`);
+}
+// 2b. (2026-12-28) The captions file as the address serves it: WebVTT, 72 cues, rising, inside the film.
+{
+  const r = await fetch(`${base}/${VTT}?check=${Date.now()}`, { cache: 'no-store' }).catch(e => ({ status: String(e) }));
+  const ctype = r.headers ? (r.headers.get('content-type') || '') : '';
+  const body = r.arrayBuffer ? Buffer.from(await r.arrayBuffer()) : Buffer.alloc(0);
+  ok(r.status === 200 && ctype.startsWith('text/vtt'), `captions: ${VTT} is served from ${base} as text/vtt`, `HTTP ${r.status}, ${ctype || 'no type'}`);
+  const p = parseVtt(body.toString('utf8'));
+  ok(!p.err, 'captions: the served file parses as WebVTT', p.err || `${p.cues.length} cues`);
+  const cues = p.cues || [];
+  ok(!p.err && cues.length === VTT_CUES, `captions: the served file has ${VTT_CUES} cues`, p.err ? '(not WebVTT)' : `${cues.length} cues`);
+  const bad = timesOk(cues);
+  ok(!p.err && !bad.length, 'captions: the cues\' times rise, each ending after it starts', p.err ? '(not WebVTT)' : bad.slice(0, 2).join('; '));
+  const last = cues.length ? Math.max(...cues.map(c => c.end)) : NaN;
+  ok(!p.err && last <= FILM_SECONDS, `captions: every cue ends inside the film's ${FILM_SECONDS} s`, p.err ? '(not WebVTT)' : `the last ends at ${last} s`);
+  if (base !== local) ok(sha256(body) === VTT_SHA256, `captions: the served file is byte for byte the file Darren read (sha256 ${VTT_SHA256.slice(0, 12)}…)`, `${body.length} bytes, sha256 ${sha256(body).slice(0, 12)}…`);
 }
 
 // 3. Render the page in headless Chrome at a phone size and a desktop size.
@@ -240,6 +333,66 @@ if (!CHROME) {
       if (w >= 1000) ok(v.firstScreen, `${name}: the headline's store buttons and the top of the video are on the first screen`, v.where);
       else console.log(`      (${name}: ${v.where})`);
       ok(v.sideways <= 0, `${name}: nothing scrolls sideways`, v.sideways > 0 ? `${v.sideways}px wider than the screen` : '');
+    }
+    // 3a2. (2026-12-28) The captions track as Chrome loads it, and the transcript fold-out by keyboard.
+    {
+      const c = await evaluate(`(async () => {
+        const v = document.querySelector('.reel video'); if (!v) return { none: true };
+        const tt = v.textTracks, t = tt[0], el = v.querySelector('track');
+        for (let i = 0; i < 100 && t && !(t.cues && t.cues.length); i++) await new Promise(r => setTimeout(r, 100));
+        for (let i = 0; i < 50 && !(v.duration > 0); i++) await new Promise(r => setTimeout(r, 100));
+        const cues = t && t.cues ? [...t.cues].map(q => [q.startTime, q.endTime]) : [];
+        let at10 = null;
+        if (t && t.cues && t.cues.length) { v.pause(); v.currentTime = 10; await new Promise(r => { v.addEventListener('seeked', r, { once: true }); setTimeout(r, 5000); }); await new Promise(r => setTimeout(r, 300)); at10 = [...t.activeCues].map(q => q.text); v.play().catch(() => {}); }
+        return { n: tt.length, kind: t && t.kind, lang: t && t.language, label: t && t.label, mode: t && t.mode, cues, duration: v.duration, at10,
+          sameOrigin: !!el && new URL(el.src).origin === location.origin, src: el && el.src };
+      })()`);
+      const ok1 = c && !c.none && c.n === 1;
+      ok(ok1 && c.kind === 'captions' && c.lang === 'en' && c.label === 'English', `${name}: the film has one text track, captions, en, "English"`, c && !c.none ? `${c.n} track(s), ${c.kind}/${c.lang}/${c.label}` : 'no video');
+      ok(ok1 && c.mode === 'showing', `${name}: the captions are showing from the first second (on by default)`, c && !c.none ? `mode ${c.mode}` : 'no video');
+      ok(ok1 && c.sameOrigin, `${name}: the captions load from the page's own address`, c && c.src);
+      ok(ok1 && c.cues.length === VTT_CUES, `${name}: all ${VTT_CUES} cues are loaded`, c && c.cues ? `${c.cues.length} cues` : '');
+      const badB = ok1 ? timesOk(c.cues.map(([start, end]) => ({ start, end }))) : ['no track'];
+      ok(ok1 && c.cues.length > 0 && !badB.length, `${name}: the loaded cues' times rise, each ending after it starts`, badB.slice(0, 2).join('; '));
+      const lastB = ok1 && c.cues.length ? Math.max(...c.cues.map(x => x[1])) : NaN;
+      ok(ok1 && c.cues.length > 0 && lastB <= c.duration, `${name}: every loaded cue ends inside the film (${c && (+c.duration).toFixed(3)} s)`, `the last ends at ${lastB} s`);
+      ok(ok1 && JSON.stringify(c.at10) === JSON.stringify(['Every firearm is different.']), `${name}: ten seconds in, the cue on screen reads "Every firearm is different."`, c && JSON.stringify(c.at10));
+      // the fold-out: closed on load; Tab from the top store buttons reaches its label; Enter opens it, Enter closes it
+      const key = async (k, code, vk, text) => { await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: vk, ...(text ? { text } : {}) }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk }); await sleep(120); };
+      const st = () => evaluate(`(() => { const d = document.querySelector('details.transcript'); if (!d) return { none: true }; const s = d.querySelector('summary'), nx = d.nextElementSibling, r = d.getBoundingClientRect(), rn = nx && nx.getBoundingClientRect();
+        return { open: d.open, focused: document.activeElement === s, label: s && s.textContent, first: d.firstElementChild === s, under: d.previousElementSibling === document.querySelector('.reel'),
+          top: r.top + scrollY, h: r.height, nextTop: rn ? rn.top + scrollY : null, paras: [...d.querySelectorAll('p')].map(p => p.textContent), shown: [...d.querySelectorAll('p')].filter(p => p.checkVisibility() && p.getBoundingClientRect().height > 0).length }; })()`);
+      const s0 = await st();
+      ok(s0 && !s0.none && !s0.open && s0.shown === 0, `${name}: the transcript fold-out is closed on load`, s0 && !s0.none ? `open ${s0.open}, ${s0.shown} paragraphs shown` : 'no fold-out');
+      ok(s0 && !s0.none && s0.label === LABEL && s0.first && s0.under, `${name}: its label reads "${LABEL}" and it sits directly under the film`, s0 && !s0.none ? `label "${s0.label}", under the film ${s0.under}` : '');
+      await evaluate(`(() => { const a = document.querySelectorAll('main .stores a'); a[a.length - 1].focus(); })()`);
+      let tabs = 0, at = await st();
+      while (at && !at.none && !at.focused && tabs < 25) { await key('Tab', 'Tab', 9); tabs++; at = await st(); }
+      await key('Enter', 'Enter', 13, '\r');
+      const s1 = await st();
+      ok(at && at.focused && s1 && s1.open, `${name}: Tab reaches the label and Enter opens the fold-out`, at && !at.none ? `${at.focused ? 'reached in ' + tabs + ' Tab(s)' : 'not reached in ' + tabs + ' Tabs'}, open ${s1 && s1.open}` : 'no fold-out');
+      const want = paragraphs() || [];
+      ok(s1 && s1.open && s1.paras.length === 12 && JSON.stringify(s1.paras) === JSON.stringify(want) && s1.shown === 12, `${name}: opened, it shows the transcript file's twelve paragraphs word for word`, s1 && !s1.none ? (() => { const i = s1.paras.findIndex((p, k) => p !== want[k]); return `${s1.paras.length} paragraphs, ${s1.shown} shown${i >= 0 ? `; paragraph ${i + 1} reads "${s1.paras[i].slice(0, 50)}"` : ''}`; })() : '');
+      ok(s0 && s1 && !s0.none && s1.nextTop != null && Math.abs((s1.nextTop - s0.nextTop) - (s1.h - s0.h)) < 1 && s1.h > s0.h && s1.top + s1.h <= s1.nextTop + 0.5, `${name}: opened, it pushes the page down by the room it takes and covers nothing`, s0 && s1 && !s0.none ? `grew ${(s1.h - s0.h).toFixed(1)} px, what follows moved ${(s1.nextTop - s0.nextTop).toFixed(1)} px, its bottom ${(s1.top + s1.h).toFixed(1)} vs the next block's top ${(+s1.nextTop).toFixed(1)}` : '');
+      const con = await evaluate(`(() => { const d = document.querySelector('details.transcript'); if (!d) return null;
+        const rgb = c => (c.match(/[\\d.]+/g) || []).map(Number);
+        const lum = c => { const [r, g, b] = rgb(c).slice(0, 3).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const bg = e => { for (; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor, m = rgb(c); if (m.length === 3 || (m.length === 4 && m[3] > 0)) return c; } return 'rgb(255, 255, 255)'; };
+        const ratio = e => { const a = lum(getComputedStyle(e).color), b = lum(bg(e)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+        return { label: ratio(d.querySelector('summary')), text: Math.min(...[...d.querySelectorAll('p')].map(ratio)) }; })()`);
+      ok(con && con.label >= 4.5 && con.text >= 4.5, `${name}: the label and the text are at least 4.5 to 1 against what they are drawn on`, con ? `label ${con.label.toFixed(2)}:1, text ${con.text.toFixed(2)}:1` : 'no fold-out');
+      // what a screen reader is handed: the label as a disclosure, and every paragraph's words once opened
+      await send('DOM.enable'); await send('Accessibility.enable');
+      const doc = await send('DOM.getDocument', { depth: 0 });
+      const ax = async sel => { const q = await send('DOM.querySelectorAll', { nodeId: doc.result.root.nodeId, selector: sel }); const out = []; for (const nodeId of (q.result && q.result.nodeIds) || []) { const t = await send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false }); const n = t.result && t.result.nodes && t.result.nodes.find(x => !x.ignored) || (t.result && t.result.nodes && t.result.nodes[0]); out.push(n ? { role: n.role && n.role.value, name: n.name && n.name.value, ignored: n.ignored, expanded: ((n.properties || []).find(p => p.name === 'expanded') || {}).value } : null); } return out; };
+      const axS = (await ax('details.transcript > summary'))[0];
+      const axP = await ax('details.transcript > p');
+      const axText = await evaluate(`(() => [...document.querySelectorAll('details.transcript > p')].map(p => p.innerText))()`);
+      ok(axS && axS.name === LABEL && axS.role === 'DisclosureTriangle' && axS.expanded && axS.expanded.value === true && axP.length === 12 && axP.every(p => p && !p.ignored) && JSON.stringify(axText) === JSON.stringify(want), `${name}: a screen reader is handed the label as a disclosure ("${LABEL}", expanded) and the twelve paragraphs`, axS ? `${axS.role} "${axS.name}", expanded ${axS.expanded && axS.expanded.value}, ${axP.filter(p => p && !p.ignored).length} paragraphs in the tree` : 'no label in the tree');
+      await key('Enter', 'Enter', 13, '\r');
+      const s2 = await st();
+      ok(s2 && !s2.none && !s2.open && s2.shown === 0, `${name}: Enter closes it again`, s2 && !s2.none ? `open ${s2.open}` : '');
+      await evaluate('document.activeElement && document.activeElement.blur(), window.scrollTo(0, 0)');
     }
     const now = await evaluate(LAYOUT);
     if (SHOTS && v && !v.none) {

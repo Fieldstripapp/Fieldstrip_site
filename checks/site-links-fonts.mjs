@@ -40,7 +40,7 @@ import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSy
 import { tmpdir } from 'node:os';
 import { join, extname, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { forward, effectiveOf } from './lib/price-20261227.mjs';   // = legal-20261219.mjs's edits, then site-price-line-2026-12-27's
+import { forward, effectiveOf } from './lib/captions-20261228.mjs';   // = legal-20261219.mjs's edits, then site-price-line-2026-12-27's, then site-film-captions-2026-12-28's
 // (2026-12-19, Darren's order site-legal-fixes-2026-12-19) the hand-made pages take that order's edits; every older page this check
 // holds a page to is carried forward through exactly those edits (checks/lib/legal-20261219.mjs, typed from the order) first
 const legalEff = () => { const e = effectiveOf(read('privacy.html')); return e && e.text; };

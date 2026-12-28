@@ -30,7 +30,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, extname, resolve } from 'node:path';
-import { forward, effectiveOf } from './lib/price-20261227.mjs';   // = legal-20261219.mjs's edits, then site-price-line-2026-12-27's
+import { forward, effectiveOf, block, TRACK, CSS } from './lib/captions-20261228.mjs';   // = legal-20261219.mjs's edits, then site-price-line-2026-12-27's, then site-film-captions-2026-12-28's (REWORK's page has no film, so it carries only the first two; the film's box, its captions track and the transcript fold-out are cut from now exactly, below)
 
 const BEFORE = '76b8ee6';   // main as it stood when the 2026-12-08 rework began
 const REWORK = 'c1a521f';   // main after the rework, live 2026-12-09 10:33: the page this order changes
@@ -127,7 +127,11 @@ ok(reqScript(beforeHtml) && reqScript(beforeHtml) === reqScript(nowLF) && reqScr
   for (const [a, b] of [['  <div class="covered" id="covered">', '  <ul class="shots"'], ['  <figure class="clip">', '  <div class="proof">'],
     ['    <p class="walklink">', '  </section>'], ['<script src="assets/covered-list.js"></script>', '</body>']]) was = was && cut(was, a, b);
   // the video's box alone, exactly: anything slipped in beside it stays in the comparison
-  const reelBox = (nowLF.match(/ {2}<div class="reel">\n {4}<video [^>\n]*><\/video>\n {2}<\/div>\n\n/g) || []);
+  // (2026-12-28, site-film-captions-2026-12-28) the box now holds the captions track, exactly the order's, and is followed by the
+  // transcript fold-out, exactly the transcript file's (checks/lib/captions-20261228.mjs): both come out with it, and nothing else
+  const escRe = x => x.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+  const capBlock = block();
+  const reelBox = capBlock ? (nowLF.match(new RegExp(' {2}<div class="reel">\\n {4}<video [^>\\n]*>' + escRe(TRACK) + '<\\/video>\\n {2}<\\/div>\\n\\n' + escRe(capBlock) + '\\n', 'g')) || []) : [];
   // brought in line 2026-12-10 (guide-pages-2026-12-10, section 4): the footer's one Guides link, exactly, comes out as well
   const GUIDES_LINK = '    <a href="guides/">GUIDES</a>\n';
   const pop = nowLF.match(POPULAR) || [];
@@ -138,10 +142,14 @@ ok(reqScript(beforeHtml) && reqScript(beforeHtml) === reqScript(nowLF) && reqScr
     !A || !B ? `a cut marker is missing (${!A ? REWORK : 'now'})` : d >= 0 ? `first difference at character ${d}: now "${B.slice(d, d + 60)}", was "${A.slice(d, d + 60)}"` : `${B.length} characters`);
   const rules = (h, drop) => ((h.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1]).replace(/\/\*[\s\S]*?\*\//g, '').split('\n').map(s => s.trim()).filter(s => s && !drop.test(s));
   const r0 = rules(forward('index.html', reworkHtml, null), /^(?:@media\(min-width:760px\)\{)?\.(?:covered|covh|covlab|covrow|covout|covhit|covlist|covmore|covnone|clip|walklink)\b/);
-  const r1 = rules(nowLF, /^\.(?:reel|poplist|popall)\b/), added = rules(nowLF, /^(?!\.reel\b)/), addedPop = rules(nowLF, /^(?!\.(?:poplist|popall)\b)/);
+  const r1 = rules(nowLF, /^\.(?:reel|poplist|popall|transcript)\b/), added = rules(nowLF, /^(?!\.reel\b)/), addedPop = rules(nowLF, /^(?!\.(?:poplist|popall)\b)/);
+  // (2026-12-28) the video box's two rules are now four: its two, then the captions' two (a size floor, and the lift above the
+  // player's controls); the transcript's three follow; all six new lines exactly the order's (checks/lib/captions-20261228.mjs)
+  const addedCap = rules(nowLF, /^(?!\.transcript\b)/);
+  const capOk = added.length === 4 && added.slice(2).join('\n') === CSS.slice(0, 2).join('\n') && addedCap.join('\n') === CSS.slice(2).join('\n');
   const missing = r0.filter(x => !r1.includes(x)), extra = r1.filter(x => !r0.includes(x));
-  ok(!missing.length && !extra.length && r0.join('\n') === r1.join('\n') && added.length === 2 && addedPop.length === 3, `unchanged. the styles are ${REWORK}'s, less the checker's, the clip's and the link's, plus the video box's two rules and the Popular guides' three`,
-    missing.length || extra.length ? `missing: ${missing.slice(0, 2).join(' ; ')} | new: ${extra.slice(0, 2).join(' ; ')}` : `${r1.length} rules kept, ${added.length} + ${addedPop.length} added`);
+  ok(!missing.length && !extra.length && r0.join('\n') === r1.join('\n') && capOk && addedPop.length === 3, `unchanged. the styles are ${REWORK}'s, less the checker's, the clip's and the link's, plus the video box's two rules, the captions' two and the transcript's three (the order's lines), and the Popular guides' three`,
+    missing.length || extra.length ? `missing: ${missing.slice(0, 2).join(' ; ')} | new: ${extra.slice(0, 2).join(' ; ')}` : capOk ? `${r1.length} rules kept, ${added.length} + ${addedCap.length} + ${addedPop.length} added` : `the film's and the transcript's added lines are not the order's: ${added.slice(2).concat(addedCap).join(' ; ').slice(0, 200)}`);
 }
 
 // hosts. What the page names as a resource (things the browser fetches by itself), before and now.
